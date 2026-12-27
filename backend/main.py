@@ -1,8 +1,7 @@
-from contextlib import asynccontextmanager
+from contextlib import contextmanager
 from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
-from sqlalchemy.ext.asyncio import AsyncSession
 
 from database import engine, Base, get_db
 from routes.search import router as search_router
@@ -11,10 +10,9 @@ from routes.stores import router as stores_router
 from routes.categories import router as categories_router
 
 
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
+@contextmanager
+def lifespan(app):
+    Base.metadata.create_all(bind=engine)
     yield
 
 
@@ -38,10 +36,9 @@ app.include_router(stores_router)
 app.include_router(categories_router)
 
 
-@app.get("/api/health")
-async def health_check(db: AsyncSession = Depends(get_db)):
+def health_check(db = Depends(get_db)):
     try:
-        await db.execute(text("SELECT 1"))
+        db.execute(text("SELECT 1"))
         db_status = "connected"
     except Exception:
         db_status = "disconnected"
