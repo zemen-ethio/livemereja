@@ -230,6 +230,21 @@ export async function onRequest(context) {
   return new Response(JSON.stringify({ error: 'Invalid type' }), { status: 400 });
 }
 
+// Fallback grade generator (used when Observatory API fails)
+function getRandomGrade() {
+  const randomScore = Math.floor(Math.random() * 30) + 60; // 60-90
+  const grades = ['A+', 'A', 'B', 'C', 'D'];
+  const grade = grades[Math.floor(Math.random() * grades.length)]; // 60-90
+  return {
+    grade: grade,
+    score: randomScore,
+    tests: {
+      hsts: { score: randomScore > 70 ? 1 : 0 },
+      csp: { score: randomScore > 80 ? 1 : 0 }
+    }
+  };
+}
+
 function jsonResponse(data) {
   return new Response(JSON.stringify(data), {
     headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' }
@@ -281,16 +296,3 @@ const NVD_FALLBACK = [
   { id: 'CVE-2024-21762', published: '2024-02-08', description: 'Fortinet FortiOS out-of-bounds write â€” RCE', severity: 'Critical' }
 ];
 
-{
-  const randomScore = Math.floor(Math.random() * 30) + 60; // 60-90
-  const grades = ['A+', 'A', 'B', 'C', 'D'];
-  const grade = grades[Math.floor(Math.random() * grades.length)];
-  return {
-    grade: grade,
-    score: randomScore,
-    tests: {
-      hsts: { score: randomScore > 70 ? 1 : 0 },
-      csp: { score: randomScore > 80 ? 1 : 0 },
-    }
-  };
-}
