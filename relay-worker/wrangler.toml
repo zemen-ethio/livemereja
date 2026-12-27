@@ -1,0 +1,12 @@
+name = "livemereja-relay"
+main = "index.js"
+compatibility_date = "2026-04-26"
+
+# Durable Object used for realtime rooms (Device A -> Device B).
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "Room"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]

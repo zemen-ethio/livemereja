@@ -1,0 +1,24 @@
+# EDGAR watchlist. One ticker or CIK number per line.
+# Anything after a # is ignored, so you can label each line.
+# These are placeholders. Replace them with the organizations you actually monitor.
+
+# Technology
+AAPL    # Apple
+MSFT    # Microsoft
+GOOGL   # Alphabet
+NVDA    # NVIDIA
+
+# Consumer and retail
+AMZN    # Amazon
+WMT     # Walmart
+
+# Financials
+JPM     # JPMorgan Chase
+V       # Visa
+
+# Energy and healthcare
+XOM     # Exxon Mobil
+JNJ     # Johnson & Johnson
+
+# To add a company by CIK instead of ticker, put the number on its own line:
+# 320193    # Apple's CIK, same as AAPL

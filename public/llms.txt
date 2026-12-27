@@ -1,0 +1,5 @@
+# Live Mereja
+> Live dashboards for Ethiopia/UAE population counters, exchange rates, commodity prices, crypto, and media trackers.
+
+- Website: https://livemereja.uk/
+- Sitemap: https://livemereja.uk/sitemap.xml

@@ -1,0 +1,11 @@
+name = "livemereja-analyzer"
+main = "index.js"
+compatibility_date = "2025-01-01"
+
+routes = [
+  { pattern = "livemereja.uk/cybersecurity", zone_id = "2513b8529481c0f74c6a89f1556fb2bf" },
+  { pattern = "livemereja.uk/api/scan", zone_id = "2513b8529481c0f74c6a89f1556fb2bf" }
+]
+
+[vars]
+SSL_LABS_API_KEY = ""

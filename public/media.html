@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Live Mereja | The Bible · A Cinematic Series</title>
+    <meta name="description" content="The Bible · A Cinematic Series — watch the full Bible cinematic series in-page, newest to oldest. Plus AI Business Assets dashboard with NPU speed ladder, Copilot+ PC models, desktops, gaming PCs and servers comparison.">
+    <link rel="canonical" href="https://livemereja.uk/media.html">
+    <meta property="og:title" content="Live Mereja | The Bible · A Cinematic Series">
+    <meta property="og:description" content="The Bible · A Cinematic Series — watch the full Bible cinematic series in-page, newest to oldest.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://livemereja.uk/media.html">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Live Mereja",
+      "url": "https://livemereja.uk",
+      "logo": "https://livemereja.uk/LM-logo.png"
+    }
+    </script>
+    <style>
+        /* ========== GLOBAL RESET + VARIABLES ========== */
+        :root { 
+            --mereja-blue: #0F52BA; 
+            --mereja-yellow: #fcd116; 
+            --dark-bg: #000b1a;
+            --card-bg: rgba(0,0,0,0.65);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, 'Inter', -apple-system, sans-serif;
+            background-color: var(--dark-bg);
+            color: white;
+            overflow-x: hidden;
+        }
+        /* ========== STICKY NAVBAR (pure white logo) ========== */
+        .header-wrapper {
+            background: linear-gradient(135deg, var(--mereja-blue) 0%, #0a3d8a 100%);
+            border-bottom: 4px solid var(--mereja-yellow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+        .navbar-wide {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 40px;
+            flex-wrap: wrap;
+        }
+        .logo-text {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin: 0;
+            color: white;
+            background: none;
+            letter-spacing: -1px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        .nav-links { 
+            list-style: none; 
+            display: flex; 
+            gap: 34px; 
+            margin: 0; 
+            padding: 0; 
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links li a { 
+            color: #f0f0f0; 
+            text-decoration: none; 
+            font-weight: 700; 
+            font-size: 1.05rem; 
+            transition: all 0.2s ease; 
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 8px 0;
+            position: relative;
+        }
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--mereja-yellow);
+            transition: width 0.25s ease;
+        }
+        .nav-links li a:hover::after,
+        .nav-links li a.active::after {
+            width: 100%;
+        }
+        .nav-links li a:hover, 
+        .nav-links li a.active { 
+            color: var(--mereja-yellow); 
+        }
+
+        @media (max-width: 1100px) {
+            .navbar-wide {
+                flex-direction: column;
+                padding: 16px 20px;
+                gap: 16px;
+            }
+            .logo-text {
+                font-size: 2.2rem;
+            }
+            .nav-links {
+                gap: 20px;
+                justify-content: center;
+            }
+        }
+        @media (max-width: 680px) {
+            .nav-links li a {
+                font-size: 0.8rem;
+            }
+            .nav-links {
+                gap: 12px;
+            }
+        }
+        @media (max-width: 600px) {
+            .logo-text { font-size: 1.9rem; }
+            .navbar-wide { padding: 12px 14px; gap: 12px; }
+            .nav-links { gap: 10px; }
+            .nav-links li a { font-size: 0.72rem; padding: 6px 0; }
+            .dashboard-label { font-size: 0.78rem; letter-spacing: 1px; padding: 10px 6px; }
+            .section-label { font-size: 0.85rem; padding: 12px; }
+            table { font-size: 0.72rem; }
+            th, td { padding: 10px 6px; }
+            .view-cell { font-size: 0.72rem; }
+            .tracker-scroll-box { height: 520px; }
+            .social-feed-container { height: 480px; }
+            .gk-section { padding: 16px 14px 22px; border-radius: 18px; }
+            .gk-title { font-size: 1.25rem; padding-left: 12px; }
+            .player-caption { font-size: 0.75rem; }
+        }
+
+        /* ========== DASHBOARD HEADER ========== */
+        .dashboard-label {
+            background: linear-gradient(90deg, #0a2e5e, var(--mereja-blue));
+            color: var(--mereja-yellow);
+            text-align: center;
+            padding: 12px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 1rem;
+            border-bottom: 2px solid var(--mereja-yellow);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+        }
+
+        /* ========== 3-COLUMN LAYOUT ========== */
+        .container-wrapper {
+            max-width: 1800px;
+            margin: 30px auto;
+            padding: 0 24px;
+        }
+        .triple-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            align-items: start;
+        }
+        @media (max-width: 1100px) {
+            .triple-grid {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+            .tracker-scroll-box,
+            .social-feed-container {
+                height: 560px;
+            }
+            .container-wrapper {
+                margin: 20px auto;
+                padding: 0 16px;
+            }
+        }
+        .hub-column {
+            background: rgba(5, 15, 30, 0.7);
+            backdrop-filter: blur(2px);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            overflow: hidden;
+            transition: transform 0.2s;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.5);
+        }
+        .section-label {
+            font-size: 1rem;
+            letter-spacing: 1px;
+            font-weight: 900;
+            text-transform: uppercase;
+            background: var(--mereja-blue);
+            padding: 14px 16px;
+            border-left: 8px solid var(--mereja-yellow);
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .section-label i {
+            font-size: 1.3rem;
+        }
+
+        /* LEFT COLUMN: MEDIA PLAYER */
+        .media-card {
+            background: #0a0f1a;
+            border-radius: 12px;
+            margin: 12px;
+            overflow: hidden;
+            border: 1px solid #2a3a60;
+        }
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            background: #000;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .player-caption {
+            background: #0F52BA20;
+            padding: 12px;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border-top: 1px solid var(--mereja-yellow);
+            color: #ddd;
+        }
+
+        /* MIDDLE COLUMN: TRACKER */
+        .tracker-scroll-box {
+            height: 680px;
+            overflow-y: auto;
+            background: #010a14;
+            scrollbar-width: thin;
+            scrollbar-color: var(--mereja-yellow) #1e2a3a;
+        }
+        .tracker-scroll-box::-webkit-scrollbar {
+            width: 6px;
+        }
+        .tracker-scroll-box::-webkit-scrollbar-track {
+            background: #1e2a3a;
+        }
+        .tracker-scroll-box::-webkit-scrollbar-thumb {
+            background: var(--mereja-yellow);
+            border-radius: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+            font-family: 'Segoe UI', monospace;
+        }
+        th {
+            background: #0a1e32;
+            padding: 12px 10px;
+            text-align: left;
+            color: var(--mereja-yellow);
+            position: sticky;
+            top: 0;
+            backdrop-filter: blur(4px);
+            font-weight: 800;
+        }
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            font-weight: 600;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+        }
+        .row-green { background-color: #009b3a; color: white; }
+        .row-yellow { background-color: #e6b800; color: #111; }
+        .row-red { background-color: #b22234; color: white; }
+        .row-total { 
+            background: #0F52BA !important; 
+            border-top: 3px solid var(--mereja-yellow);
+            font-weight: 900;
+            font-size: 0.9rem;
+        }
+        .view-cell {
+            text-align: right;
+            font-family: 'Courier New', monospace;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+        }
+        .scale-up {
+            animation: scalePulse 0.35s ease-out;
+        }
+        @keyframes scalePulse {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.2); color: var(--mereja-yellow); }
+            100% { transform: scale(1); }
+        }
+
+        /* RIGHT COLUMN: SOCIAL FEED */
+        .social-feed-container {
+            height: 680px;
+            overflow-y: auto;
+            background: #030c17;
+            padding: 12px;
+            scrollbar-width: thin;
+        }
+        .twitter-timeline-wrapper {
+            background: #0f1922;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        /* ========== NEW: GENERAL KNOWLEDGE SECTION (2 CHANNELS) ========== */
+        .gk-section {
+            margin-top: 42px;
+            background: linear-gradient(145deg, #051a2c, #010d1a);
+            border-radius: 28px;
+            border: 1px solid rgba(252, 209, 22, 0.4);
+            padding: 20px 24px 28px;
+            box-shadow: 0 15px 30px -10px black;
+        }
+        .gk-title {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #ffe6b3, var(--mereja-yellow));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            border-left: 6px solid var(--mereja-yellow);
+            padding-left: 20px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .gk-title:before {
+            content: "🧠";
+            font-size: 2rem;
+            background: none;
+            -webkit-background-clip: unset;
+            color: var(--mereja-yellow);
+        }
+        .gk-double {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 28px;
+        }
+        .gk-channel-card {
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(3px);
+            border-radius: 24px;
+            border: 1px solid #2c5270;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .gk-channel-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -12px rgba(0,0,0,0.6);
+            border-color: var(--mereja-yellow);
+        }
+        .gk-channel-header {
+            background: #0F52BAc9;
+            padding: 12px 20px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid var(--mereja-yellow);
+        }
+        .gk-channel-header i {
+            font-size: 1.6rem;
+        }
+        .gk-embed {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            background: #000;
+        }
+        .gk-embed iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        /* Explicit ordered player for The Bible · A Cinematic Series */
+        #bible-yt-player {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+        #bible-yt-player iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .bible-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: #07131f;
+            border-top: 1px solid #2c5270;
+            flex-wrap: wrap;
+        }
+        .bible-nav-btn {
+            flex: 0 0 auto;
+            background: var(--mereja-blue);
+            color: #fff;
+            border: 2px solid var(--mereja-yellow);
+            border-radius: 30px;
+            padding: 10px 20px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s, transform 0.1s;
+        }
+        .bible-nav-btn:hover:not(:disabled) {
+            background: var(--mereja-yellow);
+            color: #000;
+        }
+        .bible-nav-btn:active:not(:disabled) {
+            transform: scale(0.96);
+        }
+        .bible-nav-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        .bible-select {
+            flex: 1 1 220px;
+            min-width: 0;
+            background: #0a1e32;
+            color: var(--mereja-yellow);
+            border: 2px solid #2c5270;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            outline: none;
+        }
+        .bible-select:focus {
+            border-color: var(--mereja-yellow);
+        }
+        @media (max-width: 520px) {
+            .bible-nav-btn {
+                flex: 1 1 auto;
+                padding: 10px 12px;
+            }
+            .bible-select {
+                order: -1;
+                flex: 1 1 100%;
+            }
+        }
+        /* INLINE CHANNEL PLAYERS — every channel plays on this page */
+        .gk-placeholder {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(rgba(5, 20, 40, 0.4), rgba(0, 8, 20, 0.88));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: opacity 0.25s ease;
+        }
+        .gk-placeholder-gk {
+            background:
+                linear-gradient(rgba(5, 20, 40, 0.4), rgba(0, 8, 20, 0.88)),
+                url('https://i.ytimg.com/vi/Xs94KBeIiAo/hqdefault.jpg') center/cover no-repeat;
+        }
+        .gk-placeholder-revisionists {
+            background:
+                linear-gradient(rgba(5, 20, 40, 0.35), rgba(0, 8, 20, 0.8)),
+                url('https://i.ytimg.com/vi/t5b6wYMh7gE/hqdefault.jpg') center/cover no-repeat;
+        }
+        .gk-placeholder-bible {
+            background:
+                linear-gradient(rgba(20, 10, 40, 0.35), rgba(5, 0, 15, 0.82)),
+                url('https://i.ytimg.com/vi/b7Y1ifcBJug/hqdefault.jpg') center/cover no-repeat;
+        }
+        .gk-play-btn {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: rgba(252, 209, 22, 0.95);
+            color: #000;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-left: 6px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            border: 2px solid #fff;
+            transition: transform 0.2s ease;
+        }
+        .gk-placeholder:hover .gk-play-btn {
+            transform: scale(1.12);
+        }
+        .gk-placeholder-text {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: #fff;
+            text-align: center;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+            letter-spacing: 0.5px;
+            padding: 0 12px;
+        }
+        .gk-live-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 2;
+            background: rgba(0, 0, 0, 0.7);
+            color: var(--mereja-yellow);
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid rgba(252, 209, 22, 0.5);
+        }
+        .gk-footer-link {
+            padding: 12px 16px;
+            background: #07131f;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+        .gk-footer-link a {
+            color: var(--mereja-yellow);
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .gk-footer-link a:hover {
+            text-decoration: underline;
+            color: white;
+        }
+        @media (max-width: 900px) {
+            .gk-double {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .gk-title {
+                font-size: 1.6rem;
+            }
+        }
+        .attribution {
+            text-align: center;
+            font-size: 0.7rem;
+            padding: 20px;
+            color: #aaa;
+            border-top: 1px solid #1f3a5f;
+            margin-top: 40px;
+        }
+
+        /* ========== AI BUSINESS ASSETS DASHBOARD (namespaced) ========== */
+        .ai-dashboard{
+            --ai-bg:#eef1f4;--ai-card:#fff;--ai-ink:#14202b;--ai-mute:#5b6b7a;--ai-line:#d5dce3;
+            --ai-none:#9aa7b3;--ai-basic:#c98a1b;--ai-cp:#0b8a7a;--ai-acc:#1d4ed8;
+            box-sizing:border-box;color-scheme:light;
+        }
+        .ai-dashboard[data-theme="dark"]{
+            --ai-bg:#0f1720;--ai-card:#17212c;--ai-ink:#e8eef4;--ai-mute:#97a6b4;--ai-line:#2a3846;
+            --ai-none:#6d7c8a;--ai-basic:#e0a53c;--ai-cp:#2cc4ae;--ai-acc:#7aa2ff;color-scheme:dark;
+        }
+        .ai-dashboard{background:var(--ai-bg);color:var(--ai-ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+        .ai-dashboard .ai-w{max-width:1200px;margin:0 auto;padding:20px 16px 48px}
+        .ai-dashboard h1,.ai-dashboard h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0}
+        .ai-dashboard h1{font-size:clamp(26px,4vw,38px);line-height:1.1}
+        .ai-dashboard h2{font-size:21px;margin:30px 0 10px}
+        .ai-dashboard .ai-sub{color:var(--ai-mute);max-width:70ch;margin:8px 0 0}
+        .ai-dashboard .ai-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:18px}
+        .ai-dashboard .ai-k{background:var(--ai-card);border:1px solid var(--ai-line);border-radius:8px;padding:12px 14px}
+        .ai-dashboard .ai-k b{display:block;font:700 24px "Bricolage Grotesque",sans-serif}
+        .ai-dashboard .ai-k span{color:var(--ai-mute);font-size:13px}
+        .ai-dashboard .ai-ladder{background:var(--ai-card);border:1px solid var(--ai-line);border-radius:8px;padding:16px;overflow-x:auto}
+        .ai-dashboard .ai-lr{display:grid;grid-template-columns:150px 1fr 56px;gap:10px;align-items:center;margin:6px 0;min-width:420px;font-size:13px}
+        .ai-dashboard .ai-tr{position:relative;height:16px;background:var(--ai-bg);border-radius:3px}
+        .ai-dashboard .ai-bar{height:100%;border-radius:3px}
+        .ai-dashboard .ai-th{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ai-ink)}
+        .ai-dashboard .ai-thl{font-size:12px;color:var(--ai-mute);margin:2px 0 0 160px}
+        .ai-dashboard .ai-ctl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+        .ai-dashboard .ai-ctl select,.ai-dashboard .ai-ctl input{font:inherit;padding:8px 10px;border:1px solid var(--ai-line);border-radius:6px;background:var(--ai-card);color:var(--ai-ink)}
+        .ai-dashboard .ai-ctl input{flex:1;min-width:180px}
+        .ai-dashboard .ai-tw{overflow-x:auto;background:var(--ai-card);border:1px solid var(--ai-line);border-radius:8px}
+        .ai-dashboard .ai-tw table{border-collapse:collapse;width:100%;min-width:900px;font-size:13.5px}
+        .ai-dashboard .ai-tw th,.ai-dashboard .ai-tw td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--ai-line);vertical-align:top}
+        .ai-dashboard .ai-tw th{position:sticky;top:0;background:var(--ai-card);cursor:pointer;white-space:nowrap;font-weight:600}
+        .ai-dashboard .ai-tw th:hover{color:var(--ai-acc)}
+        .ai-dashboard .ai-tw tr:last-child td{border-bottom:0}
+        .ai-dashboard .ai-tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;color:#fff;white-space:nowrap}
+        .ai-dashboard .ai-t3{background:#6d4fc2}.ai-dashboard .ai-t0{background:var(--ai-none)}
+        .ai-dashboard .ai-t1{background:var(--ai-basic)}.ai-dashboard .ai-t2{background:var(--ai-cp)}
+        .ai-dashboard .ai-rm{color:var(--ai-mute);min-width:240px}.ai-dashboard .ai-br{font-weight:600;white-space:nowrap}
+        .ai-dashboard .ai-note{color:var(--ai-mute);font-size:13px;margin-top:10px}
+        .ai-dashboard .ai-vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+        .ai-dashboard .ai-vs div{background:var(--ai-card);border:1px solid var(--ai-line);border-radius:8px;padding:12px 14px;font-size:14px}
+        .ai-dashboard .ai-vs b{display:block;margin-bottom:4px}
+        .ai-dashboard :focus-visible{outline:2px solid var(--ai-acc);outline-offset:2px}
+    </style>
+</head>
+<body>
+
+<header class="header-wrapper">
+    <nav class="navbar-wide">
+        <h1 class="logo-text">Live Mereja</h1>
+        <ul class="nav-links">
+            <li><a href="index">Home</a></li>
+            <li><a href="media" class="active">Media</a></li>
+            <li><a href="cybersecurity">🛡️ Cyber</a></li>
+            <li><a href="developer">{ } Dev</a></li>
+            <li><a href="ai">AI</a></li>
+            <li><a href="market">Market</a></li>
+            <li><a href="crypto">Crypto</a></li>
+            <li><a href="finance">Finance</a></li>
+            <li><a href="contact">Contact</a></li>
+        </ul>
+    </nav>
+ </header>
+
+<div class="container-wrapper">
+    <!-- ========== BIBLE CINEMATIC SERIES SECTION ========== -->
+    <div class="gk-section">
+        <div class="gk-title">
+            The Bible · A Cinematic Series
+        </div>
+        <div class="gk-double" style="grid-template-columns: minmax(280px, 1000px); justify-content: center;">
+            <!-- The Bible · A Cinematic Series (autoplays every video newest → oldest) -->
+            <div class="gk-channel-card">
+                <div class="gk-channel-header" style="font-size: 1.4rem; padding: 14px 22px;">
+                    <span>✝️</span> The Bible · A Cinematic Series
+                </div>
+                <div class="gk-embed" style="padding-bottom: 52.25%;">
+                    <span class="gk-live-badge" id="bible-badge" style="display:none;">● AUTOPLAYING</span>
+                    <div id="bible-yt-player"></div>
+                </div>
+                <div class="gk-footer-link">
+                    📖 Full series plays on this page | <a href="https://www.youtube.com/@TheBibleACinematicSeries/videos" target="_blank" rel="noopener">Open on YouTube ↗</a>
+                </div>
+                <div style="background: #12071f; padding: 8px; text-align: center; font-size: 0.8rem; border-top: 1px solid #4a3a7a;">
+                    🔇 Starts muted (browser rule) — tap the player to unmute · playing newest → oldest · <span id="bible-now-playing">loading…</span>
+                </div>
+                <div class="bible-controls">
+                    <button type="button" class="bible-nav-btn" id="bible-prev" title="Previous video">◀ Back</button>
+                    <select class="bible-select" id="bible-select" aria-label="Select a video">
+                        <option value="">Loading episodes…</option>
+                    </select>
+                    <button type="button" class="bible-nav-btn" id="bible-next" title="Next video">Next ▶</button>
+                </div>
+            </div>
+        </div>
+        <div style="margin-top: 16px; text-align: center; font-size: 0.75rem; opacity: 0.8;">
+            ⚡ Watch the full Bible cinematic series in-page
+        </div>
+    </div>
+
+    <!-- ========== AI BUSINESS ASSETS DASHBOARD SECTION ========== -->
+    <div class="gk-section">
+        <div class="gk-title">
+            <span>🤖</span> AI Business Assets Dashboard
+        </div>
+        <div class="ai-dashboard" data-theme="dark">
+            <div class="ai-w">
+                <h1>AI Business Assets</h1>
+                <p class="ai-sub">Intel Core i5/i7 (Gen 12 onward), Core 5/7, and Core Ultra series, plus desktops, gaming PCs and servers, with the closest equivalent model from each major brand. Sort any column, filter by brand or AI level, and read the remark on each row. New releases are checked every 24 hours.</p>
+                <div class="ai-kpis" id="ai-kpis"></div>
+
+                <h2>NPU speed ladder</h2>
+                <div class="ai-ladder" id="ai-ladder"></div>
+                <div class="ai-thl">Black line = 40 TOPS, Microsoft’s minimum for Copilot+ PC features</div>
+
+                <div id="ai-rel" hidden><h2>New releases found</h2>
+                <div class="ai-tw"><table style="min-width:600px"><thead><tr><th>Found</th><th>Type</th><th>Source</th><th>Product</th><th>Price</th></tr></thead><tbody id="ai-nr"></tbody></table></div>
+                <p class="ai-note" id="ai-upd"></p></div>
+
+                <h2>Model comparison</h2>
+                <div class="ai-ctl">
+                <select id="ai-fb"><option value="">All brands</option></select>
+                <select id="ai-fa"><option value="">All AI levels</option><option value="2">Copilot+ (40+ TOPS)</option><option value="1">Basic NPU (10–13 TOPS)</option><option value="0">No NPU</option><option value="3">GPU / accelerator</option></select>
+                <select id="ai-fs"><option value="">All segments</option><option>Business</option><option>Consumer</option><option>Desktop</option><option>Gaming</option><option>Server</option></select>
+                <input id="ai-q" placeholder="Search chip, model or remark" aria-label="Search">
+                </div>
+                <div class="ai-tw"><table><thead><tr id="ai-hd"></tr></thead><tbody id="ai-tb"></tbody></table></div>
+                <p class="ai-note">NPU figures are Intel’s published peak numbers for the chip family (about 11 TOPS Meteor Lake, 12–13 Arrow Lake U/H, 40–48 Lunar Lake, around 50 Panther Lake). Exact SKUs, RAM options and prices vary by region and change often, so confirm with the seller before buying. Gaming PCs, workstations and servers show “GPU” because their AI speed comes from graphics cards or accelerators (NVIDIA RTX, H100/H200, AMD Instinct), not an NPU, and cannot be compared in TOPS with the NPU figures here. Server CPUs (Xeon, EPYC) also run smaller models on the CPU itself.</p>
+
+                <h2>Which chip generation to pick</h2>
+                <div class="ai-vs">
+                <div><b>Gen 12–13 Core i5/i7 and Core 5/7 120U/150U</b>No NPU. Fine for office work, cheapest. Avoid if you want any on-device AI features.</div>
+                <div><b>Core Ultra Series 1 (Meteor Lake, 1xx)</b>First NPU, about 11 TOPS. Good battery gains over Gen 13. Often discounted.</div>
+                <div><b>Core Ultra Series 2, U/H (2xxU, 2xxH)</b>NPU about 12–13 TOPS. Upgradeable RAM on most business models. Not Copilot+.</div>
+                <div><b>Core Ultra Series 2, V (Lunar Lake)</b>NPU 40–48 TOPS, Copilot+ ready, best battery. RAM is soldered, so buy 32 GB if you can.</div>
+                <div><b>Core Ultra Series 3 (Panther Lake)</b>Newest, NPU about 50 TOPS and stronger graphics. Limited stock and higher prices for now.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="attribution">
+        📡 Live Mereja Performance Hub • Data sourced from Google Sheets • Social feed via official X timeline • General Knowledge channels added 🧠
+    </div>
+</div>
+
+<!-- TWITTER WIDGET LOADER -->
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+
+<script>
+    // ============================================================
+    //  INLINE CHANNEL PLAYERS (click-to-play)
+    //  Every channel plays directly on this page — no redirect to
+    //  YouTube. Clicking / tapping the placeholder drops in an
+    //  embedded player right inside the card.
+    // ============================================================
+    function setupInlinePlayers() {
+        const cards = document.querySelectorAll('.gk-channel-card[data-embed]');
+        cards.forEach(function (card) {
+            const ph = card.querySelector('.gk-placeholder');
+            if (!ph) return;
+
+            const play = function () {
+                if (card.getAttribute('data-started') === '1') return;
+                card.setAttribute('data-started', '1');
+
+                const frame = document.createElement('iframe');
+                frame.setAttribute('src', card.getAttribute('data-embed'));
+                frame.setAttribute('title', card.querySelector('.gk-channel-header').textContent.trim());
+                frame.setAttribute('frameborder', '0');
+                frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+                frame.setAttribute('allowfullscreen', '');
+
+                ph.parentNode.insertBefore(frame, ph);
+                ph.style.display = 'none';
+
+                const badge = card.querySelector('.gk-live-badge');
+                if (badge) badge.style.display = 'none';
+            };
+
+            ph.addEventListener('click', play);
+            ph.addEventListener('touchstart', function (e) {
+                e.preventDefault();
+                play();
+            }, { passive: false });
+
+            if (card.getAttribute('data-autoplay') === '1') {
+                play();
+            }
+        });
+    }
+
+    window.addEventListener('DOMContentLoaded', setupInlinePlayers);
+</script>
+
+<script>
+    // additional twitter widget reload
+    (function() {
+        if (window.twttr && twttr.widgets) {
+            setTimeout(() => { twttr.widgets.load(); }, 1000);
+        }
+    })();
+</script>
+
+<!-- ============================================================
+     THE BIBLE · A CINEMATIC SERIES — ORDERED QUEUE PLAYER
+     Every video of the channel, played newest -> oldest.
+     Autoplays muted (browser rule), then chains through the list.
+     ============================================================ -->
+<script>
+    // Full channel catalogue in upload order (latest -> oldest).
+    var BIBLE_VIDEOS = [
+        { id: 'OQ-Lw-wUkxY', title: 'The Book of Judges | 4K Full Movie' },
+        { id: 'b7Y1ifcBJug', title: 'The Book of Joshua | Full Movie 4K' },
+        { id: '_B9qxZSPg8M', title: 'The Book of Deuteronomy | Full Movie 4K' },
+        { id: 'TOm7GDQUYFY', title: 'The Book of Numbers | Full Movie 4K' },
+        { id: 'tzq0C5lIt8k', title: 'The Book of Leviticus | Full Movie 4K' },
+        { id: '7zTUhgOpgXs', title: 'The Book of Exodus | Full Movie 4K' },
+        { id: 'i_jYpdEBMzc', title: 'The Book of Genesis | Full Movie 4K' },
+        { id: '2gnEbLUiMtE', title: 'The Book of Exodus in 3 Minutes' },
+        { id: 'MsX5mW33KVc', title: 'Exodus 40: The Glory of the Lord | S02E06' },
+        { id: 'a1zgvSLR8NY', title: 'Exodus 36-39: Building the Tabernacle | S02E06' },
+        { id: 'qUD8A6XKdSM', title: 'Exodus 34: Moses Makes New Tablets | S02E06' },
+        { id: 'OlEupurcy0g', title: "Exodus 33: The Promise of God's Presence | S02E06" },
+        { id: 'kya72_q-tvU', title: 'Exodus 32: The Golden Calf | S02E06' },
+        { id: '8x5GmdQoN5U', title: 'Exodus 31: Written By God | S02E05' },
+        { id: 'Yo1-3qAaaWg', title: 'Exodus 26-30: The Tabernacle | S02E05' },
+        { id: 'RetLzqDm3xE', title: 'Exodus 25: The Ark of the Covenant | S02E05' },
+        { id: 'lX-PN0J7j2w', title: 'Exodus 24: The Covenant Confirmed | S02E05' },
+        { id: 'I395yJmjlb0', title: 'Exodus 23: Justice, Sabbaths and the Promised Land | S02E05' },
+        { id: 'Hvuhm-ahg4o', title: 'Exodus 22: Laws of Restitution | S02E05' },
+        { id: 'Pm0LKgiMIo8', title: 'Exodus 21: Laws of Justice | S02E05' },
+        { id: '0pe0RrZL9Mk', title: 'Exodus 20: The Ten Commandments | S02E05' },
+        { id: 'XGUodeLPLBA', title: 'Exodus 19: Israel Comes to Mount Sinai (Part 1) | S02E04' },
+        { id: 'PkIrxK3qAiM', title: "Exodus 18: Jethro's Advice | S02E04" },
+        { id: 'aOZCUiy-Elc', title: 'Exodus 17: Victory over the Amalekites | S02E04' },
+        { id: 't-OqeltOcXY', title: 'Exodus 17: Water from the Rock | S02E04' },
+        { id: 'fW22KKeCBYY', title: 'Exodus 16: Bread from Heaven | S02E04' },
+        { id: 'vARknOOL2Wc', title: 'Exodus 15: The Song of Moses | S02E04' },
+        { id: '5viSlRbuzVQ', title: 'Exodus 14: The Red Sea Crossing | S02E03' },
+        { id: 'bL0wcp1EN-I', title: 'Exodus 13: The Pillar of Cloud and Fire | S02E03' },
+        { id: 'Ckt0Es0vz9o', title: 'Exodus 12: The Passover Instituted | S02E03' },
+        { id: 'lshDD30VL3U', title: 'Exodus 11: The Final Plague Announced | S02E02' },
+        { id: 'fIIp3ZlkDfI', title: 'Exodus 10: Locusts and Darkness | S02E02' },
+        { id: 'tRZ_pQRFjzs', title: 'Exodus 9: Livestock, Boils and Hail | S02E02' },
+        { id: '3ECzq9PuIlc', title: 'Exodus 8: The Plagues of Frogs, Lice and Flies | S02E02' },
+        { id: '8CSUv8rWKqI', title: 'Exodus 7: The First Plague: Waters Become Blood | S02E01' },
+        { id: 'eAeti23nPcI', title: 'Exodus 6: God Renews His Promise to Israel | S02E01' },
+        { id: 'nS8HzzLPfzg', title: 'Exodus 5: First Encounter with Pharaoh | S02E01' },
+        { id: '28mAO0b-X6A', title: 'Exodus 4: Miraculous Signs for Pharaoh | S02E01' },
+        { id: '6ACydxG9H9E', title: 'Exodus 3: Moses at the Burning Bush | S02E01' },
+        { id: 'TaGM7lWNX0M', title: 'Exodus 2: Moses Is Born | S02E01' },
+        { id: 'x4UICMAtk5Y', title: "Exodus 1: Israel's Suffering in Egypt | S02E01" },
+        { id: 'bKYLQ1RwXiA', title: 'Genesis 50: Burial of Jacob | S01E01' },
+        { id: 'CfVb2TrQcXU', title: "Genesis 49: Jacob's Last Words to His Sons | S01E01" },
+        { id: 'nbJ_V6xQeN4', title: "Genesis 48: Jacob Blesses Joseph's Sons | S01E01" },
+        { id: 'HRzvGEANDgE', title: 'Genesis 47: Jacob Blesses Pharaoh | S01E01' },
+        { id: '5wmXv7lIAhg', title: "Genesis 46: Jacob's Journey to Egypt | S01E01" },
+        { id: 'J7Z_oL6yTNA', title: 'Genesis 44-46: Joseph Revealed to His Brothers | S01E01' },
+        { id: 'S7u4aqOsYF4', title: "Genesis 44: Joseph's Cup | S01E01" },
+        { id: 'tUcgjViAttk', title: "Genesis 43: Joseph's Brothers Return with Benjamin | S01E01" },
+        { id: 'QFPq_RsRuqc', title: "Genesis 42: Joseph's Brothers Go to Egypt | S01E01" },
+        { id: 'HvBGylPDOP0', title: "Genesis 41: Pharaoh's Dreams and Joseph's Rise to Power | S01E01" },
+        { id: 'Wv0JhTKKSKE', title: "Genesis 40: The Prisoners' Dreams | S01E01" },
+        { id: 'PVKenOrLd_Q', title: 'Genesis 39: Joseph a Slave in Egypt | S01E01' },
+        { id: '6wyUeywLErE', title: 'Genesis 37: Joseph Sold by His Brothers | S01E01' },
+        { id: 'Ffza9BoLuqc', title: 'Genesis 35: Jacob Returns to Bethel | S01E01' },
+        { id: 'weXtv46T70k', title: 'Genesis 32: Wrestling with God | S01E01' },
+        { id: '9XchzQW7Vdo', title: 'Genesis 34: The Dinah Incident | S01E01' },
+        { id: 'PfxSRyNgKso', title: 'Genesis 32: Esau Comes to Meet Jacob | S01E01' },
+        { id: '1ybvP6dheo4', title: 'Genesis 31: Jacob & Laban (Part 2) | S01E01' },
+        { id: 'QnjCxHBVsIo', title: 'Genesis 29 & 30: Jacob & Laban (Part 1) | S01E01' },
+        { id: '6t9hvPqC9Qo', title: "Genesis 28: Jacob's Vow at Bethel | S01E01" },
+        { id: 'p2bhPk4BQgQ', title: 'Genesis 27: Isaac Blesses Jacob | S01E01' },
+        { id: 'lPqzzN9ccSE', title: "Genesis 22: Abraham's Faith Confirmed | S01E01" },
+        { id: 'B_2hQMUJSN0', title: 'Genesis 25: Esau Sells His Birthright | S01E01' },
+        { id: 'ZGo47Uy-eJA', title: "Genesis 19: Sodom's Depravity | S01E01" }
+    ];
+
+    var biblePlayer = null;
+    var bibleIndex = 0;
+
+    function bibleSyncUi() {
+        var nowEl = document.getElementById('bible-now-playing');
+        if (nowEl && BIBLE_VIDEOS[bibleIndex]) {
+            nowEl.textContent = 'playing ' + (bibleIndex + 1) + '/' + BIBLE_VIDEOS.length + ' · ' + BIBLE_VIDEOS[bibleIndex].title;
+        }
+        var sel = document.getElementById('bible-select');
+        if (sel) sel.value = String(bibleIndex);
+        var prev = document.getElementById('bible-prev');
+        var next = document.getElementById('bible-next');
+        if (prev) prev.disabled = bibleIndex <= 0;
+        if (next) next.disabled = bibleIndex >= BIBLE_VIDEOS.length - 1;
+    }
+
+    // Jump to any episode by index (newest = 0)
+    function bibleLoadIndex(i) {
+        if (i < 0) i = 0;
+        if (i > BIBLE_VIDEOS.length - 1) i = BIBLE_VIDEOS.length - 1;
+        bibleIndex = i;
+        if (biblePlayer && biblePlayer.loadVideoById) {
+            biblePlayer.loadVideoById(BIBLE_VIDEOS[i].id);
+        }
+        bibleSyncUi();
+    }
+
+    function bibleBuildSelect() {
+        var sel = document.getElementById('bible-select');
+        if (!sel) return;
+        sel.innerHTML = '';
+        for (var i = 0; i < BIBLE_VIDEOS.length; i++) {
+            var opt = document.createElement('option');
+            opt.value = String(i);
+            opt.textContent = (i + 1) + '. ' + BIBLE_VIDEOS[i].title;
+            sel.appendChild(opt);
+        }
+        sel.value = String(bibleIndex);
+
+        sel.addEventListener('change', function () {
+            var idx = parseInt(sel.value, 10);
+            if (!isNaN(idx)) bibleLoadIndex(idx);
+        });
+
+        var prev = document.getElementById('bible-prev');
+        var next = document.getElementById('bible-next');
+        if (prev) prev.addEventListener('click', function () { bibleLoadIndex(bibleIndex - 1); });
+        if (next) next.addEventListener('click', function () { bibleLoadIndex(bibleIndex + 1); });
+
+        bibleSyncUi();
+    }
+
+    function onYouTubeIframeAPIReady() {
+        biblePlayer = new YT.Player('bible-yt-player', {
+            videoId: BIBLE_VIDEOS[0].id,
+            playerVars: {
+                autoplay: 1,
+                mute: 1,
+                playsinline: 1,
+                modestbranding: 1,
+                rel: 0,
+                controls: 1,
+                fs: 1,
+                iv_load_policy: 3
+            },
+            events: {
+                onReady: function (e) {
+                    e.target.playVideo();
+                    bibleBuildSelect();
+                    var badge = document.getElementById('bible-badge');
+                    if (badge) badge.style.display = '';
+                },
+                onStateChange: function (e) {
+                    if (e.data === YT.PlayerState.PLAYING) {
+                        if (biblePlayer && biblePlayer.getVideoData) {
+                            var vid = biblePlayer.getVideoData().video_id;
+                            for (var k = 0; k < BIBLE_VIDEOS.length; k++) {
+                                if (BIBLE_VIDEOS[k].id === vid) { bibleIndex = k; break; }
+                            }
+                        }
+                        bibleSyncUi();
+                    } else if (e.data === YT.PlayerState.ENDED) {
+                        if (bibleIndex < BIBLE_VIDEOS.length - 1) {
+                            bibleLoadIndex(bibleIndex + 1);
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    (function loadYouTubeApi() {
+        var tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        tag.async = true;
+        document.head.appendChild(tag);
+    })();
+</script>
+
+<script>
+    // ============================================================
+    //  AI BUSINESS ASSETS DASHBOARD (deployed under Bible section)
+    //  Model comparison, NPU ladder, brand/AI/segment filters.
+    // ============================================================
+    (function(){
+        const D=[
+        ["Dell","Latitude 5440 / 5450","Business","Core i5-1335U / i7-1355U","Gen 13",0,"Upgradeable","Optional","Solid and cheap on the used or refurbished market. No AI hardware."],
+        ["Dell","Pro 14 (PC14250)","Business","Core 5 120U, Ultra 5 235U, Ultra 7 255U/265U","Core 5 / Ultra S2 U",13,"Upgradeable SO-DIMM","Optional","Best value in the UAE market. The Core 5 120U versions have no NPU, so choose an Ultra chip for AI."],
+        ["Dell","Pro 14 Plus (PB14250)","Business","Ultra 5 / Ultra 7 U-series","Ultra S2 U",13,"Check config","Optional","Step-up chassis from the Pro 14 with a more premium build. Same NPU class as the Pro 14."],
+        ["Dell","Pro 14 Premium","Business","Ultra 7 266V vPro","Ultra S2 V",48,"Soldered","Yes","Dell’s thin, light Copilot+ business model. Top pick for on-device AI."],
+        ["Dell","XPS 14","Consumer","Ultra 5/7 V-series or H-series","Ultra S2",47,"Soldered (V)","No","Premium consumer design with a fine display. Confirm the exact chip, since XPS 14 is sold with different generations."],
+        ["HP","EliteBook 840 G10","Business","Core i5-1335U / i7-1355U","Gen 13",0,"Upgradeable","Yes","Reliable fleet laptop. Strong keyboard and security, but no NPU."],
+        ["HP","EliteBook 8 G1i 14","Business","Ultra 5 / Ultra 7 U- and H-series","Ultra S2",13,"Upgradeable","Yes","Direct parallel to the Dell Pro 14 Plus and Lenovo T14. Good manageability."],
+        ["HP","EliteBook Ultra G1i 14","Business","Ultra 7 268V vPro","Ultra S2 V",48,"Soldered","Yes","HP’s Copilot+ Intel flagship. Parallel to the Dell Pro 14 Premium and ThinkPad X1 Carbon."],
+        ["HP","ProBook 4 G1i","Business","Ultra 5 / Ultra 7 U-series","Ultra S2 U",13,"Upgradeable","Optional","Entry business line. Parallel to the Dell Pro 14 and ThinkPad E14."],
+        ["HP","OmniBook 5 / 7 14","Consumer","Ultra 5/7 (H or V-series)","Ultra",47,"Varies","No","Consumer slim line. Some versions are Copilot+, others are not, so check the chip suffix."],
+        ["Lenovo","ThinkPad T14 Gen 4","Business","Core i5-1335U / i7-1355U","Gen 13",0,"Upgradeable","Optional","Best-in-class keyboard and repair access. Older generation, no NPU."],
+        ["Lenovo","ThinkPad T14 Gen 6","Business","Ultra 5 / Ultra 7 U-series","Ultra S2 U",13,"Upgradeable","Optional","Mainstream business choice with strong serviceability."],
+        ["Lenovo","ThinkPad E14 Gen 6/7","Business","Ultra 5 / Ultra 7 H-series","Ultra",13,"Upgradeable","No","Budget ThinkPad. Parallel to the Dell Pro 14 and HP ProBook."],
+        ["Lenovo","ThinkPad X1 Carbon Gen 13","Business","Ultra 7 258V vPro","Ultra S2 V",47,"Soldered","Yes","Lightweight flagship, Copilot+ ready, excellent battery."],
+        ["Lenovo","IdeaPad Slim 5i 14","Consumer","Ultra 5/7 H-series","Ultra",13,"Soldered or varies","No","Good price for light work. Fewer business-grade features."],
+        ["ASUS","ExpertBook B5 / P5","Business","Ultra 5 / Ultra 7 (V on P5)","Ultra S2",47,"Varies","Optional","P5 (V chip) is Copilot+. B-series is the lower-priced business option."],
+        ["ASUS","Zenbook S 14","Consumer","Ultra 7 258V","Ultra S2 V",47,"Soldered","No","Premium OLED ultraportable with Copilot+ AI."],
+        ["ASUS","Zenbook 14 (UX3405)","Consumer","Ultra 5 125H / Ultra 7 155H","Ultra S1",11,"Soldered","No","Older Meteor Lake model. Often discounted."],
+        ["ASUS","Vivobook S14","Consumer","Ultra 7 258V","Ultra S2 V",47,"Soldered","No","Value route into a Copilot+ laptop."],
+        ["Acer","TravelMate P6 14","Business","Ultra 7 (U-series or V)","Ultra",13,"Varies","Optional","Light business laptop, usually priced below Dell and HP."],
+        ["Acer","Swift 14 AI","Consumer","Ultra 7 258V","Ultra S2 V",47,"Soldered","No","Copilot+ at a mid price."],
+        ["Acer","Swift Go 14","Consumer","Ultra 5 125H / Ultra 7 155H","Ultra S1",11,"Soldered","No","OLED option, first-generation NPU only."],
+        ["MSI","Prestige 14 AI+ Evo","Consumer","Ultra 7 258V","Ultra S2 V",47,"Soldered","No","Very light. Copilot+ ready. Fewer service centers in the UAE."],
+        ["MSI","Modern 14","Consumer","Core 5 / Core Ultra 5","Core / Ultra S1",0,"Upgradeable","No","Budget model. The NPU, if any, is basic."],
+        ["Dell","OptiPlex 7020 / 7010 (Tower, SFF, Micro)","Desktop","Core i5-14500 / i7-14700 (Gen 14), i5-13500 (Gen 13)","Gen 13–14",0,"Upgradeable","Yes","Office workhorse. Easy to service, but no NPU."],
+        ["Dell","Pro Tower / Slim / Micro","Desktop","Core Ultra 5 235 / Ultra 7 265 (200S series)","Ultra S2",13,"Upgradeable","Yes","Newer Dell business desktops with a basic NPU. Not Copilot+."],
+        ["Dell","Precision 3680 Tower","Desktop","Core i7-14700 / i9-14900K + RTX workstation GPU","Gen 14",-1,"Upgradeable, ECC optional","Yes","Workstation for CAD and AI. The GPU you choose sets local AI speed."],
+        ["HP","ProDesk 400 / EliteDesk 800 G9","Desktop","Core i5-12500 to i7-13700","Gen 12–13",0,"Upgradeable","Yes","Common fleet desktop. Mini and SFF fit small offices."],
+        ["HP","EliteDesk 8 G1i / Pro desktops","Desktop","Core Ultra 5/7 (200S series)","Ultra S2",13,"Upgradeable","Yes","Current HP business desktops with an NPU. Confirm the exact SKU."],
+        ["HP","Z2 Tower G9","Desktop","Core i7-13700 / i9-13900K + RTX","Gen 13",-1,"Upgradeable, ECC optional","Yes","Workstation class. Strong for local LLMs with a large-VRAM GPU."],
+        ["Lenovo","ThinkCentre M70q / M80q Tiny","Desktop","Core i5-13500T / i7-13700T","Gen 13–14",0,"Upgradeable","Yes","Very small and low power. Verify generation per configuration."],
+        ["Lenovo","ThinkCentre neo 50t / neo 50q","Desktop","Core i5 / i7, Gen 12–14 (newer revisions Core Ultra)","Gen 12–14",0,"Upgradeable","Optional","Entry business line. Confirm the chip before buying."],
+        ["Lenovo","ThinkStation P3 Tower Gen 2","Desktop","Core Ultra 7/9 (200S series) + RTX","Ultra S2",-1,"Upgradeable, ECC optional","Yes","Workstation. GPU choice decides AI performance."],
+        ["Acer","Veriton X / Veriton Mini","Desktop","Core i5 / i7, Gen 12–14","Gen 12–14",0,"Upgradeable","Optional","Lower-priced business desktops, usually below Dell and HP."],
+        ["Dell","Alienware Aurora R16","Gaming","Core i7-14700KF / i9-14900KF + RTX 4070–4090","Gen 14",-1,"Upgradeable","No","High-end prebuilt. GPU AI power is far above any laptop NPU."],
+        ["Dell","Alienware Area-51","Gaming","Core Ultra 9 285K + RTX 50-series","Ultra S2",-1,"Upgradeable","No","Newest Alienware tower for RTX 50 cards. Confirm exact SKUs."],
+        ["Lenovo","Legion Tower 5i / 7i","Gaming","Core i7-14700F / Ultra 7 265KF + RTX 40/50","Gen 14 / Ultra S2",-1,"Upgradeable","No","Good-value prebuilt. Check power supply size before a GPU upgrade."],
+        ["ASUS","ROG Strix GT35 / G-series","Gaming","Core Ultra 9 285K / i9-14900KF + RTX","Gen 14 / Ultra S2",-1,"Upgradeable","No","Premium case and cooling at a high price."],
+        ["MSI","MPG Infinite X3 / MEG Aegis","Gaming","Core i7-14700KF / i9-14900KF + RTX 40/50","Gen 14",-1,"Upgradeable","No","Strong performance for the price."],
+        ["HP","OMEN 45L / Victus","Gaming","Core i7-14700K / Core Ultra 7 + RTX","Gen 14 / Ultra S2",-1,"Upgradeable","No","OMEN is the high end, Victus the entry model."],
+        ["Acer","Predator Orion 5000 / 7000","Gaming","Core i7-14700KF + RTX 40-series","Gen 14",-1,"Upgradeable","No","Easy to find locally. Check cooling."],
+        ["Dell","PowerEdge R760","Server","Xeon Scalable 4th / 5th Gen","Xeon Gen 4–5",-1,"DDR5 ECC","n/a (iDRAC)","Mainstream 2U rack server. Optional GPUs. Xeon AMX speeds up small AI models on the CPU."],
+        ["Dell","PowerEdge R770","Server","Xeon 6","Xeon 6",-1,"DDR5 ECC","n/a (iDRAC)","Newer Xeon 6 generation of the 2U rack server."],
+        ["Dell","PowerEdge XE9680","Server","Xeon + 8 GPUs (NVIDIA H100/H200 or AMD MI300X)","Xeon Gen 4–5",-1,"DDR5 ECC","n/a (iDRAC)","GPU server for AI training and large models. Very high cost and power."],
+        ["HPE","ProLiant DL380 Gen11 / Gen12","Server","Xeon Scalable 4th/5th Gen (Gen11), Xeon 6 (Gen12)","Xeon Gen 4–6",-1,"DDR5 ECC","n/a (iLO)","The most common rack server worldwide. Strong management tools."],
+        ["HPE","ProLiant DL385 Gen11","Server","AMD EPYC 9004 / 9005","EPYC 9004–9005",-1,"DDR5 ECC","n/a (iLO)","AMD alternative to the DL380 with high core counts."],
+        ["Lenovo","ThinkSystem SR650 V3 / V4","Server","Xeon 4th/5th Gen (V3), Xeon 6 (V4)","Xeon Gen 4–6",-1,"DDR5 ECC","n/a (XClarity)","Parallel to Dell R760 and HPE DL380."],
+        ["Lenovo","ThinkSystem SR675 V3","Server","AMD EPYC + up to 8 GPUs","EPYC 9004",-1,"DDR5 ECC","n/a (XClarity)","GPU-focused server for AI work."],
+        ["Supermicro","SuperServer SYS-221H / AS-2025","Server","Xeon (SYS) or EPYC (AS)","Xeon / EPYC",-1,"DDR5 ECC","n/a (IPMI)","Flexible, often cheaper and quick to adopt new CPUs and GPUs."],
+        ["Supermicro","GPU SuperServer SYS-421GE","Server","Xeon + multi-GPU (NVIDIA)","Xeon Gen 4–5",-1,"DDR5 ECC","n/a (IPMI)","Dense GPU node for AI training and inference."],
+        ["Cisco","UCS C240 M7","Server","Xeon Scalable 4th / 5th Gen","Xeon Gen 4–5",-1,"DDR5 ECC","n/a (CIMC)","Enterprise rack server managed through Cisco Intersight."],
+        ["Apple (reference)","MacBook Air M4","Consumer","Apple M4 (not Intel)","M4",38,"Soldered","n/a","Not an i5/i7 laptop, but shown as the AI performance benchmark. Cannot run Windows natively."]
+        ];
+        const lvl=t=>t<0?3:t>=40?2:t>=10?1:0,nm=["No NPU","Basic NPU","Copilot+","GPU / accelerator"];
+        const H=[["Brand",0],["Model",1],["Type",2],["Chip",3],["Gen",4],["NPU TOPS",5],["AI level",5],["RAM",6],["vPro",7],["Remark",8]];
+        let sk=5,sd=-1;
+        const $=i=>document.getElementById(i);
+        [...new Set(D.map(r=>r[0]))].forEach(b=>$("ai-fb").add(new Option(b,b)));
+        $("ai-hd").innerHTML=H.map((h,i)=>`<th data-i="${i}">${h[0]}</th>`).join("");
+        $("ai-hd").onclick=e=>{const i=e.target.dataset.i;if(i==null)return;const k=H[i][1];sd=sk==k?-sd:-1;sk=k;draw()};
+        ["ai-fb","ai-fa","ai-fs","ai-q"].forEach(i=>$(i).oninput=draw);
+        function ladder(rows){const m=rows.filter(r=>r[5]>=0).sort((a,b)=>b[5]-a[5]);const seen=new Set(),out=[];
+        m.forEach(r=>{const k=r[3];if(!seen.has(k)&&out.length<8){seen.add(k);out.push(r)}});
+        $("ai-ladder").innerHTML=out.map(r=>{const l=lvl(r[5]);return `<div class="ai-lr"><span>${r[0]} ${r[1]}</span><div class="ai-tr"><div class="ai-bar ${'ai-t'+l}" style="width:${Math.min(r[5]/55*100,100)}%"></div><div class="ai-th" style="left:${40/55*100}%"></div></div><b>${r[5]}</b></div>`}).join("")}
+        function draw(){
+        const f=D.filter(r=>(!$("ai-fb").value||r[0]==$("ai-fb").value)&&($("ai-fa").value===""||lvl(r[5])==$("ai-fa").value)&&(!$("ai-fs").value||r[2]==$("ai-fs").value)&&(!$("ai-q").value||r.join(" ").toLowerCase().includes($("ai-q").value.toLowerCase())));
+        f.sort((a,b)=>{const x=a[sk],y=b[sk];return (typeof x=="number"?x-y:String(x).localeCompare(y))*sd});
+        $("ai-tb").innerHTML=f.map(r=>{const l=lvl(r[5]);return `<tr><td class="ai-br">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]<0?"GPU":r[5]||"–"}</td><td><span class="ai-tag ${'ai-t'+l}">${nm[l]}</span></td><td>${r[6]}</td><td>${r[7]}</td><td class="ai-rm">${r[8]}</td></tr>`}).join("")||`<tr><td colspan="10">No models match these filters. Clear a filter to see more.</td></tr>`;
+        ladder(f);
+        const c=[0,0,0,0];f.forEach(r=>c[lvl(r[5])]++);
+        $("ai-kpis").innerHTML=`<div class="ai-k"><b>${f.length}</b><span>models shown</span></div><div class="ai-k"><b>${c[2]}</b><span>Copilot+ capable</span></div><div class="ai-k"><b>${c[1]}</b><span>basic NPU</span></div><div class="ai-k"><b>${c[0]}</b><span>no NPU</span></div><div class="ai-k"><b>${c[3]}</b><span>GPU / accelerator</span></div>`}
+        const R=[];const U="";
+        $("ai-nr").innerHTML=R.length?R.map(r=>`<tr><td>${r[0].slice(0,10)}</td><td>${r[5]||"Laptop"}</td><td>${r[1]}</td><td><a href="${r[3]}" target="_blank" rel="noopener">${r[2]}</a></td><td>${r[4]||"–"}</td></tr>`).join(""):"";
+        $("ai-upd").textContent=U?"Last checked: "+U+". Refreshes every 24 hours.":"";$("ai-rel").hidden=!R.length;
+        draw();
+    })();
+</script>
+</body>
+</html>

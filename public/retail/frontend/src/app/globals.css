@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply text-gray-900 bg-white antialiased;
+  }
+}
+
+@layer components {
+  .table-scroll {
+    @apply overflow-x-auto;
+  }
+  .table-scroll::-webkit-scrollbar {
+    @apply h-2;
+  }
+  .table-scroll::-webkit-scrollbar-track {
+    @apply bg-gray-100 rounded;
+  }
+  .table-scroll::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 rounded;
+  }
+}

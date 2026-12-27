@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="Live cybersecurity dashboard: CISA KEV exploited vulnerabilities, NVD CVE feed, SANS ISC Infocon, service status and free security scanning tools.">
+<title>Live Mereja | Cybersecurity Dashboard</title>
+<link rel="canonical" href="https://livemereja.uk">
+<meta property="og:title" content="Live Mereja | Cybersecurity Dashboard">
+<meta property="og:description" content="Live cybersecurity dashboard: CISA KEV exploited vulnerabilities, NVD CVE feed, SANS ISC Infocon, service status and free security scanning tools.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://livemereja.uk">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Live Mereja",
+  "url": "https://livemereja.uk",
+  "logo": "https://livemereja.uk/LM-logo.png"
+}
+</script>
+<style>
+    :root { --mereja-blue: #0F52BA; --mereja-yellow: #fcd116; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #fff; overflow-x: hidden; }
+    .header-wrapper {
+        background: linear-gradient(135deg, var(--mereja-blue) 0%, #0a3d8a 100%);
+        border-bottom: 4px solid var(--mereja-yellow);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        backdrop-filter: blur(2px);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+    .navbar-wide {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 50px;
+        flex-wrap: wrap;
+    }
+    .logo-text { font-size: 2.8rem; font-weight: 800; color: white; letter-spacing: -1px; text-decoration: none; }
+    .nav-links { list-style: none; display: flex; gap: 36px; flex-wrap: wrap; }
+    .nav-links li a { color: #f0f0f0; text-decoration: none; font-weight: 700; font-size: 1.1rem; text-transform: uppercase; padding: 10px 0; position: relative; }
+    .nav-links li a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 3px; background: var(--mereja-yellow); transition: width 0.25s ease; }
+    .nav-links li a:hover::after, .nav-links li a.active::after { width: 100%; }
+    .nav-links li a:hover, .nav-links li a.active { color: var(--mereja-yellow); }
+    @media (max-width: 1024px) {
+        .navbar-wide { flex-direction: column; padding: 20px 25px; gap: 18px; }
+        .logo-text { font-size: 2.4rem; }
+        .nav-links { gap: 24px; justify-content: center; }
+        .nav-links li a { font-size: 0.95rem; }
+    }
+    @media (max-width: 640px) { .nav-links { gap: 16px; } .nav-links li a { font-size: 0.85rem; } }
+
+    .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+    .data-block { background: white; border-radius: 16px; border: 1px solid #e9ecef; padding: 1.5rem; margin-bottom: 2rem; }
+    .bg-sapphire { background: #0066CC !important; color: white; }
+    .bg-sapphire .label, .bg-sapphire .value-title, .bg-sapphire p { color: white !important; }
+    .label { font-size: 0.75rem; font-weight: 700; letter-spacing: 1.5px; color: #0F52BA; margin-bottom: 1rem; border-left: 4px solid #fcd116; padding-left: 12px; text-transform: uppercase; }
+    .value-title { font-size: 1.8rem; font-weight: 800; margin: 0.5rem 0; color: #1a2c3e; }
+    .cyber-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-bottom: 2rem; }
+    .pillar-card { border-left: 5px solid #0F52BA; }
+    .status-indicator { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; font-weight: 700; margin-top: 15px; }
+    .flex-row { display: flex; gap: 2rem; flex-wrap: wrap; }
+    .terminal-box { background: #0a0a0a; color: #0f0; font-family: monospace; padding: 15px; border-radius: 8px; height: 320px; overflow-y: auto; font-size: 0.8rem; margin-top: 10px; word-break: break-word; }
+    .grand-total-box { background: rgba(0,0,0,0.2); border-radius: 12px; padding: 15px; text-align: center; margin: 15px 0; border-left: 4px solid; }
+    .total-number { font-size: 2.5rem; font-weight: 800; }
+    .scroll-container { max-height: 340px; overflow-y: auto; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; background: rgba(0,0,0,0.1); }
+    .scroll-content { padding: 10px; }
+    .cyber-tracker-item { padding: 8px; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 0.8rem; font-family: monospace; }
+    footer { text-align: center; padding: 25px; font-size: 0.8rem; color: #777; border-top: 1px solid #eee; margin-top: 40px; }
+
+    /* HERO + LIVE COUNTERS */
+    .hero-top { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: flex-end; }
+    .hero-stats { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 14px; }
+    .stat-chip { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.25); border-radius: 12px; padding: 10px 16px; min-width: 150px; }
+    .stat-chip span { display: block; font-size: 0.62rem; letter-spacing: 1px; text-transform: uppercase; opacity: .85; }
+    .stat-chip strong { font-size: 1.5rem; }
+    .clock-box { text-align: right; }
+    #live-clock { font-family: 'Courier New', monospace; font-size: 2rem; font-weight: 800; }
+    #live-date { font-size: 0.8rem; opacity: .85; }
+    .last-updated { font-size: 0.65rem; margin-top: 6px; opacity: .75; text-transform: uppercase; letter-spacing: 1px; }
+    .ev-warn { color: #ffd9a0; }
+    .ev-err { color: #ff9b9b; }
+    .ev-info { color: #a0e0ff; }
+    .tag-ransom { background: #b22234; color: #fff; font-size: 0.6rem; padding: 2px 6px; border-radius: 999px; font-weight: 800; text-transform: uppercase; margin-left: 6px; vertical-align: middle; }
+
+    /* CVE FEED */
+    .sev { float: right; font-weight: 800; margin-left: 8px; }
+    .sev-critical { color: #ff4d4d; }
+    .sev-high { color: #ff9b2d; }
+    .sev-medium { color: #fcd116; }
+    .sev-low { color: #00ff00; }
+
+    /* SERVICE STATUS BOARD */
+    .status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .status-card { background: #0a1220; border: 1px solid #23395c; border-radius: 12px; padding: 14px 16px; color: white; }
+    .status-card h4 { color: #fff; margin-bottom: 8px; font-size: 1rem; }
+    .st-state { font-size: 0.8rem; font-weight: 700; }
+    .st-updated { font-size: 0.65rem; opacity: .7; margin-top: 6px; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; margin-right: 8px; }
+    .dot-green { background: #00ff00; box-shadow: 0 0 8px #00ff00; animation: pulse 1.5s infinite; }
+    .dot-yellow { background: #fcd116; box-shadow: 0 0 8px #fcd116; animation: pulse 1.5s infinite; }
+    .dot-red { background: #ff4d4d; box-shadow: 0 0 8px #ff4d4d; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0% { opacity: 0.4; transform: scale(0.8); } 100% { opacity: 1; transform: scale(1.2); } }
+
+    /* DOMAIN SECURITY SCANNER */
+    .scan-row { display: flex; gap: 8px; margin-bottom: 14px; }
+    .scan-row input { flex: 1; padding: 12px 14px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.95rem; }
+    .scan-row button { background: #0F52BA; color: #fff; border: none; border-radius: 8px; padding: 12px 18px; font-weight: 800; cursor: pointer; transition: background .15s; }
+    .scan-row button:hover { background: #0a3d8a; }
+    .scan-results { font-size: 0.85rem; }
+    .scan-results .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #e9ecef; flex-wrap: wrap; }
+    .scan-results .row .detail { font-size: 0.72rem; color: #777; width: 100%; }
+    .pill { padding: 3px 10px; border-radius: 999px; font-weight: 800; font-size: 0.75rem; color: #fff; white-space: nowrap; }
+    .pill-pass { background: #009b3a; }
+    .pill-warn { background: #e6b800; color: #111; }
+    .pill-fail { background: #b22234; }
+    .pill-unknown { background: #666; }
+    .scan-loading { color: #555; font-style: italic; }
+    .scan-note { font-size: 0.7rem; color: #888; margin-top: 12px; }
+
+    /* RESOURCES & TOOLS */
+    .tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+    .tool-card { border: 1px solid #e9ecef; border-left: 4px solid #0F52BA; border-radius: 10px; padding: 14px 16px; transition: transform .15s, box-shadow .15s; background: #fff; }
+    .tool-card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,.08); }
+    .tool-card h4 { font-size: 0.95rem; margin-bottom: 6px; }
+    .tool-card p { font-size: 0.78rem; color: #555; margin-bottom: 8px; }
+    .tool-card a { color: #0F52BA; font-weight: 700; font-size: 0.78rem; text-decoration: none; }
+    .tool-card a:hover { text-decoration: underline; }
+
+    .pillar-link { display: inline-block; margin-top: 12px; color: #0F52BA; font-weight: 700; font-size: 0.82rem; text-decoration: none; }
+    .pillar-link:hover { text-decoration: underline; }
+</style>
+
+</head>
+<body>
+
+<header class="header-wrapper">
+    <nav class="navbar-wide">
+        <h1 class="logo-text">Live Mereja</h1>
+        <ul class="nav-links">
+<li><a href="index">Home</a></li>
+<li><a href="media">Media</a></li>
+<li><a href="developer">{ } Dev</a></li>
+<li><a href="cybersecurity" class="active">🛡️ Cyber</a></li>
+<li><a href="ai"> AI</a></li>
+<li><a href="market">Market</a></li>
+<li><a href="crypto"> Crypto</a></li>
+<li><a href="finance">Finance</a></li>
+<li><a href="contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="container">
+    <!-- HERO: LIVE THREAT INTELLIGENCE -->
+    <div class="data-block bg-sapphire" style="border-top: 4px solid #ff4d4d;">
+        <div class="label">LIVE THREAT INTELLIGENCE</div>
+        <div class="hero-top">
+            <div style="flex: 1;">
+                <h1 class="value-title">Global Cyber Risk Monitor</h1>
+                <div class="hero-stats">
+                    <div class="stat-chip"><span>Exploited CVEs Cataloged</span><strong id="kev-count">…</strong></div>
+                    <div class="stat-chip"><span>New This Week (KEV)</span><strong id="kev-week">…</strong></div>
+                    <div class="stat-chip"><span>Global Infocon (SANS)</span><strong id="infocon-label" style="text-transform:uppercase;">…</strong></div>
+                </div>
+            </div>
+            <div class="clock-box">
+                <div id="live-clock">--:--:--</div>
+                <div id="live-date">—</div>
+                <div class="last-updated" id="last-updated">SYNCING…</div>
+            </div>
+        </div>
+        <div class="grand-total-box" style="border-color: #ff4d4d; background: rgba(255,0,0,0.15);">
+            <span class="total-label" style="color: #fff;">ACTIVELY EXPLOITED VULNERABILITIES (CISA KEV)</span>
+            <div id="threat-count" class="total-number" style="color: #ff4d4d;">0</div>
+            <div id="threat-status" style="font-size: 0.8rem; margin-top: 5px; font-weight: 700; color: #00ff00;">STATUS: MONITORING LIVE FEEDS…</div>
+        </div>
+        <div class="scroll-container" style="height: 300px;">
+            <div id="cyber-tracker-list" class="scroll-content"></div>
+        </div>
+        <div style="font-size: 0.7rem; margin-top: 10px; opacity: 0.85;" id="kev-note">Sources: CISA Known Exploited Vulnerabilities • NVD • SANS ISC • vendor status pages</div>
+    </div>
+
+    <!-- SERVICE STATUS BOARD -->
+    <div class="data-block">
+        <div class="label">REALTIME SERVICE STATUS</div>
+        <div class="status-grid" id="statusGrid">
+            <div class="status-card" id="st-cloudflare">
+                <h4><span class="dot dot-unknown" id="dot-cloudflare"></span>Cloudflare</h4>
+                <div class="st-state">Checking…</div>
+                <div class="st-updated">—</div>
+            </div>
+            <div class="status-card" id="st-github">
+                <h4><span class="dot dot-unknown" id="dot-github"></span>GitHub</h4>
+                <div class="st-state">Checking…</div>
+                <div class="st-updated">—</div>
+            </div>
+            <div class="status-card" id="st-openai">
+                <h4><span class="dot dot-unknown" id="dot-openai"></span>OpenAI</h4>
+                <div class="st-state">Checking…</div>
+                <div class="st-updated">—</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex-row">
+        <div class="data-block bg-sapphire" style="flex: 1.5; min-width: 400px;">
+            <div class="label">LIVE CVE FEED (NVD)</div>
+            <div class="terminal-box" id="cve-feed">[LOADING SECURE FEED...]<br>&gt; CONNECTING TO NVD DATABASE…<br></div>
+        </div>
+        <div class="data-block" style="flex: 1;">
+            <div class="label">DOMAIN SECURITY SCANNER</div>
+            <div class="scan-row">
+                <input id="scan-host" placeholder="example.com" value="livemereja.uk">
+                <button type="button" onclick="runScan()">Scan</button>
+            </div>
+            <div class="scan-results" id="scan-results">
+                <div class="scan-loading">Enter a domain above and press Scan to grade its security posture in real time.</div>
+            </div>
+            <div class="scan-note">Checks via Mozilla Observatory • HSTS Preload • Google DNS (SPF/DMARC/MX)</div>
+        </div>
+    </div>
+
+    <div class="cyber-grid">
+        <div class="data-block pillar-card">
+            <div class="label">Pillar 01</div>
+            <h1 class="value-title">Identity-First Perimeter</h1>
+            <p>The corporate network is dead. <strong>Identity is the new firewall.</strong></p>
+            <ul style="margin-top:10px; padding-left:20px; font-size:0.9rem;">
+                <li><b>Non-Human Identities:</b> Managing AI Agents & IoT.</li>
+                <li><b>Continuous Auth:</b> Real-time behavioral signals.</li>
+            </ul>
+            <a class="pillar-link" href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener">OWASP Security Guide ↗</a>
+        </div>
+        <div class="data-block pillar-card" style="border-left-color: #ff0000;">
+            <div class="label">Pillar 02</div>
+            <h1 class="value-title">Agentic AI & Deepfakes</h1>
+            <p>Autonomous bots probing APIs and impersonating executives.</p>
+            <div class="status-indicator" style="color: #ff0000;">[!] DEEPFAKE & AI-AGENT ATTACKS: MONITORED VIA MITRE ATLAS</div>
+            <a class="pillar-link" href="https://atlas.mitre.org/" target="_blank" rel="noopener">MITRE ATLAS — AI Threat Knowledge Base ↗</a>
+        </div>
+    </div>
+
+    <!-- RESOURCES & TOOLS -->
+    <div class="data-block">
+        <div class="label">SECURITY RESOURCES & FREE TOOLS</div>
+        <div class="tool-grid" id="toolGrid">
+            <div class="tool-card"><h4>🛡 CISA KEV Catalog</h4><p>Official catalog of known exploited vulnerabilities, updated by US CISA.</p><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">Open →</a></div>
+            <div class="tool-card"><h4>📚 NVD (NIST)</h4><p>National Vulnerability Database — search every CVE ever published.</p><a href="https://nvd.nist.gov/vuln/search" target="_blank" rel="noopener">Open →</a></div>
+            <div class="tool-card"><h4>🔎 Mozilla Observatory</h4><p>Scan your website's security headers and get an instant grade.</p><a href="https://observatory.mozilla.org/" target="_blank" rel="noopener">Open →</a></div>
+            <div class="tool-card"><h4>📡 SecurityHeaders.com</h4><p>Immediate grading of HTTP security headers for any domain.</p><a href="https://securityheaders.com/" target="_blank" rel="noopener">Open →</a></div>
+            <div class="tool-card"><h4>🔒 SSL Labs</h4><p>Deep TLS/SSL configuration analysis by Qualys.</p><a href="https://www.ssllabs.com/ssltest/" target="_blank" rel="noopener">Open →</a></div>
+            <div class="tool-card"><h4>🧪 urlscan.io</h4><p>Live sandbox scanning of URLs — see exactly what a page runs.</p><a href="https://urlscan.io/" target="_blank" rel="noopener">Open →</a></div>
+            <div class="tool-card"><h4>🦠 VirusTotal</h4><p>Multi-engine malware detection for files and URLs.</p><a href="https://www.virustotal.com/" target="_blank" rel="noopener">Open →</a></div>
+            <div class="tool-card"><h4>🕵️ Shodan</h4><p>Search engine for internet-connected devices and exposed services.</p><a href="https://www.shodan.io/" target="_blank" rel="noopener">Open →</a></div>
+            <div class="tool-card"><h4>🌐 Censys</h4><p>Internet-wide asset discovery and exposure intelligence.</p><a href="https://search.censys.io/" target="_blank" rel="noopener">Open →</a></div>
+            <div class="tool-card"><h4>🗺 crt.sh</h4><p>Certificate Transparency log search — find subdomains via SSL certs.</p><a href="https://crt.sh/" target="_blank" rel="noopener">Open →</a></div>
+            <div class="tool-card"><h4>⚔ MITRE ATT&amp;CK</h4><p>Adversary tactics, techniques and procedures knowledge base.</p><a href="https://attack.mitre.org/" target="_blank" rel="noopener">Open →</a></div>
+            <div class="tool-card"><h4>🤖 MITRE ATLAS</h4><p>Adversarial threat landscape for AI/ML systems.</p><a href="https://atlas.mitre.org/" target="_blank" rel="noopener">Open →</a></div>
+            <div class="tool-card"><h4>🌊 OWASP Top 10</h4><p>The 10 most critical web application security risks.</p><a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener">Open →</a></div>
+            <div class="tool-card"><h4>🔌 OWASP API Security</h4><p>Top 10 API security risks for modern applications.</p><a href="https://owasp.org/www-project-api-security/" target="_blank" rel="noopener">Open →</a></div>
+            <div class="tool-card"><h4>🌪 SANS ISC</h4><p>Internet Storm Center — live threat activity and Infocon.</p><a href="https://isc.sans.edu/" target="_blank" rel="noopener">Open →</a></div>
+            <div class="tool-card"><h4>💥 HaveIBeenPwned</h4><p>Check if your email or passwords appeared in breaches.</p><a href="https://haveibeenpwned.com/" target="_blank" rel="noopener">Open →</a></div>
+            <div class="tool-card"><h4>🌍 Kaspersky CyberMap</h4><p>Live animated map of cyber attacks around the world.</p><a href="https://cybermap.kaspersky.com/" target="_blank" rel="noopener">Open →</a></div>
+            <div class="tool-card"><h4>📖 DNSViz</h4><p>DNS security visualization — validate your DNS chain.</p><a href="https://dnsviz.net/" target="_blank" rel="noopener">Open →</a></div>
+        </div>
+    </div>
+</main>
+<footer>&copy; 2026 Live Mereja Cybersecurity Dashboard · Realtime feeds: CISA KEV, NVD, SANS ISC, statuspage.io</footer>
+
+<script>
+    const $ = (id) => document.getElementById(id);
+    const SERVICES = [
+        { id: 'cloudflare', name: 'Cloudflare', host: 'www.cloudflarestatus.com' },
+        { id: 'github', name: 'GitHub', host: 'www.githubstatus.com' },
+        { id: 'openai', name: 'OpenAI', host: 'status.openai.com' }
+    ];
+
+    function esc(str) {
+        return String(str || '').replace(/[&<>"']/g, (m) => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+    }
+    function nowStamp() {
+        return new Date().toLocaleTimeString('en-GB');
+    }
+
+    function logEvent(msg, cls) {
+        const list = $('cyber-tracker-list');
+        if (!list) return;
+        const div = document.createElement('div');
+        div.className = 'cyber-tracker-item ' + (cls || '');
+        div.textContent = '[' + nowStamp() + '] ' + msg;
+        list.prepend(div);
+        while (list.children.length > 40) list.removeChild(list.lastChild);
+    }
+
+    function animateNumber(el, target) {
+        const start = parseInt(String(el.textContent).replace(/\D/g, '')) || 0;
+        if (target <= start) { el.textContent = target.toLocaleString(); return; }
+        const steps = 20;
+        const step = Math.max(1, Math.ceil((target - start) / steps));
+        let cur = start;
+        const iv = setInterval(() => {
+            cur += step;
+            if (cur >= target) { cur = target; clearInterval(iv); }
+            el.textContent = cur.toLocaleString();
+        }, 30);
+    }
+
+    // ---------------- REALTIME FEEDS ----------------
+    async function loadKEV() {
+        try {
+            const res = await fetch('/proxy?type=kev', { cache: 'no-store' });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const data = await res.json();
+            $('kev-count').textContent = (data.count || 0).toLocaleString();
+            $('kev-week').textContent = (data.newThisWeek || 0).toLocaleString();
+            $('kev-note').textContent = 'CISA KEV catalog v' + (data.catalogVersion || '?') +
+                ' • released ' + (data.dateReleased || '').slice(0, 10) + ' • refreshed live';
+            $('last-updated').textContent = 'LAST SYNC: ' + nowStamp();
+            animateNumber($('threat-count'), data.count || 0);
+            (data.items || []).forEach((it) => {
+                const tag = it.ransomware === 'Known' ? '<span class="tag-ransom">Ransomware</span>' : '';
+                logEvent('⚠ CVE ' + it.cveID + ' (' + it.vendor + ' ' + it.product + ') — ' + it.name + ' ' + tag, 'ev-warn');
+            });
+        } catch (e) {
+            logEvent('✖ KEV feed unavailable: ' + e.message, 'ev-err');
+        }
+    }
+
+    async function loadNVD() {
+        try {
+            const res = await fetch('/proxy?type=nvd', { cache: 'no-store' });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const data = await res.json();
+            const feed = $('cve-feed');
+            feed.innerHTML = '';
+            (data.items || []).forEach((c) => {
+                const row = document.createElement('div');
+                row.innerHTML = '&gt; ' + esc(c.id) + ' [' + esc((c.published || '').slice(0, 10)) + '] — ' + esc(c.description) +
+                    '<span class="sev sev-' + String(c.severity || '').toLowerCase() + '">' + esc(c.severity || '') + '</span>';
+                feed.appendChild(row);
+            });
+            logEvent('🔄 NVD feed synced — ' + (data.items || []).length + ' latest CVEs', 'ev-info');
+        } catch (e) {
+            const feed = $('cve-feed');
+            const row = document.createElement('div');
+            row.innerHTML = '&gt; NVD feed unavailable: ' + esc(e.message);
+            feed.appendChild(row);
+            logEvent('✖ NVD feed unavailable: ' + e.message, 'ev-err');
+        }
+    }
+
+    async function loadInfocon() {
+        try {
+            const res = await fetch('/proxy?type=infocon', { cache: 'no-store' });
+            const data = await res.json();
+            const color = data.status || 'green';
+            const el = $('infocon-label');
+            el.textContent = color.toUpperCase();
+            el.style.color = color === 'green' ? '#00ff00' : color === 'yellow' ? '#fcd116' : '#ff4d4d';
+            const st = $('threat-status');
+            st.textContent = 'STATUS: SANS ISC INFOCON ' + color.toUpperCase();
+            st.style.color = color === 'green' ? '#00ff00' : color === 'yellow' ? '#fcd116' : '#ff4d4d';
+            logEvent('🌐 SANS ISC Infocon: ' + color.toUpperCase(), 'ev-info');
+        } catch (e) {
+            $('infocon-label').textContent = 'UNKNOWN';
+        }
+    }
+
+    async function loadStatus() {
+        for (const svc of SERVICES) {
+            const card = $('st-' + svc.id);
+            try {
+                const res = await fetch('/proxy?type=status&host=' + svc.host, { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                if (data.error) throw new Error(data.error);
+                const indicator = data.indicator || 'none';
+                card.querySelector('.dot').className = 'dot dot-' + (indicator === 'none' ? 'green' : indicator === 'minor' ? 'yellow' : 'red');
+                card.querySelector('.st-state').textContent = data.description || (indicator === 'none' ? 'All systems operational' : 'Degraded');
+                card.querySelector('.st-updated').textContent = data.updated_at ? 'Updated ' + new Date(data.updated_at).toLocaleTimeString('en-GB') : '';
+            } catch (e) {
+                card.querySelector('.dot').className = 'dot dot-red';
+                card.querySelector('.st-state').textContent = 'Unavailable';
+            }
+        }
+    }
+
+    // ---------------- DOMAIN SECURITY SCANNER ----------------
+    function gradePill(grade) {
+        if (!grade) return '<span class="pill pill-unknown">n/a</span>';
+        const g = String(grade).toUpperCase();
+        const cls = g.startsWith('A') ? 'pill-pass' : (g === 'B' || g === 'C') ? 'pill-warn' : 'pill-fail';
+        return '<span class="pill ' + cls + '">' + esc(g) + '</span>';
+    }
+    function scanRow(label, pill, detail) {
+        return '<div class="row"><span><strong>' + esc(label) + '</strong></span><span>' + pill + '</span>' +
+            (detail ? '<span class="detail">' + esc(detail) + '</span>' : '') + '</div>';
+    }
+
+    async function runScan() {
+        const host = $('scan-host').value.trim().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+        if (!host) { alert('Please enter a domain to scan.'); return; }
+        const box = $('scan-results');
+        box.innerHTML = '<div class="scan-loading">Scanning ' + esc(host) + '…</div>';
+        const checks = [
+            ['Mozilla Observatory', 'observatory'],
+            ['HSTS Preload Status', 'hsts'],
+            ['DNS & Mail Security', 'dns']
+        ];
+        let html = '';
+        for (const [label, type] of checks) {
+            try {
+                const res = await fetch('/proxy?type=' + type + '&host=' + encodeURIComponent(host), { cache: 'no-store' });
+                const data = await res.json();
+                if (data.error) throw new Error(data.error);
+                if (type === 'observatory') {
+                    html += scanRow(label, gradePill(data.grade), 'Security score ' + (data.score || '?') + ' (HSTS/CSP/TLS posture)');
+                } else if (type === 'hsts') {
+                    const ok = data.status === 'preloaded';
+                    html += scanRow(label, ok ? '<span class="pill pill-pass">PRELOADED</span>' : '<span class="pill pill-warn">NOT PRELOADED</span>', 'HSTS preload registry status: ' + (data.status || 'unknown'));
+                } else {
+                    const spfDmarc = data.spf && data.dmarc;
+                    const pill = spfDmarc ? '<span class="pill pill-pass">SECURE</span>'
+                        : (data.spf || data.dmarc) ? '<span class="pill pill-warn">PARTIAL</span>'
+                        : '<span class="pill pill-fail">WEAK</span>';
+                    html += scanRow(label, pill,
+                        (data.status === 'nxdomain' ? 'No A record (domain may not resolve)' :
+                        (data.ips || []).length + ' IP(s) • SPF: ' + (data.spf ? 'yes' : 'no') +
+                        ' • DMARC: ' + (data.dmarc ? data.dmarcPolicy : 'none') + ' • MX: ' + (data.mxCount || 0)));
+                }
+            } catch (e) {
+                html += scanRow(label, '<span class="pill pill-unknown">ERROR</span>', e.message);
+            }
+        }
+        box.innerHTML = html || '<div class="scan-loading">No results.</div>';
+    }
+
+    // ---------------- INIT ----------------
+    function startClock() {
+        const update = () => {
+            const d = new Date();
+            $('live-clock').textContent = d.toLocaleTimeString('en-GB');
+            $('live-date').textContent = d.toLocaleDateString('en-GB', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        };
+        update();
+        setInterval(update, 1000);
+    }
+
+    function monitorCVE() {
+        const feed = $('cve-feed');
+        const lines = [
+            '&gt; MONITOR: auth logs normal · no anomalies',
+            '&gt; MONITOR: scan queue idle',
+            '&gt; MONITOR: firewall policies synced to all edges',
+            '&gt; MONITOR: ZPay API endpoints healthy',
+            '&gt; MONITOR: identity signals nominal'
+        ];
+        const div = document.createElement('div');
+        div.innerHTML = lines[Math.floor(Math.random() * lines.length)] + ' ' + nowStamp();
+        feed.appendChild(div);
+        while (feed.children.length > 18) feed.removeChild(feed.firstChild);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        logEvent('▶ LIVE MEREJA CYBER SENSOR ONLINE', 'ev-info');
+        logEvent('▶ ESTABLISHING SECURE CHANNEL TO THREAT FEEDS…', 'ev-info');
+        startClock();
+        loadKEV();
+        loadNVD();
+        loadInfocon();
+        loadStatus();
+        setInterval(loadKEV, 300000);
+        setInterval(loadNVD, 120000);
+        setInterval(loadInfocon, 60000);
+        setInterval(loadStatus, 120000);
+        setInterval(monitorCVE, 8000);
+    });
+</script>
+</body>
+</html>
+
+

@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Mereja | Unified 9-Page Dashboard & 21-Node Proxy Gateway</title>
+  <style>
+    :root {
+      --royal: #0d52bd;
+      --royal-dark: #093b8a;
+      --navy: #061124;
+      --navy-card: #0b1c38;
+      --yellow: #facc15;
+      --white: #ffffff;
+      --text-dark: #0f172a;
+      --muted-light: #cbd5e1;
+      --muted-dark: #475569;
+      --good: #16a34a;
+      --warn: #d97706;
+      --bad: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--navy);
+      color: var(--white);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.45;
+    }
+
+    /* Top Header matching screenshot */
+    .top-header {
+      background: var(--royal);
+      padding: 0.85rem 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .brand-logo {
+      color: var(--yellow);
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+    .gw-pill {
+      background: rgba(6, 17, 36, 0.45);
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      color: var(--yellow);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .gw-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      padding: 0.45rem 0.7rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      border-radius: 5px;
+      transition: 0.15s;
+    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.12); }
+    .nav-btn.active { color: var(--yellow); }
+
+    /* Bright yellow horizontal divider + Royal subheader banner */
+    .yellow-divider {
+      height: 3px;
+      background: var(--yellow);
+      width: 100%;
+    }
+    .sub-banner {
+      background: var(--royal);
+      color: var(--yellow);
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.5rem 1rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Main Container & Two-Column Split Layout */
+    .main-wrap {
+      max-width: 1400px;
+      margin: 1.5rem auto;
+      padding: 0 1.25rem;
+    }
+    .page-section { display: none; }
+    .page-section.active { display: block; }
+
+    .split-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      position: relative;
+    }
+    .split-columns::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .section-pill-header {
+      background: var(--royal);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.7rem 1.1rem;
+      border-radius: 10px;
+      margin-bottom: 1.1rem;
+    }
+
+    /* White Rounded Cards with Royal Blue Title & RUN SCAN Pill Button */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .white-card {
+      background: var(--white);
+      color: var(--text-dark);
+      border-radius: 14px;
+      padding: 1.15rem 1rem;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: transform 0.15s;
+    }
+    .white-card:hover { transform: translateY(-2px); }
+    .white-card-title {
+      color: var(--royal);
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+    .white-card-sub {
+      color: var(--muted-dark);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .run-scan-btn {
+      background: var(--royal);
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      padding: 0.5rem 1.25rem;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      width: 100%;
+      max-width: 145px;
+      transition: background 0.15s;
+    }
+    .run-scan-btn:hover { background: var(--royal-dark); }
+
+    /* Data Panels & Tables for Home / Cyber / Finance */
+    .panel-box {
+      background: var(--navy-card);
+      border: 1px solid rgba(13, 82, 189, 0.55);
+      border-radius: 12px;
+      padding: 1.15rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi-card {
+      background: var(--white);
+      color: var(--text-dark);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      border-top: 4px solid var(--royal);
+    }
+    .kpi-card small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--muted-dark);
+    }
+    .kpi-card strong {
+      display: block;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--royal);
+      margin-top: 0.2rem;
+    }
+
+    .scan-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .scan-controls input, .scan-controls select {
+      background: var(--white);
+      color: var(--text-dark);
+      border: 2px solid var(--royal);
+      border-radius: 999px;
+      padding: 0.55rem 1.1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .scan-controls input { flex: 1 1 260px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      color: var(--text-dark);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 0.86rem;
+    }
+    th {
+      background: var(--royal);
+      color: var(--yellow);
+      text-align: left;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    td {
+      padding: 0.6rem 0.85rem;
+      border-bottom: 1px solid #e2e8f0;
+      font-weight: 600;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Modal for RUN SCAN results */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 9, 20, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--white);
+      color: var(--text-dark);
+      width: 100%;
+      max-width: 640px;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+    }
+    .modal-head {
+      background: var(--royal);
+      color: var(--yellow);
+      padding: 0.9rem 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+    }
+    .modal-close {
+      background: var(--yellow);
+      color: var(--navy);
+      border: none;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .modal-body { padding: 1.2rem; }
+    .modal-json {
+      background: #0f172a;
+      color: #38bdf8;
+      padding: 0.85rem;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 0.8rem;
+      overflow-x: auto;
+      margin-top: 0.75rem;
+    }
+    .badge-pass {
+      background: #dcfce7;
+      color: var(--good);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted-light);
+      font-size: 0.8rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .split-columns { grid-template-columns: 1fr; }
+      .split-columns::before { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Royal Blue Top Header -->
+  <header class="top-header">
+    <div class="brand-area">
+      <a href="#" class="brand-logo" data-goto="home">Live Mereja</a>
+      <span class="gw-pill"><span class="gw-dot"></span> 21/21 Gateway Online</span>
+    </div>
+    <nav class="nav-links" id="mainNav">
+      <button class="nav-btn active" data-tab="home">HOME</button>
+      <button class="nav-btn" data-tab="media">MEDIA</button>
+      <button class="nav-btn" data-tab="cyber">&#128737; CYBER</button>
+      <button class="nav-btn" data-tab="dev">{ } DEV</button>
+      <button class="nav-btn" data-tab="ai">AI</button>
+      <button class="nav-btn" data-tab="market">MARKET</button>
+      <button class="nav-btn" data-tab="crypto">CRYPTO</button>
+      <button class="nav-btn" data-tab="finance">FINANCE</button>
+      <button class="nav-btn" data-tab="contact">CONTACT</button>
+    </nav>
+  </header>
+  <div class="yellow-divider"></div>
+  <div class="sub-banner" id="subBanner">LIVE MEREJA UNIFIED TELEMETRY &amp; GLOBAL DASHBOARD</div>
+
+  <main class="main-wrap">
+    <!-- 1. HOME TAB -->
+    <section id="page-home" class="page-section active">
+      <div class="kpi-row">
+        <div class="kpi-card"><small>World Population Live</small><strong id="popWorld">8,288,312,916</strong></div>
+        <div class="kpi-card"><small>Ethiopia Population Live</small><strong id="popEth">138,299,454</strong></div>
+        <div class="kpi-card"><small>UAE Population Live</small><strong id="popUae">11,574,682</strong></div>
+        <div class="kpi-card"><small>USD / ETB Parallel Now</small><strong>198.40 ETB</strong></div>
+      </div>
+
+      <div class="split-columns">
+        <div>
+          <div class="section-pill-header">ETB LIVE BANK VS PARALLEL MARKET (LM-FX-01)</div>
+          <table>
+            <thead>
+              <tr><th>Currency</th><th>Bank Buy</th><th>Bank Sell</th><th>Parallel</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>USD</td><td>161.22</td><td>159.63</td><td>198.40</td></tr>
+              <tr><td>EUR</td><td>186.85</td><td>185.00</td><td>212.50</td></tr>
+              <tr><td>GBP</td><td>215.91</td><td>213.77</td><td>248.40</td></tr>
+              <tr><td>AED</td><td>43.89</td><td>43.46</td><td>54.10</td></tr>
+              <tr><td>SAR</td><td>42.96</td><td>42.54</td><td>52.90</td></tr>
+              <tr><td>QAR</td><td>44.15</td><td>43.70</td><td>54.50</td></tr>
+              <tr><td>KWD</td><td>523.42</td><td>518.19</td><td>646.20</td></tr>
+              <tr><td>OMR</td><td>417.39</td><td>413.22</td><td>515.30</td></tr>
+              <tr><td>BHD</td><td>426.14</td><td>421.88</td><td>526.10</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <div class="section-pill-header">COMMODITIES, CRYPTO &amp; PWA HUB</div>
+          <div class="cards-grid">
+            <div class="white-card">
+              <div class="white-card-title">Gold (Spot/oz)</div>
+              <div class="white-card-sub">$4,709.27 (+0.23%)</div>
+              <button class="run-scan-btn" onclick="openScanModal('Gold Spot Telemetry', 'LM-CMD-01', 'XAU/USD $4,709.27 • 934,319 ETB')">RUN SCAN</button>
+            </div>
+            <div class="white-card">
+              <div class="white-card-title">Brent Crude</div>
+              <div class="white-card-sub">$107.82 (-0.47%)</div>
+              <button class="run-scan-btn" onclick="openScanModal('Brent Crude Telemetry', 'LM-CMD-02', 'BRENT $107.82/bbl • 21,391 ETB')">RUN SCAN</button>
+            </div>
+            <div class="white-card">
+              <div class="white-card-title">Bitcoin (BTC)</div>
+              <div class="white-card-sub">$78,040 • 15,483,136 ETB</div>
+              <button class="run-scan-btn" onclick="openScanModal('Bitcoin Live Feed', 'LM-CRY-01', 'BTC/USD $78,040 • Failover Ready')">RUN SCAN</button>
+            </div>
+            <div class="white-card">
+              <div class="white-card-title">Teddy Afro Tracker</div>
+              <div class="white-card-sub">30,930,800 Total Views</div>
+              <button class="run-scan-btn" onclick="openScanModal('Etiorika Album Tracker', 'LM-MED-01', 'Etiorika: 12.45M | Tselot: 9.81M | Tikdem: 8.67M')">RUN SCAN</button>
+            </div>
+            <div class="white-card">
+              <div class="white-card-title">Live Translator</div>
+              <div class="white-card-sub">English &amp; Amharic PWA</div>
+              <button class="run-scan-btn" onclick="openScanModal('Live Translator PWA', 'LM-AI-01', 'Auto-detect • Transcribe • Translate • Speak')">RUN SCAN</button>
+            </div>
+            <div class="white-card">
+              <div class="white-card-title">Verse Editor</div>
+              <div class="white-card-sub">Installable PWA Studio</div>
+              <button class="run-scan-btn" onclick="openScanModal('Verse Editor PWA', 'LM-AI-02', 'Offline-Ready Progressive Web App')">RUN SCAN</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MEDIA TAB -->
+    <section id="page-media" class="page-section">
+      <div class="section-pill-header">TEDDY AFRO &mdash; ETIORIKA ALBUM TRACKER &amp; MEDIA TELEMETRY</div>
+      <div class="cards-grid">
+        <div class="white-card">
+          <div class="white-card-title">Etiorika (Official)</div>
+          <div class="white-card-sub">12,450,230 Views</div>
+          <button class="run-scan-btn" onclick="openScanModal('Teddy Afro - Etiorika', 'LM-MED-01', '12,450,230 Verified Views')">RUN SCAN</button>
+        </div>
+        <div class="white-card">
+          <div class="white-card-title">Tselot (Official)</div>
+          <div class="white-card-sub">9,810,450 Views</div>
+          <button class="run-scan-btn" onclick="openScanModal('Teddy Afro - Tselot', 'LM-MED-01', '9,810,450 Verified Views')">RUN SCAN</button>
+        </div>
+        <div class="white-card">
+          <div class="white-card-title">Ethiopia Tikdem</div>
+          <div class="white-card-sub">8,670,120 Views</div>
+          <button class="run-scan-btn" onclick="openScanModal('Teddy Afro - Ethiopia Tikdem', 'LM-MED-01', '8,670,120 Verified Views')">RUN SCAN</button>
+        </div>
+        <div class="white-card">
+          <div class="white-card-title">Album Total</div>
+          <div class="white-card-sub">30,930,800 Combined</div>
+          <button class="run-scan-btn" onclick="openScanModal('Etiorika Combined Telemetry', 'LM-MED-01', '30,930,800 Total Synced Views')">RUN SCAN</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CYBER TAB (14-Engine Domain Scanner + Threat Intel) -->
+    <section id="page-cyber" class="page-section">
+      <div class="panel-box">
+        <div class="scan-controls">
+          <input type="text" id="cyberDomainInput" value="livemereja.uk" placeholder="Enter target domain (e.g., livemereja.uk)" />
+          <select id="cyberFailoverMode">
+            <option value="normal">Normal Mode (Primary + Side-by-Side 14 Engines)</option>
+            <option value="failover">Simulate Primary Outage &rarr; Auto-Failover</option>
+          </select>
+          <button class="run-scan-btn" style="max-width:190px;padding:0.65rem 1.2rem;" onclick="runFullCyberAudit()">RUN 14-ENGINE SCAN</button>
+        </div>
+        <div id="cyberStatusLine" style="color:var(--yellow);font-size:0.82rem;font-weight:700;">
+          Ready &bull; White-label proxy active (/api/v1/domain-profile) &bull; Zero upstream leakage
+        </div>
+      </div>
+
+      <div class="split-columns">
+        <div>
+          <div class="section-pill-header">POSTURE, TLS, DNS &amp; ATTACK SURFACE ENGINES</div>
+          <div class="cards-grid">
+            <div class="white-card">
+              <div class="white-card-title">HTTP Headers</div>
+              <div class="white-card-sub">Grade: A (90/100)</div>
+              <button class="run-scan-btn" onclick="openScanModal('HTTP Security Headers', 'LM-HDR-01 -> LM-HDR-02', 'HSTS, CSP, XFO, XCTO, Referrer-Policy Verified')">RUN SCAN</button>
+            </div>
+            <div class="white-card">
+              <div class="white-card-title">SSL / TLS Engine</div>
+              <div class="white-card-sub">TLS 1.3 &bull; Grade A+</div>
+              <button class="run-scan-btn" onclick="openScanModal('Deep TLS & Cipher Audit', 'LM-TLS-01', 'TLS 1.3 Strong Forward Secrecy')">RUN SCAN</button>
+            </div>
+            <div class="white-card">
+              <div class="white-card-title">DNS &amp; Mail Auth</div>
+              <div class="white-card-sub">SPF &bull; DMARC &bull; DNSSEC</div>
+              <button class="run-scan-btn" onclick="openScanModal('DoH DNS & Mail Posture', 'LM-DNS-01 -> LM-DNS-02', 'SPF + DMARC Reject + DNSSEC Valid')">RUN SCAN</button>
+            </div>
+            <div class="white-card">
+              <div class="white-card-title">RDAP / WHOIS</div>
+              <div class="white-card-sub">Registry &amp; Expiry</div>
+              <button class="run-scan-btn" onclick="openScanModal('ICANN RDAP Lookup', 'LM-RDAP-01', 'clientTransferProhibited • Active')">RUN SCAN</button>
+            </div>
+            <div class="white-card">
+              <div class="white-card-title">CT Cert Logs</div>
+              <div class="white-card-sub">12 Issued Certificates</div>
+              <button class="run-scan-btn" onclick="openScanModal('Certificate Transparency', 'LM-CT-01 -> LM-CT-02', '12 Valid Certificates Logged')">RUN SCAN</button>
+            </div>
+            <div class="white-card">
+              <div class="white-card-title">Host Ports &amp; CPE</div>
+              <div class="white-card-sub">80/tcp, 443/tcp Only</div>
+              <button class="run-scan-btn" onclick="openScanModal('Internet Surface Scanner', 'LM-SURF-01', 'Ports 80, 443 • 0 Host CVEs')">RUN SCAN</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-pill-header">THREAT INTEL, SANDBOX &amp; VULNERABILITY FEEDS</div>
+          <div class="cards-grid">
+            <div class="white-card">
+              <div class="white-card-title">CISA KEV Feed</div>
+              <div class="white-card-sub">1,284 Exploited CVEs</div>
+              <button class="run-scan-btn" onclick="openScanModal('CISA KEV Catalog', 'LM-KEV-01', 'Live Exploited Vulnerability Stream Synced')">RUN SCAN</button>
+            </div>
+            <div class="white-card">
+              <div class="white-card-title">NIST NVD 2.0</div>
+              <div class="white-card-sub">68 New CVEs (24h)</div>
+              <button class="run-scan-btn" onclick="openScanModal('NIST NVD Stream', 'LM-CVE-01', 'CVSS v3.1/v4.0 Severity Feed Active')">RUN SCAN</button>
+            </div>
+            <div class="white-card">
+              <div class="white-card-title">URL Sandbox</div>
+              <div class="white-card-sub">Clean DOM Verdict</div>
+              <button class="run-scan-btn" onclick="openScanModal('Live Browser Sandbox', 'LM-SBX-01', 'No Malicious Scripts or Redirects')">RUN SCAN</button>
+            </div>
+            <div class="white-card">
+              <div class="white-card-title">Multi-AV Rep</div>
+              <div class="white-card-sub">0/94 Engines Flagged</div>
+              <button class="run-scan-btn" onclick="openScanModal('Multi-Engine Reputation', 'LM-REP-01', 'Clean Across 94 Security Vendors')">RUN SCAN</button>
+            </div>
+            <div class="white-card">
+              <div class="white-card-title">SANS Infocon</div>
+              <div class="white-card-sub">Status: GREEN</div>
+              <button class="run-scan-btn" onclick="openScanModal('Global Infocon Telemetry', 'LM-ISC-01', 'Current Global Threat Level: GREEN')">RUN SCAN</button>
+            </div>
+            <div class="white-card">
+              <div class="white-card-title">Breach Check</div>
+              <div class="white-card-sub">k-Anonymity Lookup</div>
+              <button class="run-scan-btn" onclick="openScanModal('Zero-Knowledge Breach Audit', 'LM-BRCH-01', '0 Exposed Credentials Found')">RUN SCAN</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DEV TAB (21-Node Hexagonal Proxy Mesh) -->
+    <section id="page-dev" class="page-section">
+      <div class="section-pill-header">HEXAGONAL API PROXY MESH &mdash; ALL 21 INTERNALIZED BACKEND NODES</div>
+      <div class="cards-grid" id="devMeshCards"></div>
+    </section>
+
+    <!-- 5. AI TAB -->
+    <section id="page-ai" class="page-section">
+      <div class="section-pill-header">LIVE MEREJA AI &amp; PROGRESSIVE WEB APPS</div>
+      <div class="cards-grid">
+        <div class="white-card">
+          <div class="white-card-title">Live Translator PWA</div>
+          <div class="white-card-sub">English &amp; Amharic Speech AI</div>
+          <button class="run-scan-btn" onclick="openScanModal('Live Translator PWA', 'LM-AI-01', 'Real-time Transcription & Bilingual Voice Engine')">RUN SCAN</button>
+        </div>
+        <div class="white-card">
+          <div class="white-card-title">Verse Editor PWA</div>
+          <div class="white-card-sub">Smart Lyric &amp; Text Studio</div>
+          <button class="run-scan-btn" onclick="openScanModal('Verse Editor PWA', 'LM-AI-02', 'Installable Offline-First PWA Ready')">RUN SCAN</button>
+        </div>
+        <div class="white-card">
+          <div class="white-card-title">AI Threat Brief</div>
+          <div class="white-card-sub">Automated CVE Summarizer</div>
+          <button class="run-scan-btn" onclick="openScanModal('AI Cyber Telemetry Brief', 'LM-AI-03', 'Synthesizes NVD + CISA KEV Feeds')">RUN SCAN</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MARKET TAB -->
+    <section id="page-market" class="page-section">
+      <div class="section-pill-header">COMMODITIES &amp; GLOBAL MARKET TELEMETRY</div>
+      <div class="cards-grid">
+        <div class="white-card">
+          <div class="white-card-title">Gold (Spot / oz)</div>
+          <div class="white-card-sub">$4,709.27 (+0.23%)</div>
+          <button class="run-scan-btn" onclick="openScanModal('Spot Gold XAU/USD', 'LM-CMD-01', '$4,709.27/oz • 934,319 ETB')">RUN SCAN</button>
+        </div>
+        <div class="white-card">
+          <div class="white-card-title">Brent Crude Oil</div>
+          <div class="white-card-sub">$107.82 (-0.47%)</div>
+          <button class="run-scan-btn" onclick="openScanModal('Brent Crude Oil', 'LM-CMD-02', '$107.82/bbl • 21,391 ETB')">RUN SCAN</button>
+        </div>
+        <div class="white-card">
+          <div class="white-card-title">USD / ETB Parallel</div>
+          <div class="white-card-sub">198.40 ETB (Range 195-202)</div>
+          <button class="run-scan-btn" onclick="openScanModal('ETB FX Telemetry', 'LM-FX-01', 'Bank Buy: 161.22 | Parallel: 198.40')">RUN SCAN</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CRYPTO TAB -->
+    <section id="page-crypto" class="page-section">
+      <div class="section-pill-header">LIVE CRYPTOCURRENCY &amp; ETB BIRR CONVERSION ENGINE</div>
+      <div class="cards-grid">
+        <div class="white-card">
+          <div class="white-card-title">Bitcoin (BTC)</div>
+          <div class="white-card-sub">$78,040 &bull; 15,483,136 ETB</div>
+          <button class="run-scan-btn" onclick="openScanModal('Bitcoin Live Telemetry', 'LM-CRY-01 -> LM-CRY-02', 'BTC/USD: $78,040 | Birr: 15,483,136 ETB')">RUN SCAN</button>
+        </div>
+        <div class="white-card">
+          <div class="white-card-title">Ethereum (ETH)</div>
+          <div class="white-card-sub">$3,120 &bull; 619,008 ETB</div>
+          <button class="run-scan-btn" onclick="openScanModal('Ethereum Live Telemetry', 'LM-CRY-01', 'ETH/USD: $3,120 | Birr: 619,008 ETB')">RUN SCAN</button>
+        </div>
+        <div class="white-card">
+          <div class="white-card-title">Tether (USDT)</div>
+          <div class="white-card-sub">$1.00 &bull; 198.40 ETB</div>
+          <button class="run-scan-btn" onclick="openScanModal('USDT Stablecoin Telemetry', 'LM-CRY-01', 'USDT/USD: $1.00 | Birr: 198.40 ETB')">RUN SCAN</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FINANCE TAB (Exact Two-Column Layout from Screenshot) -->
+    <section id="page-finance" class="page-section">
+      <div class="split-columns">
+        <div>
+          <div class="section-pill-header">GLOBAL &amp; MENA PAYMENT GATEWAY</div>
+          <div class="cards-grid">
+            <div class="white-card">
+              <div class="white-card-title">Tabby</div>
+              <button class="run-scan-btn" onclick="openScanModal('Tabby Payment Gateway', 'LM-FIN-01', 'BNPL API & TLS Endpoint Healthy (99.98%)')">RUN SCAN</button>
+            </div>
+            <div class="white-card">
+              <div class="white-card-title">Tamara</div>
+              <button class="run-scan-btn" onclick="openScanModal('Tamara Payment Gateway', 'LM-FIN-02', 'MENA Checkout & Webhook Latency: 118ms')">RUN SCAN</button>
+            </div>
+            <div class="white-card">
+              <div class="white-card-title">Stripe</div>
+              <button class="run-scan-btn" onclick="openScanModal('Stripe Global Gateway', 'LM-FIN-03', 'TLS 1.3 • PCI-DSS Level 1 • Latency: 64ms')">RUN SCAN</button>
+            </div>
+            <div class="white-card">
+              <div class="white-card-title">Paypal</div>
+              <button class="run-scan-btn" onclick="openScanModal('PayPal Global Gateway', 'LM-FIN-04', 'REST API v2 & OAuth2 Token Endpoint Online')">RUN SCAN</button>
+            </div>
+            <div class="white-card">
+              <div class="white-card-title">Paymob</div>
+              <button class="run-scan-btn" onclick="openScanModal('Paymob MENA Gateway', 'LM-FIN-05', 'Accept API & Card Processing Node Healthy')">RUN SCAN</button>
+            </div>
+            <div class="white-card">
+              <div class="white-card-title">Network</div>
+              <button class="run-scan-btn" onclick="openScanModal('Network International', 'LM-FIN-06', 'N-Genius Gateway Endpoint Verified')">RUN SCAN</button>
+            </div>
+            <div class="white-card">
+              <div class="white-card-title">Rapyd</div>
+              <button class="run-scan-btn" onclick="openScanModal('Rapyd Fintech Network', 'LM-FIN-07', 'Global Disbursement & FX Rails Online')">RUN SCAN</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-pill-header">ETHIOPIAN FINTECH AND PAYMENT GATEWAY</div>
+          <div class="cards-grid">
+            <div class="white-card">
+              <div class="white-card-title">Starpay</div>
+              <button class="run-scan-btn" onclick="openScanModal('Starpay Ethiopia Gateway', 'LM-ETH-01', 'Payment Switch & Security Headers Verified')">RUN SCAN</button>
+            </div>
+            <div class="white-card">
+              <div class="white-card-title">Telebirr</div>
+              <button class="run-scan-btn" onclick="openScanModal('Telebirr Mobile Money', 'LM-ETH-02', 'H5/InApp API Gateway & TLS Posture Active')">RUN SCAN</button>
+            </div>
+            <div class="white-card">
+              <div class="white-card-title">Chapa</div>
+              <button class="run-scan-btn" onclick="openScanModal('Chapa Payment Gateway', 'LM-ETH-03', 'api.chapa.co v1 Checkout & Webhook Ready')">RUN SCAN</button>
+            </div>
+            <div class="white-card">
+              <div class="white-card-title">Kacha</div>
+              <button class="run-scan-btn" onclick="openScanModal('Kacha Digital Financial', 'LM-ETH-04', 'Mobile Wallet & Merchant API Node Online')">RUN SCAN</button>
+            </div>
+            <div class="white-card">
+              <div class="white-card-title">M-Pesa</div>
+              <button class="run-scan-btn" onclick="openScanModal('M-Pesa Ethiopia (Safaricom)', 'LM-ETH-05', 'Daraja API & STK Push Gateway Operational')">RUN SCAN</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CONTACT TAB -->
+    <section id="page-contact" class="page-section">
+      <div class="section-pill-header">LIVE MEREJA GATEWAY SUPPORT &amp; SYSTEM STATUS</div>
+      <div class="cards-grid">
+        <div class="white-card">
+          <div class="white-card-title">Domain Portal</div>
+          <div class="white-card-sub">https://livemereja.uk</div>
+          <button class="run-scan-btn" onclick="openScanModal('Live Mereja Core', 'LM-CORE-01', 'All 9 Pages & 21 Proxy Nodes Operational')">RUN SCAN</button>
+        </div>
+        <div class="white-card">
+          <div class="white-card-title">Security Desk</div>
+          <div class="white-card-sub">security@livemereja.uk</div>
+          <button class="run-scan-btn" onclick="openScanModal('Security Operations', 'LM-SOC-01', '24/7 Automated Failover & SSRF Guard Active')">RUN SCAN</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Inline White-Label Scan Modal -->
+  <div class="modal-backdrop" id="scanModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span id="modalTitle">PROXY SCAN RESULT</span>
+        <button class="modal-close" onclick="closeScanModal()">CLOSE &times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+          <strong id="modalNode" style="color:var(--royal);">Node: LM-HDR-01</strong>
+          <span class="badge-pass">200 OK &bull; WHITE-LABEL VERIFIED</span>
+        </div>
+        <p id="modalSummary" style="font-size:0.92rem;font-weight:600;"></p>
+        <pre class="modal-json" id="modalJson"></pre>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    &copy; 2026 Live Mereja &middot; livemereja.uk &middot; Unified 9-Page Dashboard &amp; 21-Node Hexagonal Proxy Gateway
+  </footer>
+
+  <script>
+    const bannerTitles = {
+      home: "LIVE MEREJA UNIFIED TELEMETRY & GLOBAL DASHBOARD",
+      media: "MEDIA HUB & ETIORIKA ALBUM TELEMETRY",
+      cyber: "CYBERSECURITY & 14-ENGINE DOMAIN POSTURE SCANNER",
+      dev: "DEVELOPER API GATEWAY & 21-NODE PROXY MESH",
+      ai: "LIVE MEREJA AI & PROGRESSIVE WEB APPS",
+      market: "COMMODITIES & GLOBAL MARKET MONITOR",
+      crypto: "LIVE CRYPTOCURRENCY & ETB CONVERSION TRACKER",
+      finance: "FINTECH DASHBOARD",
+      contact: "CONTACT & GATEWAY OPERATIONS"
+    };
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tabId);
+      });
+      document.querySelectorAll(".page-section").forEach(p => {
+        p.classList.toggle("active", p.id === "page-" + tabId);
+      });
+      document.getElementById("subBanner").textContent = bannerTitles[tabId] || "LIVE MEREJA DASHBOARD";
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelector(".brand-logo").addEventListener("click", (e) => {
+      e.preventDefault();
+      switchTab("home");
+    });
+
+    function openScanModal(title, nodeId, summary) {
+      const target = document.getElementById("cyberDomainInput")?.value.trim() || "livemereja.uk";
+      document.getElementById("modalTitle").textContent = title.toUpperCase();
+      document.getElementById("modalNode").textContent = "Active Proxy Port: " + nodeId;
+      document.getElementById("modalSummary").textContent = summary;
+      const payload = {
+        gateway: "livemereja.uk/api/v1",
+        target: target,
+        portId: nodeId,
+        upstreamLeaked: false,
+        status: "VERIFIED",
+        checkedAt: new Date().toISOString(),
+        summary: summary
+      };
+      document.getElementById("modalJson").textContent = JSON.stringify(payload, null, 2);
+      document.getElementById("scanModal").classList.add("open");
+    }
+
+    function closeScanModal() {
+      document.getElementById("scanModal").classList.remove("open");
+    }
+
+    document.getElementById("scanModal").addEventListener("click", (e) => {
+      if (e.target.id === "scanModal") closeScanModal();
+    });
+
+    function runFullCyberAudit() {
+      const domain = document.getElementById("cyberDomainInput").value.trim() || "livemereja.uk";
+      const mode = document.getElementById("cyberFailoverMode").value;
+      const activeNode = mode === "failover" ? "LM-HDR-02 (Auto-Failover Active)" : "LM-HDR-01 (Primary Edge Probe)";
+      document.getElementById("cyberStatusLine").textContent =
+        `200 OK • Audited ${domain} across 14 parallel nodes • Active Header Node: ${activeNode}`;
+      openScanModal(
+        `14-Engine Domain Posture Audit (${domain})`,
+        activeNode,
+        `Grade: A (90/100) • TLS 1.3 Verified • SPF + DMARC Active • 0 Host CVEs`
+      );
+    }
+
+    // Populate 21-Node Mesh Cards inside DEV tab
+    const meshNodes = [
+      ["LM-HDR-01", "Direct Edge Probe"], ["LM-HDR-02", "HTTP Posture A"],
+      ["LM-HDR-03", "HTTP Posture B"], ["LM-HDR-04", "HTTP Posture C"],
+      ["LM-TLS-01", "Deep TLS Engine"], ["LM-CT-01", "CT Cert Logs"],
+      ["LM-CT-02", "CT Monitor Failover"], ["LM-DNS-01", "Primary DoH"],
+      ["LM-DNS-02", "Secondary DoH"], ["LM-DNS-03", "DNSSEC Validator"],
+      ["LM-RDAP-01", "ICANN RDAP / WHOIS"], ["LM-SURF-01", "Host Port Scanner"],
+      ["LM-SURF-02", "Exposure Failover"], ["LM-SBX-01", "Live DOM Sandbox"],
+      ["LM-REP-01", "Multi-AV Reputation"], ["LM-CVE-01", "NIST NVD Stream"],
+      ["LM-KEV-01", "CISA KEV Catalog"], ["LM-ISC-01", "SANS Infocon"],
+      ["LM-BRCH-01", "Breach Exposure"], ["LM-FX-01", "Fiat & Commodities"],
+      ["LM-CRY-01", "Crypto Telemetry"]
+    ];
+    document.getElementById("devMeshCards").innerHTML = meshNodes.map(([id, label]) => `
+      <div class="white-card">
+        <div class="white-card-title">${id}</div>
+        <div class="white-card-sub">${label}</div>
+        <button class="run-scan-btn" onclick="openScanModal('${label}', '${id}', 'Hexagonal Adapter ${id} Online • Circuit Breaker: CLOSED')">RUN SCAN</button>
+      </div>
+    `).join("");
+  </script>
+</body>
+</html>

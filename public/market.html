@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XNCFX3SSQ7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XNCFX3SSQ7');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Live Mereja | Market</title>
+    <meta name="description" content="Live market dashboard — stock prices, commodities, currency rates and financial market data.">
+    <link rel="canonical" href="https://livemereja.uk/market.html">
+    <meta property="og:title" content="Live Mereja | Market">
+    <meta property="og:description" content="Live market dashboard — stock prices, commodities, currency rates and financial market data.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://livemereja.uk/market.html">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Live Mereja",
+      "url": "https://livemereja.uk",
+      "logo": "https://livemereja.uk/LM-logo.png"
+    }
+    </script>
+    <style>
+        /* ========== RESPONSIVE NAVBAR ========== */
+        :root { 
+            --mereja-blue: #0F52BA; 
+            --mereja-yellow: #fcd116; 
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #fff;
+            overflow-x: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .header-wrapper {
+            background: linear-gradient(135deg, var(--mereja-blue) 0%, #0a3d8a 100%);
+            border-bottom: 4px solid var(--mereja-yellow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            flex-shrink: 0;
+        }
+        .navbar-wide {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 50px;
+            flex-wrap: wrap;
+        }
+        .logo-text {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin: 0;
+            color: white;
+            background: none;
+            letter-spacing: -1px;
+            text-decoration: none;
+        }
+        .nav-links { 
+            list-style: none; 
+            display: flex; 
+            gap: 36px; 
+            margin: 0; 
+            padding: 0; 
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links li a { 
+            color: #f0f0f0; 
+            text-decoration: none; 
+            font-weight: 700; 
+            font-size: 1.1rem; 
+            transition: all 0.2s ease; 
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 10px 0;
+            position: relative;
+        }
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--mereja-yellow);
+            transition: width 0.25s ease;
+        }
+        .nav-links li a:hover::after,
+        .nav-links li a.active::after {
+            width: 100%;
+        }
+        .nav-links li a:hover, 
+        .nav-links li a.active { 
+            color: var(--mereja-yellow); 
+        }
+
+        @media (max-width: 1024px) {
+            .navbar-wide {
+                flex-direction: column;
+                padding: 20px 25px;
+                gap: 18px;
+            }
+            .logo-text {
+                font-size: 2.4rem;
+            }
+            .nav-links {
+                gap: 24px;
+                justify-content: center;
+            }
+            .nav-links li a {
+                font-size: 0.95rem;
+            }
+        }
+        @media (max-width: 640px) {
+            .nav-links {
+                gap: 16px;
+            }
+            .nav-links li a {
+                font-size: 0.85rem;
+                padding: 6px 0;
+            }
+        }
+
+        /* ========== SCROLLABLE CONTENT CONTAINER ========== */
+        .scroll-container {
+            flex: 1;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+        .page-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Market Intelligence white text */
+        .market-intelligence {
+            background: #0066CC;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin: 20px 0;
+            color: white;
+        }
+        .market-intelligence h1 {
+            font-size: 1.8rem;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+        .market-intelligence p {
+            color: rgba(255,255,255,0.9);
+        }
+
+        /* Layout styles */
+        .market-layout {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .main-content { flex: 2; min-width: 250px; }
+        .sidebar-market {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            position: sticky;
+            top: 20px;
+            min-width: 250px;
+        }
+        .bloomberg-link {
+            display: block;
+            background-color: #000;
+            color: #fff;
+            text-align: center;
+            padding: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+            border-radius: 4px;
+            border: 1px solid #333;
+        }
+        .currency-card {
+            background: #f8f9fa;
+            border: 1px solid #e0e3eb;
+            padding: 15px;
+            border-radius: 4px;
+        }
+        .currency-card h4 {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            color: #333;
+        }
+        .rate-display {
+            font-size: 18px;
+            font-weight: bold;
+            color: #007bff;
+        }
+        .widget-wrapper {
+            height: 500px;
+            border: 1px solid #e0e3eb;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .live-feeds-section {
+            margin-top: 3rem;
+            border-top: 2px solid #e2e8f0;
+            padding-top: 2rem;
+        }
+        .feeds-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        .feed-card {
+            flex: 1;
+            min-width: 320px;
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            overflow: hidden;
+            border: 1px solid #eef2f6;
+        }
+        .feed-header {
+            padding: 1rem 1.2rem;
+            font-weight: 700;
+            font-size: 1.3rem;
+            background: #f9fafb;
+            border-bottom: 3px solid;
+        }
+        .feed-header.binance-header { border-bottom-color: #f0b90b; color: #1a2c3e; }
+        .feed-header.external-header { border-bottom-color: #0F52BA; color: #1a2c3e; }
+        .feed-embed {
+            height: 180px;
+            background: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 15px;
+            padding: 20px;
+            text-align: center;
+        }
+        .external-btn {
+            display: inline-block;
+            background: #0F52BA;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+        .external-btn:hover {
+            background: #fcd116;
+            color: #0F52BA;
+        }
+        .feed-footer {
+            padding: 8px 12px;
+            background: #f9fafb;
+            border-top: 1px solid #edf2f7;
+            font-size: 0.7rem;
+            color: #4b5563;
+            text-align: center;
+        }
+        @media (max-width: 700px) {
+            .feeds-grid { flex-direction: column; }
+            .feed-embed { height: auto; }
+        }
+        /* Stock Calculator hero card — top of Market page, under the header */
+        .stock-calc-top-hero {
+            margin-top: 20px;
+            background: linear-gradient(135deg, #0F52BA 0%, #0a3d8a 55%, #1a6b3c 135%);
+            border-radius: 24px;
+            padding: 28px;
+            color: #fff;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 8px 20px rgba(15, 82, 186, 0.25);
+        }
+        .stock-calc-top-text {
+            flex: 1;
+            min-width: 260px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .stock-calc-top-text h2 {
+            margin: 0;
+            font-size: 2rem;
+            line-height: 1.1;
+            color: #fff;
+        }
+        .stock-calc-top-action {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .stock-calc-top-action small {
+            color: rgba(255,255,255,0.85);
+            font-size: 12.5px;
+        }
+        @media (max-width: 700px) {
+            .stock-calc-top-hero { padding: 22px; }
+            .stock-calc-top-text h2 { font-size: 1.6rem; }
+        }
+        .stock-calc-badge {
+            align-self: flex-start;
+            background: #fcd116;
+            color: #1C1E22;
+            padding: 4px 12px;
+            border-radius: 99px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .stock-calc-desc {
+            font-size: 15px;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .stock-calc-metrics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .stock-calc-metrics span {
+            background: rgba(255,255,255,0.16);
+            border: 1px solid rgba(255,255,255,0.28);
+            border-radius: 99px;
+            padding: 5px 12px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+        }
+        .stock-calc-markets {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .stock-calc-markets .sc-global {
+            background: #1877F2;
+            color: #fff;
+            border-radius: 10px;
+            padding: 7px 14px;
+            font-size: 13px;
+            font-weight: 800;
+        }
+        .stock-calc-markets .sc-ethiopia {
+            background: #34A853;
+            color: #fff;
+            border-radius: 10px;
+            padding: 7px 14px;
+            font-size: 13px;
+            font-weight: 800;
+        }
+        .stock-calc-btn {
+            display: inline-block;
+            align-self: flex-start;
+            background: #fcd116;
+            color: #1C1E22;
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 800;
+            transition: 0.2s;
+        }
+        .stock-calc-btn:hover {
+            background: #fff;
+            color: #0F52BA;
+        }
+        footer {
+            text-align: center;
+            padding: 25px;
+            font-size: 0.8rem;
+            color: #777;
+            border-top: 1px solid #eee;
+            margin-top: 40px;
+        }
+        .auto-scroll-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.7);
+            color: #fcd116;
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            z-index: 1000;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- RESPONSIVE NAVBAR -->
+    <header class="header-wrapper">
+        <nav class="navbar-wide">
+            <h1 class="logo-text">Live Mereja</h1>
+            <ul class="nav-links">
+                <li><a href="index">Home</a></li>
+                <li><a href="media">Media</a></li>
+                 <li><a href="cybersecurity">🛡️ Cyber</a></li>
+                 <li><a href="developer">{ } Dev</a></li>
+                <li><a href="ai">AI</a></li>
+                <li><a href="market" class="active"> Market</a></li>
+                <li><a href="crypto">Crypto</a></li>
+                <li><a href="finance">Finance</a></li>
+                <li><a href="contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Scrollable container with infinite auto-scroll (bottom to up) -->
+    <div class="scroll-container" id="scrollContainer">
+        <div class="page-content">
+            <!-- Market Intelligence (white text) -->
+            <div class="market-intelligence">
+                <h1>Market Intelligence</h1>
+                <p>Global economic trends and currency exchange insights.</p>
+            </div>
+
+            <!-- Stock Calculator hero card — top of Market page, under the header -->
+            <div class="stock-calc-top-hero">
+                <div class="stock-calc-top-text">
+                    <span class="stock-calc-badge">Graham Value Sheet</span>
+                    <h2>Stock Calculator</h2>
+                    <p class="stock-calc-desc">
+                        Value any stock with Benjamin Graham&rsquo;s formula. Live price, analyst EPS and growth,
+                        and a buy-below price &mdash; for Global companies and Ethiopian (ESX) listings.
+                    </p>
+                    <div class="stock-calc-markets">
+                        <span class="sc-global">Global</span>
+                        <span class="sc-ethiopia">Ethiopia</span>
+                    </div>
+                    <div class="stock-calc-metrics">
+                        <span>PRICE</span>
+                        <span>GRAHAM VALUE</span>
+                        <span>BUY BELOW</span>
+                        <span>UPSIDE</span>
+                        <span>P/E</span>
+                    </div>
+                </div>
+                <div class="stock-calc-top-action">
+                    <a href="https://stock.livemereja.uk" target="_blank" rel="noopener" class="stock-calc-btn">Open Stock Calculator &rarr;</a>
+                    <small>stock.livemereja.uk &bull; Live Nasdaq data for Global &bull; ESX listings for Ethiopia</small>
+                </div>
+            </div>
+
+            <div class="market-layout">
+                <section class="main-content"></section>
+                <aside class="sidebar-market">
+                    <a href="https://www.bloomberg.com/markets/stocks" target="_blank" class="bloomberg-link">Bloomberg Markets</a>
+                    <div class="currency-card">
+                        <h4>USD Exchange Rates</h4>
+                        <div id="rates-list"><p>Loading live rates...</p></div>
+                    </div>
+                    <div class="widget-wrapper">
+                        <div class="tradingview-widget-container">
+                            <div class="tradingview-widget-container__widget"></div>
+                            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
+                            {
+                              "colorTheme": "light",
+                              "width": "100%",
+                              "height": "100%",
+                              "symbols": [
+                                { "proName": "FOREXCOM:SPX3500", "title": "S&P 500" },
+                                { "proName": "BITSTAMP:BTCUSD", "title": "Bitcoin" }
+                              ]
+                            }
+                            </script>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- EDGAR Watchlist Status Dashboard -->
+            <div class="feed-card" style="margin-top: 20px;">
+                <div class="feed-header binance-header"> EDGAR Watchlist Status</div>
+                <div class="feed-embed" id="edgar-dashboard" style="height: auto; min-height: 300px; background: #fff; padding: 16px; display: flex; align-items: center; justify-content: center; color: #667085;">
+                    Loading EDGAR watchlist...
+                </div>
+                <div class="feed-footer">
+                    Real-time SEC EDGAR filings data &bull; <span id="edgar-updated">--</span>
+                </div>
+            </div>
+
+            <!-- ========== EXTERNAL LINKS AS CLICKABLE CARDS (no iframes) ========== -->
+            <div class="feeds-grid">
+                <div class="feed-card">
+                    <div class="feed-header external-header"> Bloomberg Stocks</div>
+                    <div class="feed-embed">
+                        <div>Global stock indices, top movers, sector performance</div>
+                        <a href="https://www.bloomberg.com/markets/stocks" target="_blank" class="external-btn">Open Bloomberg Stocks</a>
+                    </div>
+                </div>
+                <div class="feed-card">
+                    <div class="feed-header external-header"> Bloomberg Commodities</div>
+                    <div class="feed-embed">
+                        <div>Live commodity prices: Gold, Oil, Grains and more</div>
+                        <a href="https://www.bloomberg.com/markets/commodities" target="_blank" class="external-btn">Open Bloomberg Commodities</a>
+                    </div>
+                </div>
+                <div class="feed-card">
+                    <div class="feed-header external-header">Binance Markets Overview</div>
+                    <div class="feed-embed">
+                        <div>Top cryptocurrencies by market cap, volume, and charts</div>
+                        <a href="https://www.binance.com/en/markets/overview" target="_blank" class="external-btn">Open Binance Markets</a>
+                    </div>
+                </div>
+                <div class="feed-card">
+                    <div class="feed-header external-header"> CoinGecko</div>
+                    <div class="feed-embed">
+                        <div>Full crypto market cap, DeFi, NFTs, exchange volumes</div>
+                        <a href="https://www.coingecko.com/" target="_blank" class="external-btn">Open CoinGecko</a>
+                    </div>
+                </div>
+                <div class="feed-card">
+                    <div class="feed-header external-header"> NYSE Index</div>
+                    <div class="feed-embed">
+                        <div>NYSE composite, Dow Jones, S&P 500 live data</div>
+                        <a href="https://www.nyse.com/index" target="_blank" class="external-btn">Open NYSE Index</a>
+                    </div>
+                </div>
+                <div class="feed-card">
+                    <div class="feed-header external-header">London Stock Exchange</div>
+                    <div class="feed-embed">
+                        <div>FTSE 100, UK market news, company data</div>
+                        <a href="https://www.londonstockexchange.com" target="_blank" class="external-btn">Open LSE</a>
+                    </div>
+                </div>
+                <div class="feed-card">
+                    <div class="feed-header external-header">Forex Factory Trades</div>
+                    <div class="feed-embed">
+                        <div>Live forex trades, systems, and market community</div>
+                        <a href="https://www.forexfactory.com/trades" target="_blank" class="external-btn">Open Forex Factory </a>
+                    </div>
+            </div>
+        </div>
+        <footer>&copy; 2026 Live Mereja Market Data Hub</footer>
+    </div>
+
+    <div class="auto-scroll-indicator" id="scrollIndicator"></div>
+
+    <script>
+        // ========== INFINITE AUTO-SCROLL (BOTTOM TO UP, LOOPS SEAMLESSLY) ==========
+        const container = document.getElementById('scrollContainer');
+        let autoScrollInterval = null;
+        let isAutoScrolling = true;
+        let inactivityTimeout = null;
+        const indicator = document.getElementById('scrollIndicator');
+
+        function startAutoScroll() {
+            if (autoScrollInterval) clearInterval(autoScrollInterval);
+            autoScrollInterval = setInterval(() => {
+                if (!isAutoScrolling) return;
+                const maxScroll = container.scrollHeight - container.clientHeight;
+                // Only auto-scroll if not already at bottom (or loop to top)
+                if (container.scrollTop >= maxScroll - 2) {
+                    container.scrollTop = 0;
+                } else {
+                    container.scrollTop += 1;
+                }
+            }, 30);
+        }
+
+        function stopAutoScroll() {
+            if (isAutoScrolling) {
+                isAutoScrolling = false;
+                if (autoScrollInterval) {
+                    clearInterval(autoScrollInterval);
+                    autoScrollInterval = null;
+                }
+                if (indicator) {
+                    indicator.innerText = 'Auto-scroll paused';
+                    indicator.style.background = 'rgba(0,0,0,0.8)';
+                }
+            }
+        }
+
+        function resumeAutoScroll() {
+            if (!isAutoScrolling) {
+                isAutoScrolling = true;
+                startAutoScroll();
+                if (indicator) {
+                    indicator.innerText = 'Auto-scroll active';
+                    indicator.style.background = 'rgba(0,0,0,0.7)';
+                }
+            }
+        }
+
+        function resetInactivityTimer() {
+            if (inactivityTimeout) clearTimeout(inactivityTimeout);
+            inactivityTimeout = setTimeout(() => {
+                if (!isAutoScrolling) resumeAutoScroll();
+            }, 5000);
+        }
+
+        function handleUserInteraction() {
+            if (isAutoScrolling) {
+                stopAutoScroll();
+            }
+            resetInactivityTimer();
+        }
+
+        // IMPORTANT: Do NOT listen to 'scroll' event because auto-scroll itself triggers it.
+        // Only listen to real user actions.
+        container.addEventListener('wheel', handleUserInteraction);
+        container.addEventListener('mousemove', handleUserInteraction);
+        container.addEventListener('touchmove', handleUserInteraction);
+        container.addEventListener('click', handleUserInteraction);
+        
+        // Also stop when hovering over clickable elements
+        const interactiveElements = document.querySelectorAll('a, button, .feed-card, .external-btn, .bloomberg-link, .currency-card');
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', handleUserInteraction);
+        });
+
+        // Start auto-scroll
+        startAutoScroll();
+
+        // ========== LIVE DATA ==========
+        async function getRates() {
+            const apiKey = '766b97da69e06c2c947734d2';
+            const currencyUrl = `https://v6.exchangerate-api.com/v6/${apiKey}/latest/USD`;
+            try {
+                const response = await fetch(currencyUrl);
+                const data = await response.json();
+                if(data.result === "success") {
+                    const rates = data.conversion_rates;
+                    const rateDiv = document.getElementById('rates-list');
+                    if (rateDiv) {
+                        rateDiv.innerHTML = `
+                            <div>1 USD = <span class="rate-display">${rates.EUR.toFixed(2)} EUR</span></div>
+                            <div>1 USD = <span class="rate-display">${rates.AED.toFixed(2)} AED</span></div>
+                            <div>1 USD = <span class="rate-display">${rates.ETB.toFixed(2)} ETB</span></div>
+                        `;
+                    }
+                }
+            } catch (error) { console.log("Rate update failed"); }
+        }
+        getRates();
+        setInterval(getRates, 60000);
+
+        // ========== EDGAR WATCHLIST DASHBOARD (real-time, auto-refresh 60s) ==========
+        async function loadEdgarDashboard() {
+            const container = document.getElementById('edgar-dashboard');
+            const updated = document.getElementById('edgar-updated');
+            if (!container) return;
+            try {
+                const res = await fetch('/market/edgar', { cache: 'no-cache' });
+                if (!res.ok) throw new Error('EDGAR endpoint returned ' + res.status);
+                const html = await res.text();
+                container.innerHTML = html;
+                if (updated) updated.textContent = new Date().toLocaleTimeString();
+            } catch (err) {
+                console.log('EDGAR dashboard error:', err);
+                container.innerHTML = '<div style="color:#b42318;padding:20px;text-align:center;">Unable to load EDGAR watchlist data. Please try again later.</div>';
+            }
+        }
+        loadEdgarDashboard();
+        setInterval(loadEdgarDashboard, 60000);
+    </script>
+</body>
+</html>

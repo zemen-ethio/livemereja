@@ -1,0 +1,3 @@
+# Exclude files too large for Cloudflare Pages (25 MiB per-file limit).
+# Serve large media (e.g. .mp4) from R2 or another host instead.
+*.mp4

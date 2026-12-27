@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://livemereja.uk/sitemap.xml

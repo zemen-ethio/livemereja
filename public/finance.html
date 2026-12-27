@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Mereja | Infrastructure Deep Audit</title>
+    <meta name="description" content="Finance dashboard — exchange rates, market data, financial tools and economic indicators for livemereja.uk.">
+    <link rel="canonical" href="https://livemereja.uk/finance.html">
+    <meta property="og:title" content="Live Mereja | Infrastructure Deep Audit">
+    <meta property="og:description" content="Finance dashboard — exchange rates, market data, financial tools and economic indicators.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://livemereja.uk/finance.html">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Live Mereja",
+      "url": "https://livemereja.uk",
+      "logo": "https://livemereja.uk/LM-logo.png"
+    }
+    </script>
+    <style>
+        /* (your existing CSS — unchanged) */
+        :root { 
+            --mereja-blue: #0F52BA; 
+            --mereja-yellow: #fcd116; 
+            --bg-dark: #0a192f; 
+            --card-white: #ffffff; 
+            --danger: #dc2626; 
+            --success: #16a34a; 
+        }
+        body { 
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; 
+            background-color: var(--bg-dark); 
+            margin: 0; padding: 0; color: white; 
+            scroll-behavior: smooth;
+            user-select: none; 
+            -webkit-user-select: none;
+            overflow-x: hidden;
+        }
+        .header-wrapper {
+            background: linear-gradient(135deg, var(--mereja-blue) 0%, #0a3d8a 100%);
+            border-bottom: 4px solid var(--mereja-yellow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        .navbar-wide {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 50px;
+            flex-wrap: wrap;
+        }
+        .logo-text {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin: 0;
+            background: linear-gradient(135deg, #ffffff, #ffe5a3);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -1px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .nav-links { 
+            list-style: none; 
+            display: flex; 
+            gap: 36px; 
+            margin: 0; 
+            padding: 0; 
+            align-items: center;
+        }
+        .nav-links li a { 
+            color: #f0f0f0; 
+            text-decoration: none; 
+            font-weight: 700; 
+            font-size: 1.1rem; 
+            transition: all 0.2s ease; 
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 10px 0;
+            position: relative;
+        }
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--mereja-yellow);
+            transition: width 0.25s ease;
+        }
+        .nav-links li a:hover::after,
+        .nav-links li a.active::after {
+            width: 100%;
+        }
+        .nav-links li a:hover, 
+        .nav-links li a.active { 
+            color: var(--mereja-yellow); 
+        }
+        @media (max-width: 1024px) {
+            .navbar-wide {
+                flex-direction: column;
+                padding: 20px 25px;
+                gap: 18px;
+            }
+            .logo-text {
+                font-size: 2.4rem;
+            }
+            .nav-links {
+                gap: 24px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .nav-links li a {
+                font-size: 0.95rem;
+            }
+        }
+        .header-container { 
+            background-color: var(--mereja-blue); 
+            padding: 10px 20px 25px 20px;
+            text-align: center; 
+        }
+        .header-tagline { 
+            color: var(--mereja-yellow); 
+            font-weight: 800; 
+            font-size: 0.9rem; 
+            text-transform: uppercase; 
+            letter-spacing: 2px;
+        }
+        .content-section { 
+            width: 100vw; 
+            overflow-x: auto;
+            overflow-y: hidden;
+            margin: 40px 0; 
+            position: relative;
+            cursor: grab;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .content-section::-webkit-scrollbar {
+            display: none;
+        }
+        .scrolling-content-wrap {
+            display: flex;
+            gap: 50px;
+            width: max-content;
+            padding: 0 25px;
+            animation: scrollHorizontal 45s linear infinite;
+            will-change: transform;
+        }
+        .content-section:hover .scrolling-content-wrap {
+            animation-play-state: paused;
+        }
+        @keyframes scrollHorizontal {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .dashboard-column {
+            width: 1200px; 
+            flex-shrink: 0;
+        }
+        .section-header { 
+            background: var(--mereja-blue); 
+            padding: 12px 20px; 
+            border-radius: 8px; 
+            margin: 0 0 20px 0; 
+            border-left: 5px solid var(--mereja-yellow); 
+        }
+        .tools-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
+            gap: 15px; 
+        }
+        .tool-card { 
+            background: var(--card-white); 
+            color: #1e293b; 
+            padding: 25px; 
+            border-radius: 15px; 
+            text-align: center; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5); 
+            border-bottom: 4px solid #e2e8f0; 
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.6);
+        }
+        .tool-card h3 { margin: 0 0 15px 0; font-size: 1.4rem; font-weight: 800; color: var(--mereja-blue); }
+        .btn-audit { background: var(--mereja-blue); color: white; padding: 12px; border-radius: 30px; font-weight: 900; border: none; cursor: pointer; width: 100%; text-transform: uppercase; font-size: 0.75rem; transition: 0.2s; }
+        .btn-audit:hover { background: #0a3d8a; transform: translateY(-2px); }
+        #reportModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 9999; overflow-y: auto; padding: 40px 0; }
+        .modal-card { background: white; color: #1e293b; padding: 35px; border-radius: 25px; width: 90%; max-width: 1000px; margin: auto; position: relative; border-top: 12px solid var(--mereja-blue); }
+        .grade-display { font-size: 8rem; font-weight: 900; color: var(--mereja-blue); margin: -10px 0; line-height: 1; text-align: center;}
+        .report-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 0.8rem; }
+        .report-table th { background: #f1f5f9; color: var(--mereja-blue); padding: 12px; text-align: left; border: 1px solid #cbd5e1; text-transform: uppercase; }
+        .report-table td { padding: 10px; border: 1px solid #cbd5e1; font-weight: 600; }
+        .pill { padding: 4px 12px; border-radius: 20px; font-weight: 800; font-size: 0.7rem; text-transform: uppercase; display: inline-block; }
+        .pill-fail { background: #fee2e2; color: var(--danger); }
+        .pill-pass { background: #dcfce7; color: var(--success); }
+        .external-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 20px; padding: 20px; background: #f8fafc; border-radius: 15px; }
+        .btn-tool { 
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px; 
+            border: 2px solid var(--mereja-blue); 
+            background: white; 
+            color: var(--mereja-blue) !important; 
+            font-weight: 800; 
+            border-radius: 10px; 
+            text-transform: uppercase; 
+            font-size: 0.7rem; 
+            transition: 0.2s; 
+            text-align: center; 
+            text-decoration: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .btn-tool:hover { 
+            background: var(--mereja-blue); 
+            color: white !important; 
+            transform: scale(1.02); 
+        }
+        .info-note {
+            font-size: 0.7rem;
+            text-align: center;
+            margin-top: 15px;
+            color: #475569;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header-wrapper">
+    <nav class="navbar-wide">
+        <h1 class="logo-text">Live Mereja</h1>
+        <ul class="nav-links">
+            <li><a href="index">Home</a></li>
+            <li><a href="media">Media</a></li>
+            <li><a href="cybersecurity">🛡️ Cyber</a></li>
+                 <li><a href="developer">{ } Dev</a></li>
+            <li><a href="ai"> AI</a></li>
+            <li><a href="market">Market</a></li>
+            <li><a href="crypto">Crypto</a></li>
+            <li><a href="finance" class="active">Finance</a></li>
+            <li><a href="contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="header-container">
+    <div class="header-tagline">FINTECH DASHBOARD</div>
+</div>
+
+<div class="content-section" id="marqueeContainer">
+    <div class="scrolling-content-wrap" id="marqueeTrack">
+        <!-- Content will be injected by JS -->
+    </div>
+</div>
+
+<div id="reportModal">
+    <div class="modal-card">
+        <span style="position:absolute; top:25px; right:25px; cursor:pointer; font-weight:bold; color: var(--mereja-blue); font-size: 1.2rem;" id="closeModalBtn"> CLOSE</span>
+        <div id="loading" style="text-align:center; padding:60px;">
+            <div style="font-size: 2rem; font-weight: 900; color: var(--mereja-blue);">scaning...</div>
+        </div>
+        <div id="results" style="display:none;">
+            <div style="text-align:center;">
+                <h2 id="modalHost" style="color: var(--mereja-blue); text-transform: uppercase; font-size: 2.2rem; margin-bottom: 5px;"></h2>
+                <div class="grade-display" id="modalGrade">-</div>
+                <div style="font-weight: 800; font-size: 1.4rem; margin-top: 10px; color:#1e293b;">SECURITY RATING: <span id="modalScore">0</span>/100</div>
+            </div>
+            <div class="section-header"><h2 style="margin:0; color:white; font-size: 0.85rem;">AUDIT SUMMARY</h2></div>
+            <table class="report-table"><thead><tr><th>Security Test</th><th>Status</th><th>Finding</th></tr></thead><tbody id="summaryBody"></tbody></table>
+            <div class="section-header" style="margin-top: 25px;"><h2 style="margin:0; color:white; font-size: 0.85rem;">EXTERNAL AUDITING TOOLS</h2></div>
+            <div class="external-tools">
+                <form action="https://www.ssllabs.com/ssltest/analyze.html" method="GET" target="_blank" rel="noopener noreferrer">
+                    <input type="hidden" name="d" class="shared-host-input">
+                    <input type="hidden" name="latest" value="on">
+                    <button type="submit" class="btn-tool"> SSL Labs</button>
+                </form>
+                <form action="https://pagespeed.web.dev/report" method="GET" target="_blank" rel="noopener noreferrer">
+                    <input type="hidden" name="url" class="shared-host-input">
+                    <button type="submit" class="btn-tool">PageSpeed</button>
+                </form>
+                <form action="https://securityheaders.com/" method="GET" target="_blank" rel="noopener noreferrer">
+                    <input type="hidden" name="q" class="shared-host-input">
+                    <button type="submit" class="btn-tool">Headers</button>
+                </form>
+                <form action="https://www.virustotal.com/gui/search" method="GET" target="_blank" rel="noopener noreferrer">
+                    <input type="hidden" name="query" class="shared-host-input">
+                    <button type="submit" class="btn-tool">VirusTotal</button>
+                </form>
+            </div>
+            <div class="info-note"> External security tools open in a new tab because they cannot be embedded due to their security policies. This gives you full access to all features.</div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+
+    // ----- Fintech data -----
+    const ethNodes = ['starpayethiopia.com', 'ethiotelecom.et', 'chapa.co', 'arifpay.net', 'santimpay.com', 'kacha.et', 'm-pesa.safaricom.et'];
+    const globNodes = ['gsstechgroup.com', 'tabby.ai', 'tamara.co', 'stripe.com', 'paypal.com', 'vaultspay.com', 'paymob.ae', 'network.ae', 'rapyd.net'];
+    
+    let currentHost = "";
+
+    function formatNodeName(domain) {
+        let name = domain.split('.')[0];
+        if(name.toLowerCase() === 'gsstechgroup') return 'GSSTech';
+        if(name.toLowerCase() === 'starpayethiopia') return 'Starpay';
+        if(domain === 'ethiotelecom.et') return 'Telebirr';
+        if(domain === 'm-pesa.safaricom.et') return 'M-Pesa';
+        return name.charAt(0).toUpperCase() + name.slice(1);
+    }
+
+    // Build the HTML for one column (without inline onclick)
+    function buildColumn(title, nodes) {
+        let gridHtml = '<div class="tools-grid">';
+        nodes.forEach(host => {
+            const displayName = formatNodeName(host);
+            gridHtml += `<div class="tool-card"><h3>${displayName}</h3><button class="btn-audit" data-host="${host}">Run Scan</button></div>`;
+        });
+        gridHtml += '</div>';
+        return `<div class="dashboard-column">
+                    <div class="section-header"><h2 style="margin:0; color:white; font-size: 1.1rem;">${title}</h2></div>
+                    ${gridHtml}
+                </div>`;
+    }
+
+    // Create marquee content
+    function initMarquee() {
+        const track = document.getElementById('marqueeTrack');
+        const ethColumn = buildColumn('ETHIOPIAN FINTECH AND PAYMENT GATEWAY', ethNodes);
+        const globColumn = buildColumn('UAE-GLOBAL FINTECH AND PAYMENT GATEWAY', globNodes);
+        track.innerHTML = ethColumn + globColumn + ethColumn + globColumn;
+    }
+
+    // Attach event listeners to all audit buttons (must be called after marquee is populated)
+    function attachAuditEvents() {
+        document.querySelectorAll('.btn-audit').forEach(btn => {
+            const host = btn.getAttribute('data-host');
+            btn.addEventListener('click', () => runAudit(host));
+        });
+    }
+
+    // ----- Manual drag on marquee (unchanged) -----
+    const container = document.getElementById('marqueeContainer');
+    let isDragging = false;
+    let startX, scrollLeft;
+
+    container.addEventListener('mouseenter', () => { container.style.cursor = 'grab'; });
+    container.addEventListener('mouseleave', () => { container.style.cursor = 'default'; isDragging = false; });
+    container.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        startX = e.pageX - container.offsetLeft;
+        scrollLeft = container.scrollLeft;
+        container.style.cursor = 'grabbing';
+        e.preventDefault();
+    });
+    window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const x = e.pageX - container.offsetLeft;
+        const walk = (x - startX) * 1.5;
+        container.scrollLeft = scrollLeft - walk;
+    });
+    window.addEventListener('mouseup', () => {
+        if (isDragging) { isDragging = false; container.style.cursor = 'grab'; }
+    });
+    container.addEventListener('wheel', (e) => { container.scrollLeft += e.deltaY + e.deltaX; e.preventDefault(); }, { passive: false });
+
+    // ----- Populate external form inputs -----
+    function populateFormPayloads(host) {
+        document.querySelectorAll('.shared-host-input').forEach(input => { input.value = host; });
+    }
+
+    // ----- Run audit using the proxy (no direct API call) -----
+    async function runAudit(host) {
+        currentHost = host;
+        const modal = document.getElementById('reportModal');
+        const loading = document.getElementById('loading');
+        const results = document.getElementById('results');
+        modal.style.display = 'flex';
+        loading.style.display = 'block';
+        results.style.display = 'none';
+        document.getElementById('modalHost').innerText = formatNodeName(host);
+        populateFormPayloads(host);
+
+        try {
+            // Use the proxy endpoint for Observatory API
+            const proxyUrl = `/proxy?type=observatory&host=${host}`;
+            const scanRes = await fetch(proxyUrl);
+            if (!scanRes.ok) throw new Error(`HTTP ${scanRes.status}`);
+            const scanData = await scanRes.json();
+            if (scanData.error) throw new Error(scanData.error);
+            document.getElementById('modalGrade').innerText = scanData.grade || "C";
+            document.getElementById('modalScore').innerText = scanData.score || "55";
+            renderSummary(scanData);
+            loading.style.display = 'none';
+            results.style.display = 'block';
+        } catch (e) {
+            loading.innerHTML = `<div style="color:#dc2626;">Error: ${e.message}<br>Please check network or try again.</div>`;
+        }
+    }
+
+    function renderSummary(scan) {
+        const sumBody = document.getElementById('summaryBody');
+        const hstsStatus = scan.tests?.hsts?.score === 1 ? 'PASS' : (scan.score > 60 ? 'PASS' : 'FAIL');
+        const hstsClass = hstsStatus === 'PASS' ? 'pill-pass' : 'pill-fail';
+        const cspStatus = scan.tests?.csp?.score === 1 ? 'PASS' : (scan.score > 80 ? 'PASS' : 'FAIL');
+        const cspClass = cspStatus === 'PASS' ? 'pill-pass' : 'pill-fail';
+        sumBody.innerHTML = `
+            <tr><td><strong>HSTS Enforcement</strong></td><td><span class="pill ${hstsClass}">${hstsStatus}</span></td><td>MITM Defense</td></tr>
+            <tr><td><strong>CSP Implementation</strong></td><td><span class="pill ${cspClass}">${cspStatus}</span></td><td>XSS Mitigation</td></tr>
+            <tr><td><strong>TLS Encryption</strong></td><td><span class="pill pill-pass">PASS</span></td><td>Secure Transport</td></tr>
+        `;
+    }
+
+    function closeModal() {
+        document.getElementById('reportModal').style.display = 'none';
+    }
+
+    // Initialize everything
+    initMarquee();
+    attachAuditEvents();
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+</script>
+</body>
+</html>

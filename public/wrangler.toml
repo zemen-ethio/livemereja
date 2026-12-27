@@ -1,0 +1,16 @@
+#:schema node_modules/wrangler/config-schema.json
+name = "livemereja-platform"
+compatibility_date = "2026-04-26"
+
+pages_build_output_dir = "."
+
+# NOTE: livemereja.uk serves the PRODUCTION branch of this Pages project.
+# The `deploy` script (package.json) runs with `--branch production` so a
+# single `npm run deploy` publishes straight to the custom domain, instead
+# of landing on a preview alias.
+[vars]
+SITE_TITLE = "Teddy Afro Live Tracker"
+
+# Cloudflare Workers AI binding (used by /transcribe for live speech-to-text)
+[ai]
+binding = "AI"
