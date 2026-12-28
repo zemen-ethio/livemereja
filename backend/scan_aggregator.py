@@ -41,14 +41,25 @@ async def build_scan(raw_domain: str, client: httpx.AsyncClient | None = None,
             await client.aclose()
     got = {n: (None if isinstance(r, Exception) else r) for n, r in zip(names, results)}
 
-    headers, final_url = got["site"] or ({}, f"https://{domain}/")
-    headers = headers if isinstance(headers, httpx.Headers) else httpx.Headers(headers)
+    site = got["site"]
+    if site:
+        headers, final_url = site
+        headers = headers if isinstance(headers, httpx.Headers) else httpx.Headers(headers)
+    else:
+        headers, final_url = httpx.Headers({}), f"https://{domain}/"
     pills = [{"name": h, "status": "ok" if headers.get(h) else "miss"} for h in S.SECURITY_HEADERS]
     missing = [p["name"] for p in pills if p["status"] == "miss"]
 
     mdn = got["mdn"] or {}
-    grade = mdn.get("grade") or grade_from_pills(pills)
-    score = mdn.get("score")
+    ok_count = sum(1 for p in pills if p["status"] == "ok")
+    # Primary grade: actual observed response headers (consistent with the pills shown).
+    # MDN Observatory can be stale/contradict the live headers, so don't use it as primary.
+    if site:
+        grade = grade_from_pills(pills)
+        score = round(ok_count / len(pills) * 100)
+    else:
+        grade = mdn.get("grade") or grade_from_pills(pills)
+        score = mdn.get("score")
     vt = got["vt"] or {}
     ssl = got["ssl"] or {}
     ct = got["ct"] or {}
