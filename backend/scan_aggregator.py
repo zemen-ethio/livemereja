@@ -59,13 +59,24 @@ async def build_scan(raw_domain: str, client: httpx.AsyncClient | None = None,
     except OSError:
         ip = (dns.get("A") or [None])[0]
 
+    asn = None
+    if ip:
+        try:
+            asn = await S.asn_lookup(client, ip)
+        except Exception:
+            asn = None
+
+    unavailable = [n for n, v in got.items() if v is None]
+    if asn is None and ip:
+        unavailable.append("asn")
+
     return {
         "url": final_url,
         "domain": domain,
         "ip": ip,
         "grade": grade,
         "scoreText": f"{score} / 100" if score is not None else None,
-        "asn": None,
+        "asn": asn,
         "tls": f"Grade {ssl['grade']}" if ssl.get("grade") else None,
         "vtFlagged": vt.get("flagged"),
         "vtTotal": vt.get("total"),
@@ -79,15 +90,15 @@ async def build_scan(raw_domain: str, client: httpx.AsyncClient | None = None,
             ["SPF Policy", dns.get("SPF")],
             ["DMARC Policy", dns.get("DMARC")],
             ["Domain Registrar", rd.get("registrar")],
-            ["Registered", rd.get("registered")],
-            ["Expires", rd.get("expires")],
+            ["Registered", (rd.get("registered") or "")[:10] or None],
+            ["Expires", (rd.get("expires") or "")[:10] or None],
         ],
         "relations": [
             ["Subdomains (CT Logs)", ", ".join(ct.get("subdomains", [])) or None],
             ["Certificate Authority", ct.get("issuer")],
             ["Open Ports (Surface)", None],
         ],
-        "unavailable": [n for n, v in got.items() if v is None],
+        "unavailable": unavailable,
     }
 
 

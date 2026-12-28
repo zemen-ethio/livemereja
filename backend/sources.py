@@ -57,22 +57,51 @@ async def ct_logs(client, domain):
     r.raise_for_status()
     rows = r.json()
     names = sorted({n.strip().lstrip("*.") for row in rows for n in row.get("name_value", "").split("\n") if n.strip()})
-    issuer = rows[-1].get("issuer_name") if rows else None
+    # Pick the most recently issued cert that covers the exact domain (not just a random subdomain).
+    def _covers_base(row):
+        vals = [n.strip().lstrip("*.") for n in row.get("name_value", "").split("\n")]
+        return domain in vals or f"www.{domain}" in vals
+    candidates = [row for row in rows if _covers_base(row)] or rows
+    best = max(candidates, key=lambda row: (row.get("not_before") or "", row.get("id") or 0))
+    issuer = best.get("issuer_name") if best else None
     return {"subdomains": names[:15], "issuer": issuer}
 
 
-async def rdap(client, domain):
-    r = await client.get(RDAP.format(d=domain))
-    r.raise_for_status()
-    j = r.json()
+def _parse_rdap(j):
     registrar = None
     for ent in j.get("entities", []):
         if "registrar" in ent.get("roles", []):
             for field in ent.get("vcardArray", [None, []])[1]:
                 if field[0] == "fn":
                     registrar = field[3]
-    events = {e.get("eventAction"): e.get("eventDate") for e in j.get("events", [])}
+    events = {e.get("eventAction"): e.get("eventDate", "")[:10] for e in j.get("events", [])}
     return {"registrar": registrar, "registered": events.get("registration"), "expires": events.get("expiration")}
+
+
+async def rdap(client, domain):
+    tld = domain.rsplit(".", 1)[-1].lower()
+    # Try rdap.org bootstrap first, then fall back to IANA bootstrap for the TLD.
+    urls = [RDAP.format(d=domain)]
+    try:
+        boot = await client.get("https://data.iana.org/rdap/dns.json")
+        if boot.status_code == 200:
+            for services in boot.json().get("services", []):
+                tlds, endpoints = services[0], services[1]
+                if tld in [t.lower() for t in tlds]:
+                    base = endpoints[0].rstrip("/")
+                    urls.append(f"{base}/domain/{domain}")
+                    break
+    except Exception:
+        pass
+    last_err = None
+    for url in urls:
+        try:
+            r = await client.get(url, follow_redirects=True)
+            r.raise_for_status()
+            return _parse_rdap(r.json())
+        except Exception as e:
+            last_err = e
+    raise last_err
 
 
 async def doh(client, name, rtype):
@@ -89,3 +118,19 @@ async def dns_records(client, domain):
     spf = next((t.strip('"') for t in txt if "v=spf1" in t), None)
     dm = next((t.strip('"') for t in dmarc if "v=DMARC1" in t), None)
     return {"A": a, "MX": mx, "SPF": spf, "DMARC": dm}
+
+
+async def asn_lookup(client, ip):
+    if not ip:
+        return None
+    r = await client.get(f"https://ipwho.is/{ip}", headers={"accept": "application/json"})
+    r.raise_for_status()
+    j = r.json()
+    conn = j.get("connection") or {}
+    asn = conn.get("asn")
+    org = conn.get("org") or conn.get("isp")
+    if asn and org:
+        return f"AS{asn} ({org})"
+    if asn:
+        return f"AS{asn}"
+    return org or None
