@@ -1,0 +1,91 @@
+"""Free upstream sources. Every function takes an httpx.AsyncClient so tests can inject a mock."""
+import httpx
+
+TIMEOUT = httpx.Timeout(25.0)
+MDN_SCAN = "https://observatory-api.mdn.mozilla.net/api/v2/scan"
+VT_DOMAIN = "https://www.virustotal.com/api/v3/domains/{d}"
+SSLLABS = "https://api.ssllabs.com/api/v3/analyze"
+CRTSH = "https://crt.sh/"
+RDAP = "https://rdap.org/domain/{d}"
+DOH = "https://cloudflare-dns.com/dns-query"
+SECURITY_HEADERS = ["Strict-Transport-Security", "Content-Security-Policy", "X-Frame-Options",
+                    "X-Content-Type-Options", "Referrer-Policy", "Permissions-Policy"]
+
+
+async def site_headers(client, domain):
+    r = await client.get(f"https://{domain}/")
+    return r.headers, str(r.url)
+
+
+async def mdn_grade(client, domain):
+    r = await client.post(MDN_SCAN, params={"host": domain})
+    r.raise_for_status()
+    j = r.json()
+    return {"grade": j.get("grade"), "score": j.get("score")}
+
+
+async def vt_report(client, domain, api_key):
+    if not api_key:
+        raise RuntimeError("VIRUSTOTAL_API_KEY not set")
+    r = await client.get(VT_DOMAIN.format(d=domain), headers={"x-apikey": api_key})
+    r.raise_for_status()
+    a = r.json().get("data", {}).get("attributes", {})
+    results = a.get("last_analysis_results") or {}
+    stats = a.get("last_analysis_stats") or {}
+    return {
+        "flagged": stats.get("malicious", 0),
+        "total": len(results),
+        "vendors": [{"name": v.get("engine_name", k),
+                     "flagged": v.get("category") in ("malicious", "suspicious")}
+                    for k, v in results.items()],
+    }
+
+
+async def ssl_grade(client, domain):
+    # fromCache avoids a fresh multi-minute assessment on every scan.
+    r = await client.get(SSLLABS, params={"host": domain, "fromCache": "on", "maxAge": 24, "all": "done"})
+    r.raise_for_status()
+    j = r.json()
+    if j.get("status") != "READY":
+        return {"grade": None, "status": j.get("status")}
+    grades = [e.get("grade") for e in j.get("endpoints", []) if e.get("grade")]
+    return {"grade": grades[0] if grades else None, "status": "READY"}
+
+
+async def ct_logs(client, domain):
+    r = await client.get(CRTSH, params={"q": f"%.{domain}", "output": "json"})
+    r.raise_for_status()
+    rows = r.json()
+    names = sorted({n.strip().lstrip("*.") for row in rows for n in row.get("name_value", "").split("\n") if n.strip()})
+    issuer = rows[-1].get("issuer_name") if rows else None
+    return {"subdomains": names[:15], "issuer": issuer}
+
+
+async def rdap(client, domain):
+    r = await client.get(RDAP.format(d=domain))
+    r.raise_for_status()
+    j = r.json()
+    registrar = None
+    for ent in j.get("entities", []):
+        if "registrar" in ent.get("roles", []):
+            for field in ent.get("vcardArray", [None, []])[1]:
+                if field[0] == "fn":
+                    registrar = field[3]
+    events = {e.get("eventAction"): e.get("eventDate") for e in j.get("events", [])}
+    return {"registrar": registrar, "registered": events.get("registration"), "expires": events.get("expiration")}
+
+
+async def doh(client, name, rtype):
+    r = await client.get(DOH, params={"name": name, "type": rtype}, headers={"accept": "application/dns-json"})
+    r.raise_for_status()
+    return [a.get("data", "") for a in r.json().get("Answer", [])]
+
+
+async def dns_records(client, domain):
+    a = await doh(client, domain, "A")
+    mx = await doh(client, domain, "MX")
+    txt = await doh(client, domain, "TXT")
+    dmarc = await doh(client, f"_dmarc.{domain}", "TXT")
+    spf = next((t.strip('"') for t in txt if "v=spf1" in t), None)
+    dm = next((t.strip('"') for t in dmarc if "v=DMARC1" in t), None)
+    return {"A": a, "MX": mx, "SPF": spf, "DMARC": dm}

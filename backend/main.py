@@ -9,6 +9,7 @@ from routes.search import router as search_router
 from routes.products import router as products_router
 from routes.stores import router as stores_router
 from routes.categories import router as categories_router
+from cyber_routes import router as cyber_router
 
 
 @asynccontextmanager
@@ -36,6 +37,7 @@ app.include_router(search_router)
 app.include_router(products_router)
 app.include_router(stores_router)
 app.include_router(categories_router)
+app.include_router(cyber_router)
 
 
 @app.get("/api/health")
