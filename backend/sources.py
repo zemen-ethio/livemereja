@@ -123,14 +123,27 @@ async def dns_records(client, domain):
 async def asn_lookup(client, ip):
     if not ip:
         return None
-    r = await client.get(f"https://ipwho.is/{ip}", headers={"accept": "application/json"})
+    # Primary: ipwho.is (HTTPS, no key). Fallback: ip-api.com.
+    try:
+        r = await client.get(f"https://ipwho.is/{ip}", headers={"accept": "application/json"})
+        r.raise_for_status()
+        j = r.json()
+        if j.get("success", True):
+            conn = j.get("connection") or {}
+            asn = conn.get("asn")
+            org = conn.get("org") or conn.get("isp")
+            if asn and org:
+                return f"AS{asn} ({org})"
+            if asn:
+                return f"AS{asn}"
+            if org:
+                return org
+    except Exception:
+        pass
+    r = await client.get(f"http://ip-api.com/json/{ip}?fields=status,as,org,query")
     r.raise_for_status()
     j = r.json()
-    conn = j.get("connection") or {}
-    asn = conn.get("asn")
-    org = conn.get("org") or conn.get("isp")
-    if asn and org:
-        return f"AS{asn} ({org})"
-    if asn:
-        return f"AS{asn}"
-    return org or None
+    if j.get("status") == "success":
+        asn = j.get("as") or j.get("org")
+        return asn or None
+    return None
