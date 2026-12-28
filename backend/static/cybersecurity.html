@@ -798,15 +798,21 @@
       setText('vtAsn', d.asn);
       setText('vtTls', d.tls);
       const banner = document.getElementById('vtBanner');
-      if (flagged === 0) {
+      const hasVendorData = total > 0 || (Array.isArray(d.vendors) && d.vendors.length > 0);
+      if (!hasVendorData) {
+        banner.className = 'vt-banner warn';
+        banner.innerHTML = '&#8505; Multi-engine vendor reputation not available (no third-party API key configured). Header/DNS/TLS/CT/RDAP checks above are live.';
+      } else if (flagged === 0) {
         banner.className = 'vt-banner';
         banner.innerHTML = `&#10004; No security vendors flagged this domain as malicious (0 / ${total})`;
       } else {
         banner.className = 'vt-banner bad';
         banner.innerHTML = `&#9888; ${flagged} / ${total} security vendors flagged this domain as malicious`;
       }
-      document.querySelector('.report-header .tag.engines') && (document.querySelector('.report-header .tag.engines').textContent = total + ' ENGINES');
-      document.querySelector('[data-vttab="detection"]').textContent = 'DETECTION (' + total + ')';
+      if (hasVendorData) {
+        document.querySelector('.report-header .tag.engines') && (document.querySelector('.report-header .tag.engines').textContent = total + ' ENGINES');
+        document.querySelector('[data-vttab="detection"]').textContent = 'DETECTION (' + total + ')';
+      }
 
       document.getElementById('vtVendorGrid').innerHTML = (d.vendors || []).map(v =>
         `<div class="vendor-row"><strong>${esc(v.name)}</strong><span class="${v.flagged ? 'v-flag' : 'v-clean'}">${v.flagged ? '&#9888; Malicious' : '&#10004; Clean'}</span></div>`
