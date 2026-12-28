@@ -814,9 +814,15 @@
         document.querySelector('[data-vttab="detection"]').textContent = 'DETECTION (' + total + ')';
       }
 
-      document.getElementById('vtVendorGrid').innerHTML = (d.vendors || []).map(v =>
-        `<div class="vendor-row"><strong>${esc(v.name)}</strong><span class="${v.flagged ? 'v-flag' : 'v-clean'}">${v.flagged ? '&#9888; Malicious' : '&#10004; Clean'}</span></div>`
-      ).join('');
+      document.getElementById('vtVendorGrid').innerHTML = (d.vendors || []).map(v => {
+        const st = v.status || (v.flagged ? 'flagged' : 'ok');
+        const isBad = !!v.flagged;
+        const isUnavail = st === 'unavailable' || st === 'error';
+        const cls = isUnavail ? 'v-clean' : (isBad ? 'v-flag' : 'v-clean');
+        const icon = isUnavail ? '&#8212; Unavailable' : (isBad ? '&#9888; Flagged' : '&#10004; Clean');
+        const detail = v.detail ? ` <span style="color:#64748b;font-weight:500">(${esc(v.detail)})</span>` : '';
+        return `<div class="vendor-row"><strong>${esc(v.name)}</strong><span class="${cls}">${icon}${detail}</span></div>`;
+      }).join('');
       fillRows('vtDetailsBody', d.dns);
       fillRows('vtRelationsBody', d.relations);
     }

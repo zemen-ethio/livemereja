@@ -25,7 +25,7 @@ async def build_scan(raw_domain: str, client: httpx.AsyncClient | None = None,
     client = client or httpx.AsyncClient(timeout=S.TIMEOUT, follow_redirects=True)
     vt_key = vt_key if vt_key is not None else os.environ.get("VIRUSTOTAL_API_KEY")
     try:
-        names = ["site", "mdn", "vt", "ssl", "ct", "rdap", "dns"]
+        names = ["site", "mdn", "vt", "ssl", "ct", "rdap", "dns", "rep"]
         results = await asyncio.gather(
             S.site_headers(client, domain),
             S.mdn_grade(client, domain),
@@ -34,6 +34,7 @@ async def build_scan(raw_domain: str, client: httpx.AsyncClient | None = None,
             S.ct_logs(client, domain),
             S.rdap(client, domain),
             S.dns_records(client, domain),
+            S.reputation(client, domain),
             return_exceptions=True,
         )
     finally:
@@ -65,6 +66,7 @@ async def build_scan(raw_domain: str, client: httpx.AsyncClient | None = None,
     ct = got["ct"] or {}
     rd = got["rdap"] or {}
     dns = got["dns"] or {}
+    rep = got["rep"] or {}
     try:
         ip = socket.gethostbyname(domain)
     except OSError:
@@ -77,9 +79,21 @@ async def build_scan(raw_domain: str, client: httpx.AsyncClient | None = None,
         except Exception:
             asn = None
 
-    unavailable = [n for n, v in got.items() if v is None]
+    unavailable = [n for n, v in got.items() if v is None and n not in ("vt",)]
     if asn is None and ip:
         unavailable.append("asn")
+
+    # Keyless multi-engine reputation (no API key). Use VT only if a key was provided and it worked.
+    if vt.get("vendors"):
+        vendors = vt.get("vendors", [])
+        vt_flagged = vt.get("flagged")
+        vt_total = vt.get("total")
+        vendor_source = "virustotal"
+    else:
+        vendors = rep.get("vendors", [])
+        vt_flagged = rep.get("flagged")
+        vt_total = rep.get("total")
+        vendor_source = "keyless"
 
     return {
         "url": final_url,
@@ -89,9 +103,10 @@ async def build_scan(raw_domain: str, client: httpx.AsyncClient | None = None,
         "scoreText": f"{score} / 100" if score is not None else None,
         "asn": asn,
         "tls": f"Grade {ssl['grade']}" if ssl.get("grade") else None,
-        "vtFlagged": vt.get("flagged"),
-        "vtTotal": vt.get("total"),
-        "vendors": vt.get("vendors", []),
+        "vtFlagged": vt_flagged,
+        "vtTotal": vt_total,
+        "vendors": vendors,
+        "vendorSource": vendor_source,
         "headers": pills,
         "warning": ("Missing: " + ", ".join(missing) + ".") if missing else None,
         "raw": [[k, v] for k, v in headers.items()],

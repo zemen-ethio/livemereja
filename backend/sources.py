@@ -1,4 +1,5 @@
 """Free upstream sources. Every function takes an httpx.AsyncClient so tests can inject a mock."""
+import asyncio
 import httpx
 
 TIMEOUT = httpx.Timeout(25.0)
@@ -147,3 +148,91 @@ async def asn_lookup(client, ip):
         asn = j.get("as") or j.get("org")
         return asn or None
     return None
+
+
+async def reputation(client, domain, ip=None):
+    """Multi-engine reputation using free, no-key sources only."""
+    checks = [
+        ("URLhaus (abuse.ch)", _rep_urlhaus(client, domain)),
+        ("ThreatFox (abuse.ch)", _rep_threatfox(client, domain)),
+        ("URLScan.io", _rep_urlscan(client, domain)),
+        ("Spamhaus DBL", _rep_spamhaus_dbl(client, domain)),
+        ("SinkingYachts (phishing)", _rep_sinkingyachts(client, domain)),
+    ]
+    results = await asyncio.gather(*[c for _, c in checks], return_exceptions=True)
+    vendors = []
+    for (name, _), res in zip(checks, results):
+        if isinstance(res, Exception):
+            vendors.append({"name": name, "flagged": False, "status": "unavailable"})
+        else:
+            vendors.append({"name": name, "flagged": bool(res.get("flagged")), "status": res.get("status", "ok"),
+                            "detail": res.get("detail")})
+    flagged = sum(1 for v in vendors if v.get("status") == "ok" and v.get("flagged"))
+    total = sum(1 for v in vendors if v.get("status") == "ok")
+    return {"flagged": flagged, "total": total, "vendors": vendors}
+
+
+async def _rep_urlhaus(client, domain):
+    r = await client.post("https://urlhaus-api.abuse.ch/v1/host/",
+                          data={"host": domain}, timeout=15)
+    r.raise_for_status()
+    j = r.json()
+    qs = j.get("query_status")
+    if qs == "no_results":
+        return {"flagged": False, "status": "ok", "detail": "Not listed"}
+    if qs == "ok":
+        count = int(j.get("url_count") or len(j.get("urls") or []))
+        return {"flagged": count > 0, "status": "ok", "detail": f"Listed ({count} URLs)"}
+    return {"flagged": False, "status": "ok", "detail": qs or "Unknown"}
+
+
+async def _rep_threatfox(client, domain):
+    r = await client.post("https://threatfox-api.abuse.ch/v1/",
+                          json={"query": "search_ioc", "search_term": domain}, timeout=15)
+    r.raise_for_status()
+    j = r.json()
+    qs = j.get("query_status")
+    if qs == "no_result":
+        return {"flagged": False, "status": "ok", "detail": "Not listed"}
+    if qs == "ok":
+        data = j.get("data") or []
+        return {"flagged": len(data) > 0, "status": "ok", "detail": f"Listed ({len(data)} IOCs)"}
+    return {"flagged": False, "status": "ok", "detail": qs or "Unknown"}
+
+
+async def _rep_urlscan(client, domain):
+    r = await client.get("https://urlscan.io/api/v1/search/",
+                         params={"q": f"domain:{domain}", "size": 1}, timeout=15)
+    r.raise_for_status()
+    j = r.json()
+    total = int(((j.get("total") or 0)))
+    results = j.get("results") or []
+    # urlscan presence is informational; malicious verdict if present
+    malicious = False
+    if results:
+        verdicts = ((results[0] or {}).get("verdicts") or {}).get("overall") or {}
+        malicious = bool(verdicts.get("malicious"))
+    detail = "Malicious verdict" if malicious else (f"Seen ({total} scans)" if total else "No scans")
+    return {"flagged": malicious, "status": "ok", "detail": detail}
+
+
+async def _rep_spamhaus_dbl(client, domain):
+    # DNS-based blocklist lookup via DoH (no key). 127.0.1.x = listed.
+    name = f"{domain}.dbl.spamhaus.org"
+    r = await client.get(DOH, params={"name": name, "type": "A"}, headers={"accept": "application/dns-json"}, timeout=10)
+    r.raise_for_status()
+    answers = r.json().get("Answer") or []
+    listed = any((a.get("data") or "").startswith("127.0.1.") for a in answers)
+    return {"flagged": listed, "status": "ok", "detail": "Listed" if listed else "Not listed"}
+
+
+async def _rep_sinkingyachts(client, domain):
+    r = await client.get(f"https://phish.sinking.yachts/v2/check/{domain}",
+                         headers={"accept": "application/json",
+                                  "X-Identity": "livemereja-scan"},
+                         timeout=15)
+    r.raise_for_status()
+    # API returns boolean true/false
+    text = r.text.strip().lower()
+    flagged = text == "true"
+    return {"flagged": flagged, "status": "ok", "detail": "Listed (phishing)" if flagged else "Not listed"}
