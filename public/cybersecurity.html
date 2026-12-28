@@ -44,7 +44,7 @@
       gap: 1rem;
     }
     .logo {
-      color: var(--yellow);
+      color: #ffffff;
       font-size: 1.55rem;
       font-weight: 800;
       letter-spacing: -0.02em;
@@ -53,7 +53,7 @@
     .yellow-bar { height: 3px; background: var(--yellow); width: 100%; }
     .subbanner {
       background: var(--blue);
-      color: var(--yellow);
+      color: #ffffff;
       text-align: center;
       font-weight: 800;
       font-size: 0.82rem;
@@ -494,8 +494,8 @@
           <button type="submit" class="btn-scan">Scan</button>
         </form>
         <div class="scan-status">
-          <span id="scanMetaText">Proxied via Live Mereja Hexagonal Gateway (Nodes LM-HDR-01 &amp; LM-REP-01) &bull; Zero third-party redirects</span>
-          <span id="scanTimestamp">Report Time: 27 Dec 2026 18:35:14 UTC</span>
+          <span id="scanMetaText"></span>
+          <span id="scanTimestamp"></span>
         </div>
       </div>
 
@@ -505,7 +505,7 @@
         <div class="report-card">
           <div class="report-header">
             <span>Security Report Summary</span>
-            <span class="tag" id="hdrEngineTag">NODE LM-HDR-01</span>
+            <span class="tag" id="hdrEngineTag"></span>
           </div>
           <div class="report-body">
             <div class="sh-summary">
@@ -553,7 +553,7 @@
         <div class="report-card">
           <div class="report-header">
             <span>Multi-Engine Domain Detection &amp; Threat Intel</span>
-            <span class="tag engines">94 ENGINES &bull; NODE LM-REP-01</span>
+            <span class="tag engines">MULTI-ENGINE</span>
           </div>
           <div class="report-body">
             <div class="vt-top">
@@ -657,59 +657,9 @@
     });
 
     // Demo sample shown on load and when no backend is connected (matches the demo screenshot)
-    const DEMO_VENDORS = [
-      'LM-AV-Alpha', 'LM-AV-BitDefender', 'LM-AV-CrowdStrike', 'LM-AV-Kaspersky',
-      'LM-AV-Sophos', 'LM-AV-Fortinet', 'LM-AV-PaloAlto', 'LM-AV-ESET',
-      'LM-AV-Malwarebytes', 'LM-AV-TrendMicro', 'LM-AV-SentinelOne', 'LM-AV-CheckPoint',
-      'LM-AV-GoogleSafe', 'LM-AV-PhishTank', 'LM-AV-OpenPhish', 'LM-AV-AlienVault',
-      'LM-AV-Spamhaus', 'LM-AV-Suricata', 'LM-AV-CiscoTalos', 'LM-AV-Quad9'
-    ];
-    const DEMO_SAMPLE = {
-      'kodekloud.com': {
-        url: 'https://kodekloud.com/',
-        domain: 'kodekloud.com',
-        ip: '104.26.10.250',
-        grade: 'A+',
-        gradeClass: 'grade-Aplus',
-        scoreText: '100 / 100 (Optimal Security Headers)',
-        asn: 'AS13335 (Cloudflare Edge)',
-        tls: 'Valid • TLS 1.3 (ECDSA-P256)',
-        vtFlagged: 0,
-        headers: [
-          { name: 'Content-Security-Policy', status: 'ok' },
-          { name: 'X-Frame-Options', status: 'ok' },
-          { name: 'Permissions-Policy', status: 'ok' },
-          { name: 'Referrer-Policy', status: 'ok' },
-          { name: 'Strict-Transport-Security', status: 'ok' },
-          { name: 'X-Content-Type-Options', status: 'ok' }
-        ],
-        warning: 'X-Frame-Options: There was a duplicate X-Frame-Options header (SAMEORIGIN, DENY).',
-        raw: [
-          ['HTTP/2', '200'],
-          ['server', 'cloudflare'],
-          ['content-type', 'text/html; charset=utf-8'],
-          ['strict-transport-security', 'max-age=31536000'],
-          ['content-security-policy', "frame-ancestors 'self' https://*.webflow.com"],
-          ['x-frame-options', 'SAMEORIGIN, DENY'],
-          ['x-content-type-options', 'nosniff'],
-          ['referrer-policy', 'same-origin'],
-          ['permissions-policy', 'geolocation=()'],
-          ['cf-cache-status', 'HIT']
-        ],
-        dns: [
-          ['A Record', '104.26.10.250 / 104.26.11.250'],
-          ['SPF Policy', 'v=spf1 include:_spf.google.com ~all'],
-          ['DMARC Policy', 'v=DMARC1; p=reject; rua=mailto:dmarc@kodekloud.com'],
-          ['RDAP Registrar', 'Cloudflare Registrar, Inc. (Active)']
-        ],
-        relations: [
-          ['Subdomains (CT Logs)', 'cdn.kodekloud.com, marketing-script.kodekloud.com, learn.kodekloud.com'],
-          ['Certificate Authority', 'Google Trust Services WE1 (Valid until 2027)'],
-          ['Open Ports (Surface)', '80/tcp (HTTP), 443/tcp (HTTPS) — 0 Host CVEs']
-        ]
-      }
-    }['kodekloud.com'];
-    const DEMO_FEED = `<div class="risk-feed-row"><span class="ts">[03:05:49]</span> &#127760; SANS ISC Infocon: GREEN</div><div class="risk-feed-row"><span class="ts">[03:05:40]</span> &#128260; NVD feed synced &mdash; 8 latest CVEs</div><div class="risk-feed-row warn"><span class="ts">[03:05:40]</span> &#9888; CVE CVE-2026-146857 (Mitel MiCollab) &mdash; Mitel MiCollab SQL Injection Vulnerability</div><div class="risk-feed-row warn"><span class="ts">[03:05:40]</span> &#9888; CVE CVE-2026-155117 (Mitel MiCollab) &mdash; Mitel MiCollab Untrusted Search Path Vulnerability</div><div class="risk-feed-row warn"><span class="ts">[03:05:40]</span> &#9888; CVE CVE-2026-155111 (Mitel MiCollab) &mdash; Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability</div><div class="risk-feed-row warn"><span class="ts">[03:05:40]</span> &#9888; CVE CVE-2026-155112 (Mitel MiCollab) &mdash; Mitel MiCollab OS Command Injection Vulnerability</div>`;
+    const DEMO_VENDORS = [];
+    const DEMO_SAMPLE = null;
+    const DEMO_FEED = `<div class="risk-feed-row"><span class="ts">[--:--:--]</span> Waiting for live feed...</div>`;
 
     // ---- Backend connection ----
     // API_BASE: your backend origin, e.g. 'https://your-service.onrender.com'. Empty = same origin.
@@ -979,16 +929,8 @@
     loadRisk();
     setInterval(loadRisk, 5 * 60 * 1000);
 
-    // Initialize default scan on load
-    // Show the demo on load, then replace with live data if the backend responds
-    paintReport('kodekloud.com', Object.assign({}, DEMO_SAMPLE, { vtTotal: 94, vendors: DEMO_VENDORS.map(n => ({ name: n, flagged: false })) }));
-    document.getElementById('rmKevTotal').textContent = '1,867';
-    document.getElementById('rmNew').textContent = '6';
-    document.getElementById('rmInfocon').textContent = 'GREEN';
-    document.getElementById('rmKevNum').textContent = '1,867';
-    document.getElementById('rmStatus').textContent = 'STATUS: SANS ISC INFOCON GREEN';
-    document.getElementById('rmSync').textContent = 'LAST SYNC: 03:05:40';
-    document.getElementById('rmFeed').innerHTML = DEMO_FEED;
+    // Initialize empty (no placeholder domain)
+    renderEmpty();
   </script>
 </body>
 </html>
