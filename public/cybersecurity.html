@@ -665,7 +665,7 @@
     // API_BASE: your backend origin, e.g. 'https://your-service.onrender.com'. Empty = same origin.
     const API_BASE = '';
     const SCAN_ENDPOINT = '/api/scan';
-    const SCAN_TIMEOUT_MS = 20000;
+    const SCAN_TIMEOUT_MS = 90000;
     let scanSeq = 0;
 
     function esc(x) {
@@ -796,7 +796,10 @@
         paintReport(cleaned, data);
       } catch (err) {
         if (seq !== scanSeq) return;
-        setBanner('Scan service unavailable. Check the backend connection.', 'warn');
+        const msg = (err && err.name === 'AbortError')
+          ? 'Scan timed out. The backend may be waking up - please try again.'
+          : 'Scan service unavailable. Please try again in a moment.';
+        setBanner(msg, 'warn');
       } finally {
         clearTimeout(timer);
       }
