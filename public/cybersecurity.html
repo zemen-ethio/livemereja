@@ -612,6 +612,38 @@
         </div>
       </div>
 
+      <!-- ==================== SECURITY HEADER SUGGESTIONS ==================== -->
+      <div class="report-card" style="margin-top:1.4rem;">
+        <div class="report-header">
+          <span>Recommended Security Headers</span>
+          <span class="tag">GUIDANCE</span>
+        </div>
+        <div class="report-body">
+          <div class="section-label">Upcoming / Recommended Headers</div>
+          <table class="vt-table" style="margin-bottom:1.2rem;">
+            <tbody>
+              <tr><td><strong>Cross-Origin-Embedder-Policy</strong></td><td>Cross-Origin Embedder Policy allows a site to prevent assets being loaded that do not grant permission to load them via CORS or CORP.</td></tr>
+              <tr><td><strong>Cross-Origin-Opener-Policy</strong></td><td>Cross-Origin Opener Policy allows a site to opt-in to Cross-Origin Isolation in the browser.</td></tr>
+              <tr><td><strong>Cross-Origin-Resource-Policy</strong></td><td>Cross-Origin Resource Policy allows a resource owner to specify who can load the resource.</td></tr>
+            </tbody>
+          </table>
+
+          <div class="section-label">Additional Information</div>
+          <table class="vt-table">
+            <tbody>
+              <tr><td><strong>server</strong></td><td>Server value has been changed. Typically you will see values like "Microsoft-IIS/8.0" or "nginx 1.7.2".</td></tr>
+              <tr><td><strong>x-frame-options</strong></td><td>X-Frame-Options tells the browser whether you want to allow your site to be framed or not. By preventing a browser from framing your site you can defend against attacks like clickjacking.</td></tr>
+              <tr><td><strong>content-security-policy</strong></td><td>Content Security Policy is an effective measure to protect your site from XSS attacks. By whitelisting sources of approved content, you can prevent the browser from loading malicious assets. Analyse this policy in more detail. You can sign up for a free account on Report URI to collect reports about problems on your site.</td></tr>
+              <tr><td><strong>x-content-type-options</strong></td><td>X-Content-Type-Options stops a browser from trying to MIME-sniff the content type and forces it to stick with the declared content-type. The only valid value for this header is "X-Content-Type-Options: nosniff".</td></tr>
+              <tr><td><strong>referrer-policy</strong></td><td>Referrer Policy is a new header that allows a site to control how much information the browser includes with navigations away from a document and should be set by all sites.</td></tr>
+              <tr><td><strong>strict-transport-security</strong></td><td>HTTP Strict Transport Security is an excellent feature to support on your site and strengthens your implementation of TLS by getting the User Agent to enforce the use of HTTPS.</td></tr>
+              <tr><td><strong>report-to</strong></td><td>Report-To enables the Reporting API. This allows a website to collect reports from the browser about various errors that may occur. You can sign up for a free account on Report URI to collect these reports.</td></tr>
+              <tr><td><strong>nel</strong></td><td>Network Error Logging is a new header that instructs the browser to send reports during various network or application errors. You can sign up for a free account on Report URI to collect these reports.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
       <!-- ==================== GLOBAL CYBER RISK MONITOR ==================== -->
       <div class="risk-monitor">
         <div class="risk-head">
