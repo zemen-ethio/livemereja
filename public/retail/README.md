@@ -151,10 +151,10 @@ retail/
 2. Import project in Vercel
 3. Set `NEXT_PUBLIC_API_URL` environment variable
 
-### Railway (Backend)
+### Render (Backend)
 1. Push to GitHub
-2. Create new Railway project
-3. Add PostgreSQL service
+2. Create new Render service
+3. Add PostgreSQL service (or use SQLite)
 4. Set `DATABASE_URL` environment variable
 5. Deploy
 

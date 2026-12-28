@@ -107,6 +107,7 @@ async def build_scan(raw_domain: str, client: httpx.AsyncClient | None = None,
         "vtTotal": vt_total,
         "vendors": vendors,
         "vendorSource": vendor_source,
+        "websiteLookupVendors": vendors,  # Reuse same multi-engine vendors for websiteLookup section
         "headers": pills,
         "warning": ("Missing: " + ", ".join(missing) + ".") if missing else None,
         "raw": [[k, v] for k, v in headers.items()],

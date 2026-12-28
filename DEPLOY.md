@@ -2,12 +2,12 @@
 
 ## Architecture
 - **Frontend**: Cloudflare Pages (static Next.js)
-- **Backend**: Railway (Python FastAPI + SQLite)
+- **Backend**: Render (Python FastAPI + SQLite)
 - **Domain**: UAEPRICES.LIVEMEREJA.UK
 
 ---
 
-## Step 1: Deploy Backend to Railway
+## Step 1: Deploy Backend to Render
 
 ### 1.1 Push backend to GitHub
 ```bash
@@ -19,15 +19,15 @@ git remote add origin https://github.com/YOUR_USERNAME/uae-price-backend.git
 git push -u origin main
 ```
 
-### 1.2 Deploy on Railway
-1. Go to https://railway.app
-2. Click **New Project** → **Deploy from GitHub**
+### 1.2 Deploy on Render
+1. Go to https://render.com
+2. Click **New Site** → **Deploy from GitHub**
 3. Select your `uae-price-backend` repo
-4. Railway auto-detects Python
-5. Go to **Settings** → **Environment**:
-   - Add: `DATABASE_URL` = `sqlite+aiosqlite:///./retail_prices.db`
-6. Railway will build and deploy
-7. Copy your backend URL (e.g., `https://uae-price-backend.up.railway.app`)
+4. Render auto-detects Python
+5. Go to **Environment** tab:
+   - Add: `DATABASE_URL` = `sqlite:///./retail_prices.db`
+6. Render will build and deploy
+7. Copy your backend URL (e.g., `https://uae-price-backend.onrender.com`)
 8. Test: `curl https://YOUR_URL/api/health`
 
 ---
@@ -46,8 +46,8 @@ git push -u origin main
 
 ### 2.2 Build for production
 ```bash
-# Set your Railway backend URL
-set NEXT_PUBLIC_API_URL=https://YOUR_RAILWAY_URL.up.railway.app
+# Set your Render backend URL
+set NEXT_PUBLIC_API_URL=https://YOUR_RENDER_URL.onrender.app
 
 # Build
 npm run build
@@ -121,8 +121,8 @@ npx wrangler pages domain add uaeprices.livemereja.uk --project-name=uae-price-c
 
 | Variable | Where | Value |
 |----------|-------|-------|
-| `NEXT_PUBLIC_API_URL` | Cloudflare Pages | `https://YOUR_RAILWAY_URL.up.railway.app` |
-| `DATABASE_URL` | Railway | `sqlite+aiosqlite:///./retail_prices.db` |
+| `NEXT_PUBLIC_API_URL` | Cloudflare Pages | `https://YOUR_RENDER_URL.onrender.app` ||
+| `DATABASE_URL` | Render | `sqlite:///./retail_prices.db` |
 
 ---
 

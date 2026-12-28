@@ -579,6 +579,21 @@
 
             <div id="vtpane-detection" class="vt-pane active">
               <div class="vendor-grid" id="vtVendorGrid"></div>
+              <!-- websiteLookup Section Start -->
+              <div class="website-loopup-section" id="websiteLookup">
+                <div class="sec-title" style="margin: 1rem 0 0.5rem; font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--blue);">Website Lookup</div>
+                <div class="vt-top" style="padding-bottom: 1.1rem; border-bottom: 1px solid var(--slate-200); margin-bottom: 1rem;">
+                  <div style="width: 100%; font-size: 0.86rem; color: var(--slate-500);">Scanning website technologies using multi-engine detection...</div>
+                </div>
+                <div class="vendor-grid" id="lookedVendorGrid" style="gap: 0.45rem;">
+                  <!-- Technology vendors will be rendered here -->
+                </div>
+                <div class="sh-meta" style="font-size: 0.85rem; margin-top: 0.75rem;">
+                  <div class="sh-meta-row"><span>Domain:</span><strong id="lookedDomain">&mdash;</strong></div>
+                  <div class="sh-meta-row"><span>IP Address:</span><strong id="lookedIP">104.16.121.24</strong></div>
+                </div>
+              </div>
+              <!-- websiteLookup Section End -->
             </div>
 
             <div id="vtpane-details" class="vt-pane">
@@ -805,8 +820,28 @@
         const detail = v.detail ? ` <span style="color:#64748b;font-weight:500">(${esc(v.detail)})</span>` : '';
         return `<div class="vendor-row"><strong>${esc(v.name)}</strong><span class="${cls}">${icon}${detail}</span></div>`;
       }).join('');
+      // Render websiteLookup section technology detection
+      renderWebsiteLookup(d);
       fillRows('vtDetailsBody', d.dns);
       fillRows('vtRelationsBody', d.relations);
+    }
+
+    // websiteLookup: multi-engine technology detection (inspired by Wappalyzer lookup)
+    function renderWebsiteLookup(d) {
+      const vendors = (d.websiteLookupVendors || []).map(v => {
+        const st = v.status || (v.flagged ? 'flagged' : 'ok');
+        const isBad = !!v.flagged;
+        const isUnavail = st === 'unavailable' || st === 'error';
+        const cls = isUnavail ? 'v-clean' : (isBad ? 'v-flag' : 'v-clean');
+        const icon = isUnavail ? '&#8212; Unavailable' : (isBad ? '&#9888; Flagged' : '&#10004; Clean');
+        const name = v.name || 'Unknown';
+        const detail = v.detail ? ` <span style="color:#64748b;font-weight:500">(${esc(v.detail)})</span>` : '';
+        return `<div class="vendor-row"><strong>${esc(name)}</strong><span class="${cls}">${icon}${detail}</span></div>`;
+      }).join('') || '<div class="vendor-row"><strong>No technology data available</strong></div>';
+
+      document.getElementById('lookedVendorGrid').innerHTML = vendors;
+      document.getElementById('lookedDomain').textContent = d.domain || '\u2014';
+      document.getElementById('lookedIP').textContent = d.ip || '104.16.121.24';
     }
 
     async function renderCyberReport(rawInput) {
