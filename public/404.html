@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#0a192f">
+    <title>404 Not Found | Live Mereja</title>
+    <style>
+        :root {
+            --mereja-blue: #0F52BA;
+            --mereja-yellow: #fcd116;
+            --bg-dark: #0a192f;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .header-wrapper {
+            background: linear-gradient(135deg, var(--mereja-blue) 0%, #0a3d8a 100%);
+            border-bottom: 4px solid var(--mereja-yellow);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        .navbar-wide {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .brand {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .brand span { color: var(--mereja-yellow); }
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 14px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: #e6eefc;
+            text-decoration: none;
+            font-size: 0.95rem;
+            padding: 6px 10px;
+            border-radius: 6px;
+            transition: background 0.2s, color 0.2s;
+        }
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.14);
+            color: var(--mereja-yellow);
+        }
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 20px;
+        }
+        .card {
+            max-width: 560px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-top: 4px solid var(--mereja-yellow);
+            border-radius: 14px;
+            padding: 40px 32px;
+            text-align: center;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+        }
+        .code {
+            font-size: 4.5rem;
+            font-weight: 800;
+            color: var(--mereja-yellow);
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+        h1 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+        }
+        p {
+            color: #c8d6ee;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+        .btn {
+            display: inline-block;
+            background: var(--mereja-blue);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 12px 26px;
+            border-radius: 8px;
+            border: 2px solid var(--mereja-yellow);
+            transition: background 0.2s, transform 0.15s;
+        }
+        .btn:hover {
+            background: #0a3d8a;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+    <header class="header-wrapper">
+        <nav class="navbar-wide">
+            <a class="brand" href="/">Live <span>Mereja</span></a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/cybersecurity">Cyber</a></li>
+                <li><a href="/developer">{ } Dev</a></li>
+                <li><a href="/ai">AI</a></li>
+                <li><a href="/market">Market</a></li>
+                <li><a href="/crypto">Crypto</a></li>
+                <li><a href="/finance">Finance</a></li>
+                <li><a href="/map1">Map</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="card">
+            <div class="code">404</div>
+            <h1>Page Not Found</h1>
+            <p>The page you are looking for has been removed, moved, or never existed. Head back to the Live Mereja dashboard for live rates and market data.</p>
+            <a class="btn" href="/">Back to Dashboard</a>
+        </section>
+    </main>
+</body>
+</html>
