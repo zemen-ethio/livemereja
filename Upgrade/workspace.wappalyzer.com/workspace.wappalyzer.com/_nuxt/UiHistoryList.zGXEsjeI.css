@@ -1,0 +1,112 @@
+.bulk-import[data-v-10b96fcb] {
+    gap: var(--space-3);
+    min-width: 0;
+    display: grid
+}
+
+.bulk-import[data-v-10b96fcb]>* {
+    min-width: 0
+}
+
+.batch-action[data-v-10b96fcb],
+.import-file[data-v-10b96fcb],
+.review-filter[data-v-10b96fcb] {
+    align-items: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+    display: flex
+}
+
+.import-file>span[data-v-10b96fcb] {
+    color: var(--muted);
+    overflow-wrap: anywhere;
+    font-size: var(--type-caption)
+}
+
+.batch-action[data-v-10b96fcb] {
+    justify-content: space-between;
+    gap: var(--space-3)
+}
+
+.batch-action p[data-v-10b96fcb] {
+    color: var(--muted);
+    flex: 15rem;
+    margin: 0
+}
+
+.input-type[data-v-10b96fcb] {
+    justify-items: start;
+    display: grid
+}
+
+.input-type p[data-v-10b96fcb],
+.match-status[data-v-10b96fcb] {
+    color: var(--muted);
+    margin: 0
+}
+
+.match-status[data-v-10b96fcb]:empty {
+    display: none
+}
+
+.bulk-import[data-v-10b96fcb] td .select-control,
+.bulk-import[data-v-10b96fcb] td .ui-select {
+    min-width: 0;
+    max-width: 100%
+}
+
+.bulk-import[data-v-10b96fcb] td select {
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden
+}
+
+.batch-summary[data-v-10b96fcb] {
+    display: grid
+}
+
+.recent-history[data-v-90ea7609] {
+    gap: var(--space-3);
+    min-width: 0;
+    display: grid
+}
+
+.summary h2[data-v-8006d324],
+.summary p[data-v-8006d324] {
+    margin: 0;
+    display: inline
+}
+
+.actions[data-v-3041cd30],
+.results-toolbar[data-v-3041cd30] {
+    flex-wrap: wrap;
+    align-items: center;
+    display: flex
+}
+
+.results-toolbar[data-v-3041cd30] {
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-block-end: var(--space-2)
+}
+
+.actions[data-v-3041cd30] {
+    gap: var(--space-1)
+}
+
+time[data-v-d5faa017] {
+    display: inline-block
+}
+
+.ui-history-list[data-v-b19e5a3e] {
+    gap: var(--space-3);
+    min-width: 0;
+    display: grid
+}
+
+.ui-history-list[data-v-b19e5a3e]>.ui-table-pagination {
+    margin: 0
+}

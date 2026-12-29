@@ -1,0 +1,102 @@
+.allowance[data-v-250b96c5] {
+    gap: var(--space-2);
+    min-width: 0;
+    display: grid
+}
+
+.allowance-head[data-v-250b96c5] {
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0 var(--space-3);
+    font-size: var(--type-caption);
+    flex-wrap: wrap;
+    margin: 0;
+    display: flex
+}
+
+.allowance-label[data-v-250b96c5] {
+    color: var(--ink);
+    font-weight: var(--weight-semibold)
+}
+
+.allowance-count[data-v-250b96c5] {
+    color: var(--muted)
+}
+
+.allowance-bar[data-v-250b96c5] {
+    height: var(--space-1);
+    background: var(--line);
+    border-radius: var(--radius);
+    gap: 2px;
+    display: flex;
+    overflow: hidden
+}
+
+.allowance-bar .used[data-v-250b96c5] {
+    background: var(--brand);
+    flex: none;
+    min-width: 3px
+}
+
+.allowance-bar .planned[data-v-250b96c5] {
+    background: color-mix(in srgb, var(--brand) 40%, transparent);
+    flex: none;
+    min-width: 3px
+}
+
+.allowance-items[data-v-250b96c5] {
+    align-items: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex
+}
+
+.allowance-items[data-v-250b96c5] .technology-logo {
+    font-size: 1rem
+}
+
+.allowance-place[data-v-250b96c5] {
+    min-height: var(--size-button-compact);
+    padding-inline: var(--space-3);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    align-items: center;
+    display: inline-flex
+}
+
+.allowance small[data-v-250b96c5],
+.allowance-place[data-v-250b96c5] {
+    color: var(--muted);
+    font-size: var(--type-caption)
+}
+
+.allowance strong[data-v-250b96c5] {
+    color: var(--ink);
+    font-weight: var(--weight-semibold)
+}
+
+.allowance.low strong[data-v-250b96c5] {
+    color: var(--warning)
+}
+
+.allowance.low .allowance-bar .used[data-v-250b96c5] {
+    background: var(--warning)
+}
+
+@media (forced-colors:active) {
+    .allowance-bar[data-v-250b96c5] {
+        border: 1px solid canvastext
+    }
+    .allowance-bar span[data-v-250b96c5] {
+        forced-color-adjust: none
+    }
+    .allowance-bar .used[data-v-250b96c5] {
+        background: canvastext
+    }
+    .allowance-bar .planned[data-v-250b96c5] {
+        background: highlight
+    }
+}

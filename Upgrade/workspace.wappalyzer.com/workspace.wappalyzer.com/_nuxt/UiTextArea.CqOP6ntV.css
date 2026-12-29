@@ -1,0 +1,22 @@
+.textarea-wrap[data-v-3345f3d3] {
+    position: relative
+}
+
+textarea[data-v-3345f3d3] {
+    width: 100%;
+    display: block
+}
+
+textarea.loading[data-v-3345f3d3] {
+    color: #0000
+}
+
+textarea.loading[data-v-3345f3d3]::placeholder {
+    color: #0000
+}
+
+.value-placeholder[data-v-3345f3d3] {
+    inset: var(--space-3);
+    pointer-events: none;
+    position: absolute
+}

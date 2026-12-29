@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Mereja | Unified Security and Detection</title>
+  <style>
+    :root {
+      --blue: #0d52bd;
+      --blue-dark: #093c8c;
+      --navy: #061124;
+      --navy-card: #0b1b36;
+      --yellow: #facc15;
+      --white: #ffffff;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-500: #64748b;
+      --slate-700: #334155;
+      --slate-900: #0f172a;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --lime: #65a30d;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--navy);
+      color: var(--slate-900);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    /* TOP HEADER */
+    .topbar {
+      background: var(--blue);
+      padding: 0.85rem 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .logo {
+      color: var(--yellow);
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+    .yellow-bar { height: 3px; background: var(--yellow); width: 100%; }
+    .subbanner {
+      background: var(--blue);
+      color: var(--yellow);
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      padding: 0.5rem 1rem;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .container { max-width: 1380px; margin: 1.5rem auto; padding: 0 1.25rem; }
+    .page-view { display: none; }
+    .page-view.active { display: block; }
+
+    /* SCANNER BAR */
+    .scan-panel {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.4rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+    .scan-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+    .scan-top h2 { color: var(--blue); font-size: 1.15rem; font-weight: 800; }
+    .quick-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .quick-pills span { font-size: 0.78rem; color: var(--slate-500); font-weight: 600; }
+    .q-pill {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .q-pill:hover { background: var(--blue); color: var(--white); }
+    .q-pill.risk { color: var(--red); border-color: #fecaca; background: #fef2f2; }
+    .q-pill.risk:hover { background: var(--red); color: var(--white); }
+
+    .scan-form { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+    .scan-form input {
+      flex: 1 1 300px;
+      padding: 0.7rem 1rem;
+      border: 2px solid var(--slate-200);
+      border-radius: 8px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--slate-900);
+    }
+    .scan-form input:focus { outline: none; border-color: var(--blue); }
+    .btn-scan {
+      background: var(--blue);
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      padding: 0.7rem 1.75rem;
+      font-weight: 800;
+      font-size: 0.88rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-scan:hover { background: var(--blue-dark); }
+    .scan-status {
+      margin-top: 0.65rem;
+      font-size: 0.8rem;
+      color: var(--slate-500);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    /* DUAL REPORT GRID */
+    .dual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.4rem;
+      align-items: start;
+    }
+    @media (max-width: 1024px) { .dual-grid { grid-template-columns: 1fr; } }
+
+    .report-card {
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    .report-header {
+      background: var(--blue);
+      color: var(--white);
+      padding: 0.75rem 1.25rem;
+      font-weight: 800;
+      font-size: 0.86rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .report-header .tag {
+      background: rgba(255, 255, 255, 0.18);
+      color: var(--yellow);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+    }
+    .report-body { padding: 1.35rem; }
+
+    /* LEFT CARD: SECURITYHEADERS CLONE */
+    .sh-summary {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+      padding-bottom: 1.15rem;
+      border-bottom: 1px solid var(--slate-200);
+      margin-bottom: 1.15rem;
+    }
+    .grade-box {
+      width: 96px;
+      height: 96px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--white);
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    }
+    .grade-Aplus, .grade-A { background: var(--green); }
+    .grade-B { background: var(--lime); }
+    .grade-C, .grade-D { background: var(--amber); }
+    .grade-F { background: var(--red); }
+
+    .sh-meta { width: 100%; font-size: 0.85rem; }
+    .sh-meta-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.25rem 0;
+      border-bottom: 1px dashed var(--slate-200);
+    }
+    .sh-meta-row span:first-child { color: var(--slate-500); font-weight: 600; }
+    .sh-meta-row strong { color: var(--slate-900); font-family: monospace; }
+
+    .hdr-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0.75rem 0 1.1rem;
+    }
+    .hdr-pill {
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .hdr-pill.ok { background: var(--green-bg); color: #15803d; border: 1px solid #86efac; }
+    .hdr-pill.miss { background: var(--red-bg); color: #b91c1c; border: 1px solid #fca5a5; }
+    .hdr-pill.warn { background: var(--amber-bg); color: #b45309; border: 1px solid #fcd34d; }
+
+    .sec-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--blue);
+      margin: 1rem 0 0.5rem;
+    }
+    .warn-box {
+      background: var(--amber-bg);
+      border-left: 4px solid var(--amber);
+      padding: 0.65rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      color: #78350f;
+      margin-bottom: 0.9rem;
+    }
+    .raw-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      font-family: monospace;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .raw-table td {
+      padding: 0.42rem 0.65rem;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+      word-break: break-all;
+    }
+    .raw-table td:first-child {
+      font-weight: 700;
+      color: var(--blue);
+      width: 36%;
+      background: var(--slate-100);
+    }
+
+    .upcoming-list { display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.8rem; }
+    .upcoming-item {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      padding: 0.5rem 0.7rem;
+      border-radius: 6px;
+    }
+    .upcoming-item strong { color: var(--slate-900); display: block; }
+    .upcoming-item span { color: var(--slate-500); }
+
+    /* RIGHT CARD: VIRUSTOTAL 94-ENGINE CLONE */
+    .vt-top {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid var(--slate-200);
+      margin-bottom: 1rem;
+    }
+    .vt-ring {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 7px solid var(--green);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .vt-ring.warn { border-color: var(--amber); }
+    .vt-ring.bad { border-color: var(--red); }
+    .vt-ring strong { font-size: 1.55rem; font-weight: 900; line-height: 1; color: var(--green); }
+    .vt-ring.warn strong { color: var(--amber); }
+    .vt-ring.bad strong { color: var(--red); }
+    .vt-ring span { font-size: 0.75rem; color: var(--slate-500); font-weight: 700; }
+
+    .vt-banner {
+      padding: 0.6rem 0.85rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      margin-bottom: 0.5rem;
+      background: var(--green-bg);
+      color: #15803d;
+    }
+    .vt-banner.warn { background: var(--amber-bg); color: #b45309; }
+    .vt-banner.bad { background: var(--red-bg); color: #b91c1c; }
+
+    .vt-subtabs {
+      display: flex;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--slate-200);
+      margin-bottom: 0.9rem;
+    }
+    .vt-tab {
+      background: transparent;
+      border: none;
+      padding: 0.5rem 0.9rem;
+      font-weight: 800;
+      font-size: 0.78rem;
+      color: var(--slate-500);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+    }
+    .vt-tab.active { color: var(--blue); border-bottom-color: var(--blue); }
+    .vt-pane { display: none; }
+    .vt-pane.active { display: block; }
+
+    .vendor-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+    }
+    @media (max-width: 600px) { .vendor-grid { grid-template-columns: 1fr; } }
+    .vendor-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.45rem 0.65rem;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      font-size: 0.79rem;
+    }
+    .vendor-row strong { color: var(--slate-700); }
+    .v-clean { color: var(--green); font-weight: 800; }
+    .v-flag { color: var(--red); font-weight: 800; }
+
+    /* LIVE DOM SANDBOX */
+    .sandbox-card { margin-top: 1.4rem; }
+    .sb-status {
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .sb-idle { background: rgba(255, 255, 255, 0.18); color: var(--white); }
+    .sb-queued { background: var(--amber-bg); color: #92400e; }
+    .sb-running { background: #dbeafe; color: #1e40af; }
+    .sb-bad { background: var(--red-bg); color: #991b1b; }
+    .sb-form { margin-bottom: 0.9rem; }
+    .sb-log {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      min-height: 120px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding: 0.6rem 0.8rem;
+      font-family: monospace;
+      font-size: 0.78rem;
+      color: var(--slate-700);
+    }
+    .sb-log-row { padding: 0.3rem 0; border-bottom: 1px dashed var(--slate-200); }
+    .sb-log-row:last-child { border-bottom: none; }
+    .sb-result { margin-top: 0.8rem; font-size: 0.85rem; color: var(--slate-700); font-weight: 600; }
+
+    /* GLOBAL CYBER RISK MONITOR */
+    .risk-monitor {
+      margin-top: 1.6rem;
+      background: #0b5cc8;
+      border-radius: 12px;
+      border-top: 3px solid #ef4444;
+      padding: 1.25rem 1.5rem;
+      color: var(--white);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    .risk-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+    .risk-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border-left: 3px solid var(--yellow);
+      padding-left: 0.6rem;
+      margin-bottom: 0.6rem;
+    }
+    .risk-monitor h2 { font-size: 1.7rem; font-weight: 800; margin-bottom: 0.85rem; }
+    .risk-stats { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .risk-stat {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 0.6rem 0.9rem;
+      min-width: 170px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .risk-stat span { font-size: 0.74rem; color: #dbeafe; }
+    .risk-stat strong { font-size: 1.35rem; font-weight: 800; }
+    .risk-green { color: #22ff3c; }
+    .risk-clock { text-align: right; }
+    .risk-time {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+    .risk-date { font-size: 0.85rem; color: #dbeafe; }
+    .risk-sync { font-size: 0.72rem; color: #bfdbfe; letter-spacing: 0.08em; margin-top: 0.25rem; }
+    @media (max-width: 700px) { .risk-clock { text-align: left; } }
+    .risk-kev {
+      margin-top: 1.1rem;
+      background: rgba(255, 255, 255, 0.08);
+      border-left: 4px solid #ef4444;
+      border-radius: 8px;
+      padding: 0.9rem;
+      text-align: center;
+    }
+    .risk-kev-label { font-size: 0.95rem; font-weight: 600; }
+    .risk-kev-num { font-size: 2.4rem; font-weight: 900; color: #ff4d4d; line-height: 1.15; }
+    .risk-kev-status { font-size: 0.8rem; font-weight: 800; color: #22ff3c; letter-spacing: 0.04em; }
+    .risk-feed {
+      margin-top: 1.1rem;
+      background: rgba(0, 0, 0, 0.18);
+      border-radius: 8px;
+      max-height: 320px;
+      overflow-y: auto;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.8rem;
+    }
+    .risk-feed-row {
+      padding: 0.6rem 0.9rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      color: #bfdbfe;
+    }
+    .risk-feed-row:last-child { border-bottom: none; }
+    .risk-feed-row .ts { color: #93c5fd; }
+    .risk-feed-row.warn { color: #fde68a; }
+
+    .footer {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.8rem;
+      padding: 2rem 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: 2.5rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP ROYAL-BLUE HEADER -->
+  <header class="topbar">
+    <span class="logo">Live Mereja</span>
+  </header>
+  <div class="yellow-bar"></div>
+  <div class="subbanner" id="subBanner">UNIFIED SECURITY AND DETECTION</div>
+
+  <main class="container">
+    <!-- ==================== CYBER PAGE (DEFAULT FOCUS) ==================== -->
+    <section id="page-cyber" class="page-view active">
+      <div class="scan-panel">
+        <div class="scan-top">
+          <h2>Unified Security and Detection</h2>
+          <div class="quick-pills">
+          </div>
+        </div>
+        <form class="scan-form" id="cyberScanForm">
+          <input type="text" id="targetDomain" value="" required />
+          <button type="submit" class="btn-scan">Scan</button>
+        </form>
+        <div class="scan-status">
+          <span id="scanMetaText">Proxied via Live Mereja Hexagonal Gateway (Nodes LM-HDR-01 &amp; LM-REP-01) &bull; Zero third-party redirects</span>
+          <span id="scanTimestamp">Report Time: 27 Dec 2026 18:35:14 UTC</span>
+        </div>
+      </div>
+
+      <!-- DUAL CLONE VIEW: SECURITY REPORT SUMMARY + 94-ENGINE DETECTION -->
+      <div class="dual-grid">
+        <!-- LEFT PANEL: HTTP SECURITY REPORT SUMMARY -->
+        <div class="report-card">
+          <div class="report-header">
+            <span>Security Report Summary</span>
+            <span class="tag" id="hdrEngineTag">NODE LM-HDR-01</span>
+          </div>
+          <div class="report-body">
+            <div class="sh-summary">
+              <div class="grade-box grade-Aplus" id="shGradeBox">A+</div>
+              <div class="sh-meta">
+                <div class="sh-meta-row"><span>Site:</span><strong id="shSite">https://kodekloud.com/</strong></div>
+                <div class="sh-meta-row"><span>IP Address:</span><strong id="shIp">104.26.10.250</strong></div>
+                <div class="sh-meta-row"><span>Report Time:</span><strong id="shTime">27 Dec 2026 18:35:14 UTC</strong></div>
+                <div class="sh-meta-row"><span>Score / Status:</span><strong id="shScoreText">100 / 100 (Optimal Posture)</strong></div>
+              </div>
+            </div>
+
+            <div class="sec-title">Security Headers Evaluated</div>
+            <div class="hdr-pills" id="shHeaderPills"></div>
+
+            <div id="shWarningsSection">
+              <div class="sec-title">Warnings</div>
+              <div class="warn-box" id="shWarningBox"></div>
+            </div>
+
+            <div class="sec-title">Raw HTTP Response Headers</div>
+            <table class="raw-table">
+              <tbody id="shRawHeadersBody"></tbody>
+            </table>
+
+            <div class="sec-title">Upcoming Headers</div>
+            <div class="upcoming-list">
+              <div class="upcoming-item">
+                <strong>Cross-Origin-Embedder-Policy</strong>
+                <span>Prevents assets being loaded that do not grant explicit permission via CORS or CORP.</span>
+              </div>
+              <div class="upcoming-item">
+                <strong>Cross-Origin-Opener-Policy</strong>
+                <span>Opts the document into Cross-Origin Isolation in modern browsers.</span>
+              </div>
+              <div class="upcoming-item">
+                <strong>Cross-Origin-Resource-Policy</strong>
+                <span>Allows the resource owner to restrict which origins can embed or load the asset.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT PANEL: 94-ENGINE DOMAIN DETECTION & REPUTATION -->
+        <div class="report-card">
+          <div class="report-header">
+            <span>Multi-Engine Domain Detection &amp; Threat Intel</span>
+            <span class="tag">94 ENGINES &bull; NODE LM-REP-01</span>
+          </div>
+          <div class="report-body">
+            <div class="vt-top">
+              <div class="vt-ring" id="vtRing">
+                <strong id="vtScoreNum">0</strong>
+                <span>/ 94</span>
+              </div>
+              <div style="width:100%;">
+                <div class="vt-banner" id="vtBanner">&#10004; No security vendors flagged this domain as malicious</div>
+                <div class="sh-meta">
+                  <div class="sh-meta-row"><span>Domain:</span><strong id="vtDomain">kodekloud.com</strong></div>
+                  <div class="sh-meta-row"><span>ASN / Network:</span><strong id="vtAsn">AS13335 (Cloudflare Edge)</strong></div>
+                  <div class="sh-meta-row"><span>TLS Certificate:</span><strong id="vtTls">Valid &bull; TLS 1.3 (SHA-256)</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="vt-subtabs">
+              <button class="vt-tab active" data-vttab="detection">DETECTION (94)</button>
+              <button class="vt-tab" data-vttab="details">DETAILS (DNS &amp; RDAP)</button>
+              <button class="vt-tab" data-vttab="relations">RELATIONS &amp; CT LOGS</button>
+            </div>
+
+            <div id="vtpane-detection" class="vt-pane active">
+              <div class="vendor-grid" id="vtVendorGrid"></div>
+            </div>
+
+            <div id="vtpane-details" class="vt-pane">
+              <table class="raw-table">
+                <tbody id="vtDetailsBody"></tbody>
+              </table>
+            </div>
+
+            <div id="vtpane-relations" class="vt-pane">
+              <table class="raw-table">
+                <tbody id="vtRelationsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== LIVE DOM SANDBOX ==================== -->
+      <div class="report-card sandbox-card">
+        <div class="report-header">
+          <span>Live DOM Sandbox</span>
+          <span class="sb-status sb-idle" id="sbStatus">Idle</span>
+        </div>
+        <div class="report-body">
+          <form class="scan-form sb-form" id="sandboxForm">
+            <input type="text" id="sbUrl" required />
+            <button type="submit" class="btn-scan">Run Sandbox</button>
+          </form>
+          <div class="sb-log" id="sbLog"></div>
+          <div class="sb-result" id="sbResult"></div>
+        </div>
+      </div>
+
+      <!-- ==================== GLOBAL CYBER RISK MONITOR ==================== -->
+      <div class="risk-monitor">
+        <div class="risk-head">
+          <div>
+            <div class="risk-kicker">Live Threat Intelligence</div>
+            <h2>Global Cyber Risk Monitor</h2>
+            <div class="risk-stats">
+              <div class="risk-stat"><span>Exploited CVEs Cataloged</span><strong>1,867</strong></div>
+              <div class="risk-stat"><span>New This Week (KEV)</span><strong>6</strong></div>
+              <div class="risk-stat"><span>Global INFOCON (SANS)</span><strong class="risk-green">GREEN</strong></div>
+            </div>
+          </div>
+          <div class="risk-clock">
+            <div class="risk-time" id="riskClock">--:--:--</div>
+            <div class="risk-date" id="riskDate"></div>
+            <div class="risk-sync">LAST SYNC: 03:05:40</div>
+          </div>
+        </div>
+
+        <div class="risk-kev">
+          <div class="risk-kev-label">Actively Exploited Vulnerabilities (CISA KEV)</div>
+          <div class="risk-kev-num">1,867</div>
+          <div class="risk-kev-status">STATUS: SANS ISC INFOCON GREEN</div>
+        </div>
+
+        <div class="risk-feed">
+          <div class="risk-feed-row"><span class="ts">[03:05:49]</span> &#127760; SANS ISC Infocon: GREEN</div>
+          <div class="risk-feed-row"><span class="ts">[03:05:40]</span> &#128260; NVD feed synced &mdash; 8 latest CVEs</div>
+          <div class="risk-feed-row warn"><span class="ts">[03:05:40]</span> &#9888; CVE CVE-2026-146857 (Mitel MiCollab) &mdash; Mitel MiCollab SQL Injection Vulnerability</div>
+          <div class="risk-feed-row warn"><span class="ts">[03:05:40]</span> &#9888; CVE CVE-2026-155117 (Mitel MiCollab) &mdash; Mitel MiCollab Untrusted Search Path Vulnerability</div>
+          <div class="risk-feed-row warn"><span class="ts">[03:05:40]</span> &#9888; CVE CVE-2026-155111 (Mitel MiCollab) &mdash; Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability</div>
+          <div class="risk-feed-row warn"><span class="ts">[03:05:40]</span> &#9888; CVE CVE-2026-155112 (Mitel MiCollab) &mdash; Mitel MiCollab OS Command Injection Vulnerability</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    &copy; 2026 Live Mereja &middot; livemereja.uk &middot; Unified White-Label Security &amp; Telemetry Gateway
+  </footer>
+
+  <script>
+    // VirusTotal sub-tabs
+    document.querySelectorAll('.vt-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.vt-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.vt-pane').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('vtpane-' + tab.dataset.vttab).classList.add('active');
+      });
+    });
+
+    // Domain Profiles Database for Simulation
+    const profiles = {
+      'kodekloud.com': {
+        url: 'https://kodekloud.com/',
+        domain: 'kodekloud.com',
+        ip: '104.26.10.250',
+        grade: 'A+',
+        gradeClass: 'grade-Aplus',
+        scoreText: '100 / 100 (Optimal Security Headers)',
+        asn: 'AS13335 (Cloudflare Edge)',
+        tls: 'Valid • TLS 1.3 (ECDSA-P256)',
+        vtFlagged: 0,
+        headers: [
+          { name: 'Content-Security-Policy', status: 'ok' },
+          { name: 'X-Frame-Options', status: 'ok' },
+          { name: 'Permissions-Policy', status: 'ok' },
+          { name: 'Referrer-Policy', status: 'ok' },
+          { name: 'Strict-Transport-Security', status: 'ok' },
+          { name: 'X-Content-Type-Options', status: 'ok' }
+        ],
+        warning: 'X-Frame-Options: There was a duplicate X-Frame-Options header (SAMEORIGIN, DENY).',
+        raw: [
+          ['HTTP/2', '200'],
+          ['server', 'cloudflare'],
+          ['content-type', 'text/html; charset=utf-8'],
+          ['strict-transport-security', 'max-age=31536000'],
+          ['content-security-policy', "frame-ancestors 'self' https://*.webflow.com"],
+          ['x-frame-options', 'SAMEORIGIN, DENY'],
+          ['x-content-type-options', 'nosniff'],
+          ['referrer-policy', 'same-origin'],
+          ['permissions-policy', 'geolocation=()'],
+          ['cf-cache-status', 'HIT']
+        ],
+        dns: [
+          ['A Record', '104.26.10.250 / 104.26.11.250'],
+          ['SPF Policy', 'v=spf1 include:_spf.google.com ~all'],
+          ['DMARC Policy', 'v=DMARC1; p=reject; rua=mailto:dmarc@kodekloud.com'],
+          ['RDAP Registrar', 'Cloudflare Registrar, Inc. (Active)']
+        ],
+        relations: [
+          ['Subdomains (CT Logs)', 'cdn.kodekloud.com, marketing-script.kodekloud.com, learn.kodekloud.com'],
+          ['Certificate Authority', 'Google Trust Services WE1 (Valid until 2027)'],
+          ['Open Ports (Surface)', '80/tcp (HTTP), 443/tcp (HTTPS) — 0 Host CVEs']
+        ]
+      },
+      'vaultspay.com': {
+        url: 'https://vaultspay.com/',
+        domain: 'vaultspay.com',
+        ip: '172.67.184.92',
+        grade: 'A',
+        gradeClass: 'grade-A',
+        scoreText: '90 / 100 (Strong Fintech Posture)',
+        asn: 'AS13335 (Cloudflare UAE Edge)',
+        tls: 'Valid • TLS 1.3 (SHA-256)',
+        vtFlagged: 0,
+        headers: [
+          { name: 'Strict-Transport-Security', status: 'ok' },
+          { name: 'X-Frame-Options', status: 'ok' },
+          { name: 'X-Content-Type-Options', status: 'ok' },
+          { name: 'Referrer-Policy', status: 'ok' },
+          { name: 'Content-Security-Policy', status: 'ok' },
+          { name: 'Permissions-Policy', status: 'miss' }
+        ],
+        warning: 'Permissions-Policy header is not explicitly configured on the root response.',
+        raw: [
+          ['HTTP/2', '200'],
+          ['server', 'cloudflare'],
+          ['strict-transport-security', 'max-age=31536000; includeSubDomains'],
+          ['x-frame-options', 'DENY'],
+          ['x-content-type-options', 'nosniff'],
+          ['referrer-policy', 'strict-origin-when-cross-origin'],
+          ['content-security-policy', "default-src 'self' https:"]
+        ],
+        dns: [
+          ['A Record', '172.67.184.92'],
+          ['SPF Policy', 'v=spf1 include:spf.protection.outlook.com -all'],
+          ['DMARC Policy', 'v=DMARC1; p=quarantine; pct=100'],
+          ['RDAP Registrar', 'GoDaddy.com, LLC (clientTransferProhibited)']
+        ],
+        relations: [
+          ['Subdomains (CT Logs)', 'api.vaultspay.com, portal.vaultspay.com, checkout.vaultspay.com'],
+          ['Certificate Authority', 'DigiCert TLS RSA SHA256 2020 CA1'],
+          ['Open Ports (Surface)', '443/tcp (HTTPS) — 0 Host CVEs']
+        ]
+      },
+      'livemereja.uk': {
+        url: 'https://livemereja.uk/',
+        domain: 'livemereja.uk',
+        ip: '185.199.108.153',
+        grade: 'B',
+        gradeClass: 'grade-B',
+        scoreText: '75 / 100 (Good — Add CSP & Permissions-Policy)',
+        asn: 'AS54113 (Fastly / Edge CDN)',
+        tls: 'Valid • TLS 1.3 (Let’s Encrypt)',
+        vtFlagged: 0,
+        headers: [
+          { name: 'Strict-Transport-Security', status: 'ok' },
+          { name: 'X-Frame-Options', status: 'ok' },
+          { name: 'X-Content-Type-Options', status: 'ok' },
+          { name: 'Referrer-Policy', status: 'ok' },
+          { name: 'Content-Security-Policy', status: 'miss' },
+          { name: 'Permissions-Policy', status: 'miss' }
+        ],
+        warning: 'Content-Security-Policy and Permissions-Policy headers are missing; adding them will raise grade to A+.',
+        raw: [
+          ['HTTP/2', '200'],
+          ['strict-transport-security', 'max-age=31536000'],
+          ['x-frame-options', 'SAMEORIGIN'],
+          ['x-content-type-options', 'nosniff'],
+          ['referrer-policy', 'strict-origin-when-cross-origin']
+        ],
+        dns: [
+          ['A Record', '185.199.108.153'],
+          ['SPF Policy', 'v=spf1 include:_spf.mx.cloudflare.net -all'],
+          ['DMARC Policy', 'v=DMARC1; p=reject'],
+          ['RDAP Registrar', 'Nominet UK (.uk Registry Active)']
+        ],
+        relations: [
+          ['Subdomains (CT Logs)', 'www.livemereja.uk, api.livemereja.uk'],
+          ['Certificate Authority', 'Let’s Encrypt E6'],
+          ['Open Ports (Surface)', '80/tcp, 443/tcp — 0 Host CVEs']
+        ]
+      },
+      'suspicious-demo.net': {
+        url: 'http://suspicious-demo.net/',
+        domain: 'suspicious-demo.net',
+        ip: '198.51.100.77',
+        grade: 'F',
+        gradeClass: 'grade-F',
+        scoreText: '15 / 100 (Critical Header & Reputation Risks)',
+        asn: 'AS64496 (Unverified Hosting)',
+        tls: 'Missing / Self-Signed Certificate',
+        vtFlagged: 14,
+        headers: [
+          { name: 'Strict-Transport-Security', status: 'miss' },
+          { name: 'Content-Security-Policy', status: 'miss' },
+          { name: 'X-Frame-Options', status: 'miss' },
+          { name: 'Referrer-Policy', status: 'miss' },
+          { name: 'Permissions-Policy', status: 'miss' },
+          { name: 'X-Content-Type-Options', status: 'ok' }
+        ],
+        warning: 'CRITICAL: Site lacks HSTS, CSP, and X-Frame-Options, and 14/94 engines flagged phishing/malware indicators.',
+        raw: [
+          ['HTTP/1.1', '200 OK'],
+          ['server', 'Apache/2.4.41 (Ubuntu)'],
+          ['x-powered-by', 'PHP/7.4.3'],
+          ['x-content-type-options', 'nosniff']
+        ],
+        dns: [
+          ['A Record', '198.51.100.77'],
+          ['SPF Policy', 'Missing'],
+          ['DMARC Policy', 'Missing'],
+          ['RDAP Registrar', 'Newly Registered Domain (< 7 days)']
+        ],
+        relations: [
+          ['Subdomains (CT Logs)', 'login-verify.suspicious-demo.net'],
+          ['Certificate Authority', 'Self-Signed / Unverified'],
+          ['Open Ports (Surface)', '21/tcp, 22/tcp, 80/tcp, 3306/tcp (Exposed DB)']
+        ]
+      }
+    };
+
+    const vendors = [
+      'LM-AV-Alpha', 'LM-AV-BitDefender', 'LM-AV-CrowdStrike', 'LM-AV-Kaspersky',
+      'LM-AV-Sophos', 'LM-AV-Fortinet', 'LM-AV-PaloAlto', 'LM-AV-ESET',
+      'LM-AV-Malwarebytes', 'LM-AV-TrendMicro', 'LM-AV-SentinelOne', 'LM-AV-CheckPoint',
+      'LM-AV-GoogleSafe', 'LM-AV-PhishTank', 'LM-AV-OpenPhish', 'LM-AV-AlienVault',
+      'LM-AV-Spamhaus', 'LM-AV-Suricata', 'LM-AV-CiscoTalos', 'LM-AV-Quad9'
+    ];
+
+    function renderCyberReport(rawInput) {
+      const cleaned = rawInput.trim().toLowerCase().replace(/^https?:\/\//, '').split('/')[0] || 'kodekloud.com';
+      const nowUtc = new Date().toUTCString().replace('GMT', 'UTC');
+      const data = profiles[cleaned] || {
+        url: `https://${cleaned}/`,
+        domain: cleaned,
+        ip: '104.21.48.112',
+        grade: 'B',
+        gradeClass: 'grade-B',
+        scoreText: '78 / 100 (Good Security Posture)',
+        asn: 'AS13335 (Edge Proxy Network)',
+        tls: 'Valid • TLS 1.3 (SHA-256)',
+        vtFlagged: 0,
+        headers: [
+          { name: 'Strict-Transport-Security', status: 'ok' },
+          { name: 'X-Frame-Options', status: 'ok' },
+          { name: 'X-Content-Type-Options', status: 'ok' },
+          { name: 'Referrer-Policy', status: 'ok' },
+          { name: 'Content-Security-Policy', status: 'miss' },
+          { name: 'Permissions-Policy', status: 'miss' }
+        ],
+        warning: `Permissions-Policy and Content-Security-Policy were not detected on ${cleaned}.`,
+        raw: [
+          ['HTTP/2', '200'],
+          ['strict-transport-security', 'max-age=31536000'],
+          ['x-frame-options', 'SAMEORIGIN'],
+          ['x-content-type-options', 'nosniff'],
+          ['referrer-policy', 'strict-origin-when-cross-origin']
+        ],
+        dns: [
+          ['A Record', '104.21.48.112'],
+          ['SPF Policy', 'v=spf1 include:_spf.mx.cloudflare.net ~all'],
+          ['DMARC Policy', 'v=DMARC1; p=quarantine'],
+          ['RDAP Status', 'Active & Verified']
+        ],
+        relations: [
+          ['Subdomains (CT Logs)', `www.${cleaned}, mail.${cleaned}`],
+          ['Certificate Authority', 'Trusted Public CA (TLS 1.3)'],
+          ['Open Ports (Surface)', '80/tcp, 443/tcp — 0 Host CVEs']
+        ]
+      };
+
+      // Left Card: Security Report Summary
+      const gradeBox = document.getElementById('shGradeBox');
+      gradeBox.textContent = data.grade;
+      gradeBox.className = `grade-box ${data.gradeClass}`;
+      document.getElementById('shSite').textContent = data.url;
+      document.getElementById('shIp').textContent = data.ip;
+      document.getElementById('shTime').textContent = nowUtc;
+      document.getElementById('scanTimestamp').textContent = `Report Time: ${nowUtc}`;
+      document.getElementById('shScoreText').textContent = data.scoreText;
+
+      document.getElementById('shHeaderPills').innerHTML = data.headers.map(h =>
+        `<span class="hdr-pill ${h.status}">${h.status === 'ok' ? '&#10004;' : '&#10006;'} ${h.name}</span>`
+      ).join('');
+
+      document.getElementById('shWarningBox').textContent = data.warning;
+      document.getElementById('shRawHeadersBody').innerHTML = data.raw.map(([k, v]) =>
+        `<tr><td>${k}</td><td>${v}</td></tr>`
+      ).join('');
+
+      // Right Card: 94-Engine Domain Detection
+      const ring = document.getElementById('vtRing');
+      const banner = document.getElementById('vtBanner');
+      document.getElementById('vtScoreNum').textContent = data.vtFlagged;
+      document.getElementById('vtDomain').textContent = data.domain;
+      document.getElementById('vtAsn').textContent = data.asn;
+      document.getElementById('vtTls').textContent = data.tls;
+
+      if (data.vtFlagged === 0) {
+        ring.className = 'vt-ring';
+        banner.className = 'vt-banner';
+        banner.innerHTML = '&#10004; No security vendors flagged this domain as malicious (0 / 94)';
+      } else {
+        ring.className = 'vt-ring bad';
+        banner.className = 'vt-banner bad';
+        banner.innerHTML = `&#9888; ${data.vtFlagged} / 94 security vendors flagged this domain as malicious`;
+      }
+
+      document.getElementById('vtVendorGrid').innerHTML = vendors.map((v, idx) => {
+        const flagged = data.vtFlagged > 0 && idx < data.vtFlagged;
+        return `<div class="vendor-row"><strong>${v}</strong><span class="${flagged ? 'v-flag' : 'v-clean'}">${flagged ? '&#9888; Malicious' : '&#10004; Clean'}</span></div>`;
+      }).join('');
+
+      document.getElementById('vtDetailsBody').innerHTML = data.dns.map(([k, v]) =>
+        `<tr><td>${k}</td><td>${v}</td></tr>`
+      ).join('');
+
+      document.getElementById('vtRelationsBody').innerHTML = data.relations.map(([k, v]) =>
+        `<tr><td>${k}</td><td>${v}</td></tr>`
+      ).join('');
+    }
+
+    function quickScan(domain) {
+      document.getElementById('targetDomain').value = `https://${domain}/`;
+      renderCyberReport(domain);
+    }
+
+    document.getElementById('cyberScanForm').addEventListener('submit', e => {
+      e.preventDefault();
+      renderCyberReport(document.getElementById('targetDomain').value);
+    });
+
+    // Live DOM Sandbox: validates the address and reports status. No sandbox service is connected yet.
+    (function () {
+      const form = document.getElementById('sandboxForm');
+      const input = document.getElementById('sbUrl');
+      const status = document.getElementById('sbStatus');
+      const log = document.getElementById('sbLog');
+      const result = document.getElementById('sbResult');
+      let timer = null;
+
+      function setStatus(label, cls) {
+        status.textContent = label;
+        status.className = 'sb-status ' + cls;
+      }
+      function addLog(msg) {
+        const t = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Dubai', hourCycle: 'h23' });
+        const row = document.createElement('div');
+        row.className = 'sb-log-row';
+        row.textContent = '[' + t + '] ' + msg;
+        log.appendChild(row);
+        log.scrollTop = log.scrollHeight;
+      }
+
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        if (timer) { clearTimeout(timer); timer = null; }
+        log.innerHTML = '';
+        result.textContent = '';
+
+        let host;
+        try {
+          const raw = input.value.trim();
+          const url = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw);
+          host = url.hostname;
+          if (!host.includes('.')) throw new Error('no domain');
+        } catch (err) {
+          setStatus('Invalid address', 'sb-bad');
+          addLog('Enter a full web address, for example https://example.com');
+          return;
+        }
+
+        setStatus('Queued', 'sb-queued');
+        addLog('Sandbox job queued for ' + host);
+        setStatus('Running', 'sb-running');
+        addLog('Connecting to sandbox service');
+
+        timer = setTimeout(() => {
+          timer = null;
+          setStatus('Unavailable', 'sb-bad');
+          addLog('Sandbox service is not connected. Nothing was loaded and no analysis was performed.');
+          result.textContent = 'No sandbox result for ' + host + '.';
+        }, 1500);
+      });
+    })();
+
+    // Global Cyber Risk Monitor clock (Dubai time, matching the feed timestamps)
+    function tickRiskClock() {
+      const now = new Date();
+      document.getElementById('riskClock').textContent = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Dubai', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+      }).format(now);
+      document.getElementById('riskDate').textContent = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Dubai', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      }).format(now);
+    }
+    tickRiskClock();
+    setInterval(tickRiskClock, 1000);
+
+    // Initialize default scan on load
+    renderCyberReport('https://kodekloud.com/');
+  </script>
+</body>
+</html>

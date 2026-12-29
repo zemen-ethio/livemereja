@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Live Mereja | Submarine Cable Intelligence + 24/7 Learning Hub</title>
+<meta name="description" content="Submarine cable intelligence map and 24/7 learning hub — global internet infrastructure visualization.">
+<link rel="canonical" href="https://livemereja.uk/map1.html">
+<meta property="og:title" content="Live Mereja | Submarine Cable Intelligence + 24/7 Learning Hub">
+<meta property="og:description" content="Submarine cable intelligence map and 24/7 learning hub — global internet infrastructure visualization.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://livemereja.uk/map1.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Live Mereja",
+  "url": "https://livemereja.uk",
+  "logo": "https://livemereja.uk/LM-logo.png"
+}
+</script>
+    <!-- Leaflet CSS + JS (for the submarine map) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        /* ========== GLOBAL SITE STYLES (unchanged from original) ========== */
+        :root { 
+            --mereja-blue: #0F52BA; 
+            --mereja-yellow: #fcd116; 
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, 'Roboto', sans-serif;
+            background-color: #000b1a;
+            color: white;
+            overflow-x: hidden;
+        }
+        .header-wrapper {
+            background: linear-gradient(135deg, var(--mereja-blue) 0%, #0a3d8a 100%);
+            border-bottom: 4px solid var(--mereja-yellow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        .navbar-wide {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 50px;
+            flex-wrap: wrap;
+        }
+        .logo-text {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin: 0;
+            color: white;
+            letter-spacing: -1px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        .nav-links { 
+            list-style: none; 
+            display: flex; 
+            gap: 36px; 
+            margin: 0; 
+            padding: 0; 
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links li a { 
+            color: #f0f0f0; 
+            text-decoration: none; 
+            font-weight: 700; 
+            font-size: 1.1rem; 
+            transition: all 0.2s ease; 
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 10px 0;
+            position: relative;
+        }
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--mereja-yellow);
+            transition: width 0.25s ease;
+        }
+        .nav-links li a:hover::after,
+        .nav-links li a.active::after {
+            width: 100%;
+        }
+        .nav-links li a:hover, 
+        .nav-links li a.active { 
+            color: var(--mereja-yellow); 
+        }
+
+        @media (max-width: 1024px) {
+            .navbar-wide { flex-direction: column; padding: 20px 25px; gap: 18px; }
+            .logo-text { font-size: 2.4rem; }
+            .nav-links { gap: 24px; justify-content: center; }
+            .nav-links li a { font-size: 0.95rem; }
+        }
+        @media (max-width: 640px) {
+            .nav-links { gap: 16px; }
+            .nav-links li a { font-size: 0.85rem; padding: 6px 0; }
+        }
+
+        /* dashboard label */
+        .dashboard-label {
+            background-color: #0F52BA;
+            color: #fcd116;
+            text-align: center;
+            padding: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 2px solid #fcd116;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        }
+        .container-wrapper { 
+            max-width: 1800px; 
+            margin: 0 auto; 
+            padding: 40px 20px; 
+        }
+        .two-columns {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 30px;
+            align-items: start;
+        }
+        .hub-column { 
+            background: rgba(0,0,0,0.55); 
+            border: 1px solid rgba(15,82,186,0.6);
+            border-radius: 16px; 
+            padding: 16px; 
+            backdrop-filter: blur(2px);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .hub-column:hover {
+            box-shadow: 0 12px 24px rgba(0,0,0,0.5);
+            border-color: var(--mereja-yellow);
+        }
+        .section-label { 
+            font-size: 1rem; 
+            letter-spacing: 1px; 
+            color: #FFFFFF; 
+            font-weight: 900; 
+            text-transform: uppercase; 
+            margin-bottom: 18px; 
+            display: inline-block; 
+            background: linear-gradient(90deg, #0F52BA, #1a5bc9);
+            padding: 8px 18px; 
+            border-radius: 40px;
+            border-left: 5px solid var(--mereja-yellow);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        /* playlist / tracker styles */
+        .etiorika-player, .continuous-player { background: #000; border-radius: 16px; overflow: hidden; margin-bottom: 20px; }
+        .player-container, .learning-player-container { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+        .player-container iframe, .learning-player-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+        .tracker-card { background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; margin-top: 6px; }
+        .ticker-box { height: 580px; overflow: hidden; background: white; position: relative; }
+        .ticker-move { position: absolute; width: 100%; animation: scrollVertical 60s linear infinite; }
+        .ticker-move:hover { animation-play-state: paused; }
+        @keyframes scrollVertical {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50%); }
+        }
+        table { width: 100%; border-collapse: collapse; font-size: 0.8rem; table-layout: fixed; }
+        td { padding: 12px 8px; font-weight: 700; border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .row-green { background-color: #00b050; color: white; }
+        .row-yellow { background-color: #fcd116; color: black; }
+        .row-red { background-color: #ff0000; color: white; }
+        .row-total { background: #0F52BA !important; color: white !important; border-top: 3px solid #fcd116; font-size: 1rem; font-weight: 900; }
+        .view-cell { text-align: right; font-family: 'Courier New', monospace; font-weight: 900; }
+        .scale-up { animation: scaleUp 0.4s ease-out; }
+        @keyframes scaleUp {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); background-color: rgba(252,209,22,0.4); border-radius: 6px; }
+            100% { transform: scale(1); }
+        }
+        .player-info { padding: 10px 12px; background: rgba(0,0,0,0.7); font-size: 0.8rem; color: #fcd116; text-align: center; }
+
+        /* ========== SUBMARINE CABLE MAP SECTION (unique classes to avoid conflicts) ========== */
+        .submarine-simulation-card {
+            margin-top: 50px;
+            background: linear-gradient(145deg, rgba(3, 20, 40, 0.85), rgba(0, 8, 20, 0.95));
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 28px;
+            padding: 20px;
+            backdrop-filter: blur(3px);
+        }
+        .submarine-cable-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+            border-bottom: 2px solid var(--mereja-yellow);
+            padding-bottom: 12px;
+        }
+        .submarine-map-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            background: #010a18;
+            border-radius: 24px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        #submarineMap {
+            width: 100%;
+            height: 100%;
+            background: #021a30;
+        }
+        .submarine-cable-explorer {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+            background: rgba(0,0,0,0.5);
+            border-radius: 20px;
+            padding: 16px;
+        }
+        .submarine-explorer-panel {
+            flex: 1;
+            min-width: 240px;
+            background: rgba(10, 20, 35, 0.8);
+            border-radius: 16px;
+            padding: 12px;
+            backdrop-filter: blur(4px);
+            border: 1px solid #2c4c8c;
+        }
+        .submarine-panel-title {
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #fcd116;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid #2c4c8c;
+            padding-bottom: 6px;
+        }
+        .submarine-filter-slider { width: 100%; margin: 10px 0; }
+        .submarine-year-range { display: flex; justify-content: space-between; font-size: 0.7rem; color: #ccc; }
+        .submarine-cable-list, .submarine-landing-list, .submarine-selected-list {
+            max-height: 220px;
+            overflow-y: auto;
+            list-style: none;
+            margin-top: 8px;
+        }
+        .submarine-cable-list li, .submarine-landing-list li, .submarine-selected-list li {
+            padding: 6px 8px;
+            margin: 4px 0;
+            background: rgba(30,50,80,0.6);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .submarine-cable-list li:hover, .submarine-landing-list li:hover { background: #0F52BA; transform: translateX(4px); }
+        .submarine-remove-btn {
+            cursor: pointer;
+            color: #ff8888;
+            font-weight: bold;
+            margin-left: 8px;
+            background: rgba(0,0,0,0.4);
+            border-radius: 12px;
+            width: 20px;
+            text-align: center;
+            line-height: 18px;
+        }
+        .submarine-remove-btn:hover { color: #ff0000; background: white; }
+        .submarine-badge-year {
+            background: #fcd116;
+            color: #000;
+            border-radius: 12px;
+            padding: 2px 8px;
+            font-size: 0.65rem;
+            font-weight: bold;
+            margin-left: 6px;
+        }
+        .submarine-sim-footer {
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: #88aaff;
+            flex-wrap: wrap;
+        }
+        .submarine-data-flow-status { display: flex; gap: 20px; }
+        @media (max-width: 860px) {
+            .submarine-cable-explorer { flex-direction: column; }
+            .submarine-map-container { height: 380px; }
+            .ticker-box { height: 480px; }
+        }
+        .leaflet-control-attribution { background: rgba(0,0,0,0.6) !important; color: #aaa !important; }
+        .cable-popup, .landing-popup { background: #0a1a2a; border-left: 4px solid #fcd116; padding: 4px 8px; border-radius: 6px; color: white; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<!-- EXACT HEADER AS REQUESTED -->
+<header class="header-wrapper">
+    <nav class="navbar-wide">
+        <h1 class="logo-text">Live Mereja</h1>
+        <ul class="nav-links">
+            <li><a href="index">Home</a></li>
+            <li><a href="media" class="active">Media</a></li>
+            <li><a href="cybersecurity">🛡️ Cyber</a></li>
+            <li><a href="developer">{ } Dev</a></li>
+            <li><a href="ai">AI</a></li>
+            <li><a href="market">Market</a></li>
+            <li><a href="crypto">Crypto</a></li>
+            <li><a href="finance">Finance</a></li>
+            <li><a href="contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="dashboard-label">🎧 18 Track Global Tracker | 🎓 24/7 Learning Hub – Continuous Auto‑Play | 🌊 Live Submarine Cable Flow</div>
+
+<div class="container-wrapper">
+    <div class="two-columns">
+        <!-- LEFT COLUMN -->
+        <div class="hub-column">
+            <div><span class="section-label">ETIORIKA ALBUM FULL PLAYLIST</span>
+                <div class="etiorika-player"><div class="player-container"><iframe src="https://www.youtube.com/embed/videoseries?list=PL5CIBc_cNRjDuCXAjrUaM8dlactJuX828" title="Teddy Afro Etiorika Full Album" allowfullscreen></iframe></div></div>
+            </div>
+            <div><span class="section-label">TEDDY AFRO LIVE TRACKER (18 TRACKS)</span>
+                <div class="tracker-card"><div class="ticker-box"><div id="counter-host" class="ticker-move"><p style="padding:20px; text-align:center; color:#333;">Loading live streaming data...</p></div></div></div>
+            </div>
+        </div>
+        <!-- RIGHT COLUMN -->
+        <div class="hub-column">
+            <span class="section-label">24/7 LEARNING HUB ALWAYS PLAYING</span>
+            <div class="continuous-player"><div id="learning-player-container" class="learning-player-container"></div><div id="player-info" class="player-info">Loading lesson queue...</div></div>
+        </div>
+    </div>
+
+    <!-- SUBMARINE CABLE MAP SECTION (fully integrated, unique class names) -->
+    <div class="submarine-simulation-card">
+        <div class="submarine-cable-header">
+            <h2>🌊 Undersea Fiber Grid · Animated Data Flow</h2>
+            <div class="cable-badge">livemereja.uk | Live Submarine Pulse</div>
+        </div>
+        <div class="submarine-map-container"><div id="submarineMap"></div></div>
+        <div class="submarine-cable-explorer">
+            <div class="submarine-explorer-panel">
+                <div class="submarine-panel-title">📡 Filter by RFS Year</div>
+                <input type="range" id="yearSlider" class="submarine-filter-slider" min="0" max="100" value="100">
+                <div class="submarine-year-range"><span id="minYearLabel">Any</span> — <span id="maxYearLabel">Any</span></div>
+                <div style="font-size:0.7rem;">⚡ Cables with flow animation</div>
+            </div>
+            <div class="submarine-explorer-panel">
+                <div class="submarine-panel-title">🔍 Submarine Cables</div>
+                <ul id="cableListUI" class="submarine-cable-list"><li>Loading cables...</li></ul>
+            </div>
+            <div class="submarine-explorer-panel">
+                <div class="submarine-panel-title">📍 Landing Points</div>
+                <ul id="landingListUI" class="submarine-landing-list"><li>Loading stations...</li></ul>
+            </div>
+            <div class="submarine-explorer-panel">
+                <div class="submarine-panel-title">✨ Selected Items <span id="selectedCountBadge">0</span></div>
+                <ul id="selectedListUI" class="submarine-selected-list"><li>No items selected. Click ⊕ on any cable or landing point.</li></ul>
+                <div style="margin-top:8px; text-align:right;"><button id="clearAllSelected" style="background:#0F52BA; border:none; border-radius:20px; padding:4px 12px; color:white; font-size:0.7rem; cursor:pointer;">Clear All</button></div>
+            </div>
+        </div>
+        <div class="submarine-sim-footer">
+            <div>🔍 Click any cable/landing | ✨ Animated moving dashes simulate data flow</div>
+            <div class="submarine-data-flow-status">⚡ live throughput: <span id="trafficMetric">4.1 Tbps</span> &nbsp;|&nbsp; 🧭 <span id="packetCount">packets: 2.8k</span></div>
+        </div>
+    </div>
+</div>
+
+<!-- YouTube IFrame API -->
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+    // ========== 1. YOUTUBE CONTINUOUS PLAYLIST ==========
+    const courseQueue = [
+        { title: "Lesson 1", type: "video", id: "BNbPsiCGQzw" },
+        { title: "Lesson 2", type: "video", id: "1PAy6d16ADQ" },
+        { title: "Lesson 3", type: "playlist", id: "PLEiEAq2VkUUIqj8BuLkk7ssQvLiTmBjEp" },
+        { title: "Lesson 4", type: "playlist", id: "PL1l78n6W8zyrFmq3X1ICQYk_unsavtbzi" }
+    ];
+    let currentIndex = 0, player;
+    function onYouTubeIframeAPIReady() { loadNextVideo(); }
+    function loadNextVideo() {
+        if (currentIndex >= courseQueue.length) currentIndex = 0;
+        const item = courseQueue[currentIndex];
+        document.getElementById('player-info').innerText = `🔊 Now Playing: ${item.title} – Next: ${courseQueue[(currentIndex+1) % courseQueue.length].title}`;
+        if (player) player.destroy();
+        if (item.type === 'playlist') {
+            player = new YT.Player('learning-player-container', {
+                height: '100%', width: '100%',
+                playerVars: { autoplay: 1, listType: 'playlist', list: item.id, modestbranding: 1 },
+                events: { onStateChange: onPlayerStateChange }
+            });
+        } else {
+            player = new YT.Player('learning-player-container', {
+                height: '100%', width: '100%', videoId: item.id,
+                playerVars: { autoplay: 1, modestbranding: 1 },
+                events: { onStateChange: onPlayerStateChange }
+            });
+        }
+    }
+    function onPlayerStateChange(event) { if (event.data === YT.PlayerState.ENDED) { currentIndex++; loadNextVideo(); } }
+
+    // ========== 2. TEDDY AFRO TRACKER ==========
+    const EXACT_TRACKS = [
+        { name: "TEDDY AFRO - Das Tal (Ansaw) | Track 1", views: 27319931 }, { name: "TEDDY AFRO - Shih Bibal (Back to 90s) | Track 9", views: 15126869 },
+        { name: "TEDDY AFRO - Sememene (GuReggae) | Track 5", views: 14494312 }, { name: "TEDDY AFRO - Ze Tsedal | Track 14", views: 12184003 },
+        { name: "TEDDY AFRO - Jember | Track 18", views: 10230598 }, { name: "TEDDY AFRO - Merkeb | Track 16", views: 10118209 },
+        { name: "TEDDY AFRO - Tsion Mushraye | Track 6", views: 9416030 }, { name: "TEDDY AFRO - Merema | Track 15", views: 8671697 },
+        { name: "TEDDY AFRO - Tayegn | Track 10", views: 8244521 }, { name: "TEDDY AFRO - Bilchita | Track 12", views: 8088880 },
+        { name: "TEDDY AFRO - Tewedaj | Track 4", views: 6181000 }, { name: "TEDDY AFRO - Tintago | Track 7", views: 5864898 },
+        { name: "TEDDY AFRO - Samnew | Track 3", views: 5824073 }, { name: "TEDDY AFRO - Sema Erase | Track 17", views: 5677358 },
+        { name: "TEDDY AFRO - Etorika | Track 2", views: 5454735 }, { name: "TEDDY AFRO - Yeazo Emba | Track 13", views: 5372039 },
+        { name: "TEDDY AFRO - Bemeskotu | Track 11", views: 4726459 }, { name: "TEDDY AFRO - Yemaereg Tig | Track 8", views: 3898018 }
+    ];
+    let trackData = [...EXACT_TRACKS];
+    function renderTrackerTable() {
+        let html = `<table style="width:100%;"><tbody>`;
+        trackData.forEach((t,i)=>{
+            let rowClass = (i%3===0)?'row-green':(i%3===1)?'row-yellow':'row-red';
+            html += `<tr class="${rowClass}"><td>${escapeHtml(t.name)}</td><td class="view-cell" id="val-${i}">${t.views.toLocaleString()}</td></tr>`;
+        });
+        const total = trackData.reduce((s,t)=>s+t.views,0);
+        html += `<tr class="row-total"><td><strong>🎯 GRAND TOTAL (Album Power)</strong></td><td class="view-cell" id="grand-total-cell"><strong>${total.toLocaleString()}</strong></td></tr></tbody>${'<'}/table>`;
+        document.getElementById('counter-host').innerHTML = html;
+    }
+    function animateViews() {
+        trackData.forEach((t,i)=>{
+            const inc = Math.floor(Math.random() * 5);
+            if(inc>0) { t.views += inc; let el=document.getElementById(`val-${i}`); if(el){ el.innerText = t.views.toLocaleString(); el.classList.add('scale-up'); } }
+        });
+        const newTotal = trackData.reduce((s,t)=>s+t.views,0);
+        const totalEl = document.getElementById('grand-total-cell');
+        if(totalEl) totalEl.innerText = newTotal.toLocaleString();
+        setTimeout(()=>document.querySelectorAll('.view-cell').forEach(c=>c.classList.remove('scale-up')),400);
+    }
+    function escapeHtml(str){ return str.replace(/[&<>]/g, m=>(m==='&'?'&amp;':m==='<'?'&lt;':'&gt;')); }
+    renderTrackerTable(); setInterval(animateViews, 2800);
+
+    // ========== 3. SUBMARINE MAP WITH ANIMATION (remote GeoJSON, unique variable names) ==========
+    let submarineMap, submarineCablesLayer, submarineLandingLayer, submarineAllCables = [], submarineAllLandings = [], submarineSelectedItems = [], submarineCurrentYearFilter = { min: 0, max: 9999 };
+    let submarineAnimationInterval = null;
+
+    function startSubmarineFlowAnimation() {
+        if (submarineAnimationInterval) clearInterval(submarineAnimationInterval);
+        let offset = 0;
+        submarineAnimationInterval = setInterval(() => {
+            offset = (offset + 3) % 40;
+            if (submarineCablesLayer) {
+                submarineCablesLayer.eachLayer(layer => {
+                    if (layer.setStyle && layer.options && layer.options.dashArray) {
+                        layer.setStyle({ dashOffset: offset });
+                    }
+                });
+            }
+        }, 80);
+    }
+
+    async function initSubmarineMap() {
+        submarineMap = L.map('submarineMap').setView([20, 0], 2);
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { attribution: '&copy; OSM & CartoDB', subdomains: 'abcd' }).addTo(submarineMap);
+        
+        const CABLE_URL = 'https://raw.githubusercontent.com/telegeography/www.submarinecablemap.com/master/web/public/api/v3/cable/cable-geo.json';
+        const LANDING_URL = 'https://raw.githubusercontent.com/telegeography/www.submarinecablemap.com/master/web/public/api/v3/landing-point/landing-point-geo.json';
+        
+        let cableData = { features: [] }, landingData = { features: [] };
+        try {
+            const cableResp = await fetch(CABLE_URL);
+            if(cableResp.ok) cableData = await cableResp.json();
+            const landResp = await fetch(LANDING_URL);
+            if(landResp.ok) landingData = await landResp.json();
+        } catch(e){ console.warn("Submarine map fetch issue", e); }
+        
+        if(cableData.features){
+            cableData.features.forEach(f => {
+                const props = f.properties;
+                const rfs = props.rfs_year ? parseInt(props.rfs_year) : (props.ready_for_service_year ? parseInt(props.ready_for_service_year) : null);
+                submarineAllCables.push({ id: props.id || props.feature_id, name: props.name || "Unknown", rfs_year: rfs, geometry: f.geometry, color: props.color || '#3b82f6' });
+            });
+        }
+        if(landingData.features){
+            landingData.features.forEach(f => {
+                const props = f.properties;
+                submarineAllLandings.push({ id: props.id || props.name, name: props.name || "Landing point", geometry: f.geometry });
+            });
+        }
+        
+        const cableStyle = () => ({ color: '#3b82f6', weight: 2.8, opacity: 0.95, dashArray: "12, 8", dashOffset: 0 });
+        submarineCablesLayer = L.geoJSON(cableData, { style: cableStyle, onEachFeature: (f,layer)=>layer.bindPopup(`<div class="cable-popup">🌐 ${f.properties?.name}<br><span style="font-size:0.7rem;">⚡ Data flow active</span></div>`) }).addTo(submarineMap);
+        submarineLandingLayer = L.geoJSON(landingData, { pointToLayer: (f,latlng)=>L.circleMarker(latlng,{radius:5,fillColor:"#fcd116",color:"#fff",weight:1.5,fillOpacity:0.9}), onEachFeature: (f,layer)=>layer.bindPopup(`<div class="landing-popup">📍 ${f.properties?.name}</div>`) }).addTo(submarineMap);
+        
+        startSubmarineFlowAnimation();
+        
+        populateSubmarineCableList();
+        populateSubmarineLandingList();
+        setupSubmarineYearFilter();
+        updateSubmarineSelectedUI();
+        
+        submarineCablesLayer.eachLayer(layer => {
+            const props = layer.feature?.properties;
+            if(props){
+                layer.on('click', () => addToSubmarineSelected('cable', { id: props.id || props.feature_id, name: props.name }));
+            }
+        });
+        submarineLandingLayer.eachLayer(layer => {
+            const props = layer.feature?.properties;
+            if(props){
+                layer.on('click', () => addToSubmarineSelected('landing', { id: props.id || props.name, name: props.name }));
+            }
+        });
+        
+        let pkt = 2800;
+        setInterval(()=>{ pkt = Math.max(1400, pkt + Math.floor(Math.random()*25-10)); document.getElementById('trafficMetric').innerText = (3.2 + Math.random()*2.1).toFixed(1)+' Tbps'; document.getElementById('packetCount').innerText = `packets: ${pkt.toLocaleString()}`; }, 3400);
+    }
+    
+    function populateSubmarineCableList() {
+        const container = document.getElementById('cableListUI');
+        const filtered = submarineAllCables.filter(c => (!c.rfs_year) || (c.rfs_year >= submarineCurrentYearFilter.min && c.rfs_year <= submarineCurrentYearFilter.max));
+        if(filtered.length === 0) { container.innerHTML = '<li>No cables match year filter</li>'; return; }
+        container.innerHTML = filtered.map(c => `<li data-id="${c.id}" class="submarine-cable-list-item">${c.name} ${c.rfs_year ? `<span class="submarine-badge-year">${c.rfs_year}</span>` : ''}<span style="margin-left:auto;" class="submarine-add-select-btn" data-id="${c.id}" data-type="cable">➕</span></li>`).join('');
+        document.querySelectorAll('.submarine-cable-list-item').forEach(el => {
+            const cableId = el.getAttribute('data-id');
+            const cable = submarineAllCables.find(c => c.id == cableId);
+            el.addEventListener('click', (e) => { if(e.target.classList.contains('submarine-add-select-btn')) return; focusSubmarineCable(cable); });
+            const addBtn = el.querySelector('.submarine-add-select-btn');
+            if(addBtn) addBtn.addEventListener('click', (e) => { e.stopPropagation(); addToSubmarineSelected('cable', { id: cable.id, name: cable.name }); });
+        });
+        updateSubmarineVisibilityByYear();
+    }
+    
+    function populateSubmarineLandingList() {
+        const container = document.getElementById('landingListUI');
+        if(submarineAllLandings.length===0){ container.innerHTML='<li>No landing points</li>'; return; }
+        container.innerHTML = submarineAllLandings.map(l => `<li data-id="${l.id}">📍 ${l.name}<span style="margin-left:auto;" class="submarine-add-select-btn" data-id="${l.id}" data-type="landing">➕</span></li>`).join('');
+        document.querySelectorAll('#landingListUI li').forEach(el => {
+            const landId = el.getAttribute('data-id');
+            const landing = submarineAllLandings.find(l => l.id == landId);
+            el.addEventListener('click', (e) => { if(e.target.classList.contains('submarine-add-select-btn')) return; focusSubmarineLanding(landing); });
+            const addBtn = el.querySelector('.submarine-add-select-btn');
+            if(addBtn) addBtn.addEventListener('click', (e) => { e.stopPropagation(); addToSubmarineSelected('landing', { id: landing.id, name: landing.name }); });
+        });
+    }
+    
+    function focusSubmarineCable(cable) {
+        if(!cable || !submarineCablesLayer) return;
+        let targetLayer = null;
+        submarineCablesLayer.eachLayer(layer => {
+            if((layer.feature?.properties?.id == cable.id) || (layer.feature?.properties?.feature_id == cable.id)) targetLayer = layer;
+        });
+        if(targetLayer){
+            const bounds = targetLayer.getBounds();
+            if(bounds.isValid()) submarineMap.fitBounds(bounds);
+            else if(targetLayer.getLatLng) submarineMap.setView(targetLayer.getLatLng(), 6);
+            targetLayer.openPopup();
+        } else if(cable.geometry?.coordinates){
+            let coord = cable.geometry.coordinates[0] || cable.geometry.coordinates;
+            let center = Array.isArray(coord[0]) ? coord[Math.floor(coord.length/2)] : coord;
+            if(center) submarineMap.setView([center[1], center[0]], 5);
+        }
+    }
+    
+    function focusSubmarineLanding(landing) {
+        if(!landing || !submarineLandingLayer) return;
+        submarineLandingLayer.eachLayer(layer => {
+            if(layer.feature?.properties?.id == landing.id || layer.feature?.properties?.name === landing.name){
+                submarineMap.setView(layer.getLatLng(), 8);
+                layer.openPopup();
+            }
+        });
+    }
+    
+    function addToSubmarineSelected(type, item) {
+        const exists = submarineSelectedItems.some(s => s.id === item.id && s.type === type);
+        if(!exists){
+            submarineSelectedItems.push({ id: item.id, name: item.name, type: type });
+            updateSubmarineSelectedUI();
+        }
+    }
+    
+    function removeSubmarineSelectedItem(index) {
+        submarineSelectedItems.splice(index,1);
+        updateSubmarineSelectedUI();
+    }
+    
+    function updateSubmarineSelectedUI() {
+        const container = document.getElementById('selectedListUI');
+        const badge = document.getElementById('selectedCountBadge');
+        if(submarineSelectedItems.length === 0){
+            container.innerHTML = '<li>No items selected. Click ⊕ on cables or landing points.</li>';
+            badge.innerText = '0';
+            return;
+        }
+        badge.innerText = submarineSelectedItems.length;
+        container.innerHTML = submarineSelectedItems.map((item,i) => `<li><span style="cursor:pointer;" onclick="window.focusSubmarineMapItem('${item.type}', '${item.id}')">${item.type === 'cable' ? '🌊' : '📍'} ${item.name}</span><span class="submarine-remove-btn" data-idx="${i}">✖</span></li>`).join('');
+        document.querySelectorAll('.submarine-remove-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => { const idx = parseInt(btn.getAttribute('data-idx')); if(!isNaN(idx)) removeSubmarineSelectedItem(idx); });
+        });
+    }
+    
+    window.focusSubmarineMapItem = function(type, id){
+        if(type === 'cable'){ const cable = submarineAllCables.find(c => c.id == id); if(cable) focusSubmarineCable(cable); }
+        else { const land = submarineAllLandings.find(l => l.id == id); if(land) focusSubmarineLanding(land); }
+    };
+    
+    function setupSubmarineYearFilter() {
+        const years = submarineAllCables.map(c => c.rfs_year).filter(y => y && !isNaN(y) && y > 1900);
+        if(years.length === 0) return;
+        const minY = Math.min(...years);
+        const maxY = Math.max(...years);
+        const slider = document.getElementById('yearSlider');
+        document.getElementById('minYearLabel').innerText = minY;
+        document.getElementById('maxYearLabel').innerText = maxY;
+        submarineCurrentYearFilter.min = minY;
+        submarineCurrentYearFilter.max = maxY;
+        slider.addEventListener('input', (e) => {
+            const percent = e.target.value / 100;
+            const newMax = Math.round(minY + (maxY - minY) * percent);
+            submarineCurrentYearFilter.max = newMax;
+            document.getElementById('maxYearLabel').innerText = newMax;
+            populateSubmarineCableList();
+            updateSubmarineVisibilityByYear();
+        });
+    }
+    
+    function updateSubmarineVisibilityByYear() {
+        if(!submarineCablesLayer) return;
+        submarineCablesLayer.eachLayer(layer => {
+            const props = layer.feature?.properties;
+            let rfs = props?.rfs_year ? parseInt(props.rfs_year) : (props?.ready_for_service_year ? parseInt(props.ready_for_service_year) : null);
+            if(!rfs) rfs = 9999;
+            const visible = (rfs >= submarineCurrentYearFilter.min && rfs <= submarineCurrentYearFilter.max);
+            layer.setStyle({ opacity: visible ? 0.95 : 0.12, weight: visible ? 2.8 : 1.2 });
+        });
+    }
+    
+    document.getElementById('clearAllSelected').addEventListener('click', () => { submarineSelectedItems = []; updateSubmarineSelectedUI(); });
+    
+    // Start the submarine map when page loads
+    window.addEventListener('load', initSubmarineMap);
+</script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+.company-lookup-field[data-v-e7dbe2e2] {
+    min-width: 0;
+    position: relative
+}
+
+.company-lookup-anchor[data-v-e7dbe2e2] {
+    position: relative
+}
+
+.company-lookup-anchor input[data-v-e7dbe2e2] {
+    width: 100%
+}
+
+.company-lookup-spinner[data-v-e7dbe2e2] {
+    inset-inline-end: var(--space-3);
+    pointer-events: none;
+    color: var(--muted);
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%)
+}
+
+.company-lookup-menu[data-v-e7dbe2e2] {
+    inset-inline: 0;
+    top: calc(100% + var(--space-1));
+    z-index: 30;
+    padding: var(--space-1);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    max-height: 20rem;
+    box-shadow: var(--shadow-menu, 0 8px 24px #0f172a1f);
+    margin: 0;
+    list-style: none;
+    position: absolute;
+    overflow-y: auto
+}
+
+.company-lookup-option[data-v-e7dbe2e2] {
+    padding: var(--space-2) var(--space-3);
+    border-radius: calc(-2px + var(--radius-control));
+    cursor: pointer;
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
+    align-items: stretch;
+    gap: 2px;
+    display: grid
+}
+
+.company-lookup-option.is-active[data-v-e7dbe2e2],
+.company-lookup-option[data-v-e7dbe2e2]:hover {
+    background: var(--wash)
+}
+
+.company-lookup-primary[data-v-e7dbe2e2] {
+    align-items: baseline;
+    gap: var(--space-2);
+    min-width: 0;
+    display: flex
+}
+
+.company-lookup-name[data-v-e7dbe2e2] {
+    color: var(--ink);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+    overflow: hidden
+}
+
+.company-lookup-alias[data-v-e7dbe2e2] {
+    color: var(--muted)
+}
+
+.company-lookup-alias[data-v-e7dbe2e2],
+.company-lookup-host[data-v-e7dbe2e2] {
+    font-size: var(--type-caption);
+    white-space: nowrap
+}
+
+.company-lookup-host[data-v-e7dbe2e2] {
+    color: var(--brand);
+    flex: none
+}
+
+.company-lookup-meta[data-v-e7dbe2e2] {
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden
+}
+
+.company-lookup-hint[data-v-e7dbe2e2],
+.company-lookup-meta[data-v-e7dbe2e2] {
+    color: var(--muted);
+    font-size: var(--type-caption)
+}
+
+.company-lookup-hint[data-v-e7dbe2e2] {
+    grid-column: 1/-1;
+    margin: 0
+}
+
+.hostname[data-v-0e2be45a],
+a[data-v-0e2be45a] {
+    display: block
+}
+
+.hostname[data-v-0e2be45a] {
+    contain: inline-size;
+    white-space: nowrap;
+    inline-size: 100%;
+    min-inline-size: 0;
+    max-inline-size: 100%
+}
+
+.hostname[data-v-0e2be45a]>* {
+    vertical-align: top;
+    display: inline-block;
+    overflow: hidden
+}
+
+a:hover .hostname[data-v-0e2be45a]>* {
+    text-decoration: underline
+}
+
+.hostname strong[data-v-0e2be45a] {
+    text-overflow: ellipsis;
+    max-inline-size: 100%
+}
+
+.hostname span[data-v-0e2be45a] {
+    text-align: left;
+    direction: rtl;
+    unicode-bidi: isolate;
+    max-inline-size: max(0px, 100% - 4ch)
+}

@@ -1,0 +1,29 @@
+.plan-upgrade[data-v-88e31e3f] {
+    gap: var(--space-3);
+    min-width: 0;
+    display: grid
+}
+
+.plan-upgrade p[data-v-88e31e3f] {
+    margin: 0
+}
+
+.plan-upgrade strong[data-v-88e31e3f] {
+    font-weight: var(--weight-semibold)
+}
+
+.actions[data-v-88e31e3f] {
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    flex-wrap: wrap;
+    display: flex
+}
+
+.centered[data-v-88e31e3f] {
+    text-align: center;
+    justify-items: center
+}
+
+.centered .actions[data-v-88e31e3f] {
+    justify-content: center
+}

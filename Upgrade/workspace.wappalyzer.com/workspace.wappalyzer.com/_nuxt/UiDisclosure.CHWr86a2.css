@@ -1,0 +1,43 @@
+.disclosure-divider[data-v-8771dd18] {
+    display: none
+}
+
+.disclosure-divider[data-v-8771dd18]:has(+.disclosure) {
+    border-block-end: 1px solid var(--line);
+    display: block
+}
+
+summary[data-v-8771dd18] {
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--size-field);
+    padding-block: var(--space-3);
+    cursor: pointer;
+    display: flex
+}
+
+summary[data-v-8771dd18]::-webkit-details-marker {
+    display: none
+}
+
+.disclosure-label[data-v-8771dd18] {
+    font: var(--weight-regular) var(--type-body)/1.5 var(--font)
+}
+
+.disclosure-value[data-v-8771dd18] {
+    color: var(--muted);
+    font-size: var(--type-caption);
+    text-align: end;
+    margin-inline-start: auto
+}
+
+summary .ui-icon[data-v-8771dd18] {
+    color: var(--brand)
+}
+
+.fields[data-v-8771dd18] {
+    gap: var(--space-2);
+    padding-block: var(--space-2) var(--space-3);
+    padding-inline: calc(var(--size-icon) + var(--space-2)) var(--disclosure-end-padding, var(--space-3));
+    display: grid
+}

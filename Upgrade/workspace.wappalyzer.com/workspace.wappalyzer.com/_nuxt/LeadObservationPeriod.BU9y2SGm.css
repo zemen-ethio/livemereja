@@ -1,0 +1,11 @@
+.month-fields[data-v-ff6d285b] {
+    gap: var(--space-3);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    display: grid
+}
+
+.history-note[data-v-ff6d285b] {
+    margin: var(--space-3) 0 0;
+    color: var(--muted);
+    font-size: var(--type-caption)
+}

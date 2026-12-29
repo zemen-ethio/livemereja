@@ -1,0 +1,13 @@
+.workspace-label[data-v-292bdd8d] {
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-inline-size: 12rem;
+    font-size: var(--type-table-value);
+    overflow: hidden
+}
+
+@media (width<=56rem) {
+    .workspace-label[data-v-292bdd8d] {
+        display: none
+    }
+}

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Live Mereja | Developer Sandbox</title>
+<meta name="description" content="Developer sandbox — tools, APIs, code snippets and development resources.">
+<link rel="canonical" href="https://livemereja.uk/developer.html">
+<meta property="og:title" content="Live Mereja | Developer Sandbox">
+<meta property="og:description" content="Developer sandbox — tools, APIs, code snippets and development resources.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://livemereja.uk/developer.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Live Mereja",
+  "url": "https://livemereja.uk",
+  "logo": "https://livemereja.uk/LM-logo.png"
+}
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+    :root { --mereja-blue: #0F52BA; --mereja-yellow: #fcd116; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #fff; overflow-x: hidden; }
+    .header-wrapper {
+        background: linear-gradient(135deg, var(--mereja-blue) 0%, #0a3d8a 100%);
+        border-bottom: 4px solid var(--mereja-yellow);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+    .navbar-wide { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 18px 50px; flex-wrap: wrap; }
+    .logo-text { font-size: 2.8rem; font-weight: 800; color: white; letter-spacing: -1px; }
+    .nav-links { list-style: none; display: flex; gap: 36px; flex-wrap: wrap; }
+    .nav-links li a { color: #f0f0f0; text-decoration: none; font-weight: 700; font-size: 1.1rem; text-transform: uppercase; padding: 10px 0; position: relative; }
+    .nav-links li a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 3px; background: var(--mereja-yellow); transition: width 0.25s ease; }
+    .nav-links li a:hover::after, .nav-links li a.active::after { width: 100%; }
+    .nav-links li a:hover, .nav-links li a.active { color: var(--mereja-yellow); }
+    @media (max-width: 1024px) {
+        .navbar-wide { flex-direction: column; padding: 20px 25px; gap: 18px; }
+        .logo-text { font-size: 2.4rem; }
+        .nav-links { gap: 24px; justify-content: center; }
+        .nav-links li a { font-size: 0.95rem; }
+    }
+    @media (max-width: 640px) { .nav-links { gap: 16px; } .nav-links li a { font-size: 0.85rem; } }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    .data-block { background: white; border-radius: 16px; border: 1px solid #e9ecef; padding: 1.5rem; margin-bottom: 2rem; transition: 0.2s; }
+    .data-block:hover { border-color: #0F52BA; box-shadow: 0 8px 20px -8px rgba(15,82,186,0.1); }
+    .label { font-size: 0.75rem; font-weight: 700; letter-spacing: 1.5px; color: #0F52BA; margin-bottom: 1rem; border-left: 4px solid #fcd116; padding-left: 12px; text-transform: uppercase; }
+    .value-title { font-size: 1.8rem; font-weight: 800; margin: 0.5rem 0; color: #1a2c3e; }
+    .dev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem; }
+    .full-width { grid-column: 1 / -1; }
+    .api-card { display: flex; justify-content: space-between; align-items: center; padding: 0.8rem 0; border-bottom: 1px solid #e9ecef; }
+    .status-pill { padding: 4px 10px; border-radius: 30px; font-size: 0.7rem; font-weight: 700; }
+    .status-up { background: #d4edda; color: #155724; }
+    .status-warning { background: #fff3cd; color: #856404; }
+    .code-snippet { background: #1e1e1e; color: #d4d4d4; padding: 1rem; border-radius: 12px; font-family: monospace; font-size: 0.8rem; position: relative; overflow-x: auto; }
+    .copy-btn { position: absolute; top: 10px; right: 10px; background: #333; color: #fff; border: none; padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 0.7rem; }
+    .copy-btn:hover { background: #0F52BA; }
+    .doc-link { display: inline-block; margin: 0.5rem 0.5rem 0 0; padding: 0.5rem 1rem; border: 2px solid #0F52BA; color: #0F52BA; text-decoration: none; border-radius: 40px; font-weight: 600; font-size: 0.75rem; }
+    .doc-link:hover { background: #0F52BA; color: white; }
+    footer { text-align: center; padding: 25px; font-size: 0.8rem; color: #777; border-top: 1px solid #eee; margin-top: 40px; }
+    .badge { display: inline-block; background: #e9ecef; border-radius: 40px; padding: 0.2rem 0.7rem; font-size: 0.7rem; font-weight: 600; margin-left: 0.5rem; }
+</style>
+
+</head>
+<body>
+
+<header class="header-wrapper">
+    <nav class="navbar-wide">
+        <h1 class="logo-text">Live Mereja</h1>
+        <ul class="nav-links">
+<li><a href="index">Home</a></li>
+<li><a href="media">Media</a></li>
+<li><a href="cybersecurity">🛡️ Cyber</a></li>
+<li><a href="developer" class="active">{ } Dev</a></li>
+<li><a href="ai">AI</a></li>
+<li><a href="market"> Market</a></li>
+<li><a href="crypto">Crypto</a></li>
+<li><a href="finance">Finance</a></li>
+<li><a href="contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="container">
+    <div class="data-block">
+        <div class="label">DEVELOPER SANDBOX</div>
+        <h1 class="value-title">API Status & Tooling</h1>
+        <p>Real-time endpoints · Deployment logs · Code snippets & docs</p>
+    </div>
+
+    <div class="dev-grid">
+        <div class="data-block">
+            <div class="label"><i class="fas fa-heartbeat"></i> API Status Board</div>
+            <div class="api-card"><span><strong>CoinGecko</strong> (Crypto)</span><span class="status-pill status-up">ONLINE · 24ms</span></div>
+            <div class="api-card"><span><strong>CBE Exchange API</strong> (Forex)</span><span class="status-pill status-up">ONLINE · 45ms</span></div>
+            <div class="api-card"><span><strong>World Bank</strong> (Population)</span><span class="status-pill status-warning">LAGGING · 320ms</span></div>
+            <div class="api-card"><span><strong>EthioTelecom SMS</strong> (OTP)</span><span class="status-pill status-up">ONLINE · 67ms</span></div>
+        </div>
+        <div class="data-block">
+            <div class="label"><i class="fas fa-code-branch"></i> Deployment Logs</div>
+            <h1 class="value-title" style="font-size: 1.3rem;">LiveMereja.uk v2.6.4</h1>
+            <p><i class="fas fa-check-circle" style="color:#10b981;"></i> Last Push: April 27, 2026 - 16:15 PM<br>
+            <i class="fas fa-cloud-upload-alt"></i> Environment: GitHub Pages (Main)<br>
+            <i class="fas fa-cogs"></i> Build Status: <span style="color:#10b981;">SUCCESSFUL</span></p>
+            <div class="badge">CI/CD: GitHub Actions</div><div class="badge">Branch: main</div>
+        </div>
+        <div class="data-block full-width">
+            <div class="label"><i class="fas fa-code"></i> Snippet Repository</div>
+            <h3>Standard Data-Block CSS</h3>
+            <div class="code-snippet" id="css-snippet">.data-block { background: white; padding: 25px; border-radius: 12px; }<button class="copy-btn" onclick="copyToClipboard('css-snippet')">Copy</button></div>
+            <h3>GitHub Action Workflow</h3>
+            <div class="code-snippet" id="gh-snippet">- name: Deploy to GitHub Pages<br>  uses: JamesIves/github-pages-deploy-action@v4<button class="copy-btn" onclick="copyToClipboard('gh-snippet')">Copy</button></div>
+            <h3>Fetch Exchange Rates (JS)</h3>
+            <div class="code-snippet" id="fetch-snippet">async function getRate() { const res = await fetch('/api/cbe'); const data = await res.json(); console.log(data.USD); }<button class="copy-btn" onclick="copyToClipboard('fetch-snippet')">Copy</button></div>
+        </div>
+        <div class="data-block full-width">
+            <div class="label"><i class="fas fa-book-open"></i> Framework Documentation</div>
+            <div><a href="https://docs.medusajs.com/" target="_blank" class="doc-link">MedusaJS</a><a href="https://learn.microsoft.com/en-us/entra/" target="_blank" class="doc-link">Entra ID Docs</a><a href="https://developers.cloudflare.com/dns/" target="_blank" class="doc-link">Cloudflare DNS</a><a href="https://tailwindcss.com/docs" target="_blank" class="doc-link">Tailwind/CSS</a><a href="https://grafana.com/docs/" target="_blank" class="doc-link">Grafana</a><a href="https://docs.github.com/en/actions" target="_blank" class="doc-link">GitHub Actions</a></div>
+        </div>
+        <div class="data-block full-width">
+            <div class="label"><i class="fas fa-wrench"></i> Internal Tooling</div>
+            <div><strong>Registry:</strong> npm mirror <code>https://npm.livemereja.uk</code><br><strong>Analytics:</strong> Umami · self-hosted<br><strong>Logging:</strong> Loki + Promtail</div>
+        </div>
+    </div>
+</main>
+<footer>&copy; 2026 Live Mereja Developer Sandbox | API uptime + 99.9%</footer>
+
+<script>
+    function copyToClipboard(elementId) {
+        const el = document.getElementById(elementId);
+        const range = document.createRange(); range.selectNodeContents(el);
+        const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+        let text = sel.toString().replace(/Copy$/, '').trim();
+        navigator.clipboard.writeText(text);
+        alert('Code copied!');
+        sel.removeAllRanges();
+    }
+</script>
+</body>
+</html>

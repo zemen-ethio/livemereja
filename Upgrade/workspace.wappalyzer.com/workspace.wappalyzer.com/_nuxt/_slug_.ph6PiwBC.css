@@ -1,0 +1,96 @@
+.overlap-row[data-v-ffff7c43] {
+    align-items: center;
+    gap: var(--space-2);
+    padding-block: var(--space-1);
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    display: grid
+}
+
+.overlap-name[data-v-ffff7c43] {
+    overflow-wrap: anywhere;
+    min-inline-size: 0
+}
+
+.releases[data-v-6f7678ca] {
+    -moz-column-gap: var(--space-3);
+    column-gap: var(--space-3);
+    overflow-wrap: anywhere;
+    grid-template-columns: minmax(min-content, max-content) minmax(0, 1fr) minmax(0, max-content);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    container: library-rows/inline-size
+}
+
+.advisories[data-v-99aeeca6] {
+    -moz-column-gap: var(--space-3);
+    column-gap: var(--space-3);
+    grid-template-columns: minmax(min-content, max-content) minmax(0, 1fr) max-content;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    container: library-rows/inline-size
+}
+
+time[data-v-99aeeca6] {
+    white-space: nowrap
+}
+
+.advisory-description[data-v-99aeeca6] {
+    margin: 0
+}
+
+.advisory-description+.advisory-description[data-v-99aeeca6] {
+    margin-block-start: var(--space-1)
+}
+
+.charts[data-v-b1da0e3a] {
+    gap: var(--space-5);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+    display: grid
+}
+
+section[data-v-68c03134] {
+    min-width: 0
+}
+
+.grouped[data-v-68c03134] {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    display: grid
+}
+
+header[data-v-68c03134] {
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 40px;
+    margin-bottom: var(--space-2);
+    flex-wrap: wrap;
+    display: flex
+}
+
+h3[data-v-68c03134] {
+    margin: 0
+}
+
+.chart-actions[data-v-68c03134] {
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    flex-wrap: wrap;
+    margin-inline-start: auto;
+    display: flex
+}
+
+@media (width<=680px) {
+    .chart-status[data-v-68c03134] {
+        --loading-label-display: none;
+        margin-inline-start: var(--space-1)
+    }
+    .chart-actions[data-v-68c03134] .ui-button {
+        padding-inline: var(--space-2)
+    }
+}

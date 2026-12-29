@@ -1,0 +1,1 @@
+No Content: https://workspace.wappalyzer.com/_nuxt/B02_e1-3.js

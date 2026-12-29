@@ -1,0 +1,26 @@
+.ui-table-column-tools[data-v-7fa6a1b1] {
+    align-items: center;
+    display: inline-flex
+}
+
+.column-picker[data-v-f2e850b1] {
+    padding: var(--space-1)
+}
+
+.column-group[data-v-f2e850b1]:first-of-type {
+    margin-block-start: var(--space-3)
+}
+
+.column-group[data-v-f2e850b1] {
+    -moz-column-gap: var(--space-2);
+    align-items: start;
+    column-gap: var(--space-2);
+    grid-template-columns: minmax(0, 1fr) auto;
+    display: grid
+}
+
+.column-group[data-v-f2e850b1]>.ui-choice {
+    min-inline-size: var(--size-button-compact);
+    min-block-size: var(--size-field);
+    justify-content: center
+}

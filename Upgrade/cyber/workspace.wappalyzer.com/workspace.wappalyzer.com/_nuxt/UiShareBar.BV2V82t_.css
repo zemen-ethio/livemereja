@@ -1,0 +1,25 @@
+.ui-share-bar[data-v-a593a0d6] {
+    align-items: center;
+    gap: var(--space-2);
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    grid-template-columns: minmax(0, 1fr) 6ch;
+    width: clamp(7rem, 20cqi, 15rem);
+    max-width: 100%;
+    display: inline-grid
+}
+
+.track[data-v-a593a0d6] {
+    background: var(--tint);
+    border-radius: 1rem;
+    height: .375rem;
+    overflow: hidden
+}
+
+.track i[data-v-a593a0d6] {
+    border-radius: inherit;
+    background: var(--share-bar-color, var(--brand));
+    height: 100%;
+    display: block
+}

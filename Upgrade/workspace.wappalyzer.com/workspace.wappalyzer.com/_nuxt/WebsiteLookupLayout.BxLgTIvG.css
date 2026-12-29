@@ -1,0 +1,40 @@
+.lookup-page.wide[data-v-7fe06745] {
+    max-width: none
+}
+
+.lookup-page[data-v-7fe06745] {
+    overflow-wrap: anywhere
+}
+
+.lookup-main[data-v-7fe06745] {
+    min-width: 0
+}
+
+.lookup-page[data-v-7fe06745] .ui-field-action-form {
+    margin-block: 0
+}
+
+.single[data-v-7fe06745]>.ui-empty-state,
+.single[data-v-7fe06745]>.ui-example-row {
+    margin-block-start: var(--space-3)
+}
+
+.mode-switch[data-v-7fe06745] {
+    inline-size: min(100%, 22rem);
+    justify-self: start;
+    margin-block-end: var(--space-4)
+}
+
+.bulk.switched[data-v-7fe06745] {
+    border-top: 0;
+    margin-top: 0;
+    padding-top: 0
+}
+
+.bulk[data-v-7fe06745] {
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--line);
+    display: grid
+}

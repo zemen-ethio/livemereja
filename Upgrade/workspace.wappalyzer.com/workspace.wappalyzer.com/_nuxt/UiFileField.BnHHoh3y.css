@@ -1,0 +1,49 @@
+.file-action[data-v-cc34d29e] {
+    cursor: pointer;
+    position: relative
+}
+
+.file-action input[data-v-cc34d29e] {
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    position: absolute;
+    inset: 0
+}
+
+.file-action[data-v-cc34d29e]:focus-within {
+    outline: 2px solid var(--brand)
+}
+
+input[type=file][data-v-cc34d29e] {
+    padding: var(--space-1)
+}
+
+input[data-v-cc34d29e]::file-selector-button {
+    font: inherit;
+    color: var(--brand);
+    background: var(--tint);
+    border-radius: var(--radius-small);
+    min-height: 34px;
+    padding-inline: var(--space-3);
+    cursor: pointer;
+    border: 0;
+    margin-inline-end: var(--space-2)
+}
+
+input[data-v-cc34d29e]:enabled::file-selector-button:hover {
+    color: var(--on-brand);
+    background: var(--brand)
+}
+
+input[data-v-cc34d29e]:disabled::file-selector-button {
+    color: var(--muted);
+    background: var(--line);
+    cursor: default
+}
+
+@media (prefers-reduced-motion:no-preference) {
+    input[data-v-cc34d29e]::file-selector-button {
+        transition: background-color var(--motion-feedback), color var(--motion-feedback)
+    }
+}
