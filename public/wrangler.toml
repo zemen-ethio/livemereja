@@ -9,7 +9,7 @@ pages_build_output_dir = "."
 # single `npm run deploy` publishes straight to the custom domain, instead
 # of landing on a preview alias.
 [vars]
-SITE_TITLE = "Teddy Afro Live Tracker"
+SITE_TITLE = "Live Mereja"
 
 # Cloudflare Workers AI binding (used by /transcribe for live speech-to-text)
 [ai]
