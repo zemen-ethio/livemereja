@@ -13,7 +13,7 @@ export async function onRequest(context) {
     return new Response(JSON.stringify({ error: 'Missing host' }), { status: 400 });
   }
 
-  // SSL Labs â€“ return HTML
+  // SSL Labs – return HTML
   if (type === 'ssl') {
     const targetUrl = `https://www.ssllabs.com/ssltest/analyze.html?d=${host}&latest=on`;
     try {
@@ -58,7 +58,7 @@ export async function onRequest(context) {
     }
   }
 
-  // Observatory API â€“ with fallback mock data if real API fails
+  // Observatory API – with fallback mock data if real API fails
   if (type === 'observatory') {
     const apiUrl = `https://observatory-api.mdn.mozilla.net/api/v2/scan?host=${host}`;
     try {
@@ -289,10 +289,10 @@ function buildKEVPayloadFallback() {
 
 const NVD_FALLBACK = [
   { id: 'CVE-2024-3400', published: '2024-04-12', description: 'Palo Alto PAN-OS GlobalProtect command injection (actively exploited)', severity: 'Critical' },
-  { id: 'CVE-2023-34362', published: '2023-05-31', description: 'Progress MOVEit Transfer SQL injection â€” Cl0p ransomware campaign', severity: 'Critical' },
+  { id: 'CVE-2023-34362', published: '2023-05-31', description: 'Progress MOVEit Transfer SQL injection — Cl0p ransomware campaign', severity: 'Critical' },
   { id: 'CVE-2024-3094', published: '2024-03-29', description: 'xz-utils liblzma supply-chain SSH backdoor', severity: 'Critical' },
-  { id: 'CVE-2021-44228', published: '2021-12-10', description: 'Apache Log4j2 JNDI lookup RCE â€” Log4Shell', severity: 'Critical' },
-  { id: 'CVE-2023-4966', published: '2023-10-10', description: 'Citrix NetScaler session-token disclosure â€” Citrix Bleed', severity: 'High' },
-  { id: 'CVE-2024-21762', published: '2024-02-08', description: 'Fortinet FortiOS out-of-bounds write â€” RCE', severity: 'Critical' }
+  { id: 'CVE-2021-44228', published: '2021-12-10', description: 'Apache Log4j2 JNDI lookup RCE — Log4Shell', severity: 'Critical' },
+  { id: 'CVE-2023-4966', published: '2023-10-10', description: 'Citrix NetScaler session-token disclosure — Citrix Bleed', severity: 'High' },
+  { id: 'CVE-2024-21762', published: '2024-02-08', description: 'Fortinet FortiOS out-of-bounds write — RCE', severity: 'Critical' }
 ];
 

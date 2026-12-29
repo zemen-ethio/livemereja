@@ -22,14 +22,14 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="description" content="Live Mereja Dashboard â€” live world, Ethiopia and UAE population counters, ETB bank vs black market exchange rates, gold and oil prices, Bitcoin crypto rates, and the Teddy Afro Etiorika album views tracker. Live data updated daily.">
+    <meta name="description" content="Live Mereja Dashboard — live world, Ethiopia and UAE population counters, ETB bank vs black market exchange rates, gold and oil prices, Bitcoin crypto rates, and the Teddy Afro Etiorika album views tracker. Live data updated daily.">
     <link rel="canonical" href="https://livemereja.uk/">
     <meta property="og:title" content="Live Mereja | Dashboard">
     <meta property="og:description" content="Live population counters, ETB exchange rates, commodity prices, crypto rates and Teddy Afro album tracker for livemereja.uk">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://livemereja.uk/">
     <meta name="theme-color" content="#0a192f">
-    <title>Live Mereja | Dashboard â€” Live Population, ETB Rates, Commodities &amp; Teddy Afro Tracker</title>
+    <title>Live Mereja | Dashboard — Live Population, ETB Rates, Commodities &amp; Teddy Afro Tracker</title>
     <style>
         :root { 
             --mereja-blue: #0F52BA; 
@@ -158,9 +158,9 @@
                 <li><a href="media">Media</a></li>
                 <li><a href="cybersecurity">Cyber</a></li>
                 <li><a href="developer">{ } Dev</a></li>
-                <li><a href="ai">ðŸ§  AI</a></li>
-                <li><a href="market">ðŸ“ˆ Market</a></li>
-                <li><a href="crypto">â‚¿ Crypto</a></li>
+                <li><a href="ai">🧠 AI</a></li>
+                <li><a href="market">📈 Market</a></li>
+                <li><a href="crypto">₿ Crypto</a></li>
                 <li><a href="finance">Finance</a></li>
                 <li><a href="contact">Contact</a></li>
             </ul>
@@ -170,7 +170,7 @@
     <div class="scroll-container" id="scrollContainer">
         <div class="container" id="originalContent">
             <div class="population-block">
-                <div class="population-title">ðŸŒ WORLD POPULATION LIVE</div>
+                <div class="population-title">🌍 WORLD POPULATION LIVE</div>
                 <div id="world-population" class="population-number">8,288,312,916</div>
             </div>
             <div class="population-block">
@@ -183,12 +183,12 @@
             </div>
 
             <div class="etb-card">
-                <div class="etb-title">ðŸ’° ETB LIVE BANK vs BLACK MARKET</div>
+                <div class="etb-title">💰 ETB LIVE BANK vs BLACK MARKET</div>
                 <div class="etb-snapshot" id="etb-daily-snapshot">
                     <div class="snap-item"><span>USD Now</span><strong>198.40</strong></div>
                     <div class="snap-item"><span>Open / Close</span><strong>198.40 / 198.40</strong></div>
-                    <div class="snap-item"><span>Today Range</span><strong>195.00 â€“ 202.00</strong></div>
-                    <div class="snap-item"><span>Daily Î”</span><strong class="">0.00% â—†</strong></div>
+                    <div class="snap-item"><span>Today Range</span><strong>195.00 – 202.00</strong></div>
+                    <div class="snap-item"><span>Daily Δ</span><strong class="">0.00% ◆</strong></div>
                 </div>
                 <div class="table-responsive">
                     <table class="market-table">
@@ -206,26 +206,26 @@
                         </tbody>
                     </table>
                 </div>
-                <div class="etb-update" id="etb-update-time">ðŸ”„ Data as of 4:00:00 PM â€¢ auto-syncs daily/weekly source updates</div>
+                <div class="etb-update" id="etb-update-time">🔄 Data as of 4:00:00 PM • auto-syncs daily/weekly source updates</div>
             </div>
 
             <div class="commodity-grid">
                 <div class="commodity-card gold">
-                    <div style="font-size: 2.5rem;">ðŸ…</div>
+                    <div style="font-size: 2.5rem;">🏅</div>
                     <div class="commodity-title">Gold (Spot / oz)</div>
                     <div class="commodity-price">$4,709.27</div>
-                    <div class="commodity-unit">+0.23% â–²</div>
+                    <div class="commodity-unit">+0.23% ▲</div>
                 </div>
                 <div class="commodity-card oil">
-                    <div style="font-size: 2.5rem;">ðŸ›¢ï¸</div>
+                    <div style="font-size: 2.5rem;">🛢️</div>
                     <div class="commodity-title">Brent Crude Oil</div>
                     <div class="commodity-price">$107.82</div>
-                    <div class="commodity-unit">-0.47% â–¼</div>
+                    <div class="commodity-unit">-0.47% ▼</div>
                 </div>
             </div>
 
             <div class="data-block" style="background: white; border-radius: 20px; border: 1px solid #eee; padding: 1.5rem; margin-bottom: 20px;">
-                <div style="font-weight: 900; color: #0F52BA; border-left: 4px solid #0F52BA; padding-left: 10px; margin-bottom: 10px;">â‚¿ CRYPTO Live (USD)</div>
+                <div style="font-weight: 900; color: #0F52BA; border-left: 4px solid #0F52BA; padding-left: 10px; margin-bottom: 10px;">₿ CRYPTO Live (USD)</div>
                 <div class="table-responsive">
                     <table class="market-table">
                         <thead style="background:#0F52BA; color:white;"><tr><th>Asset</th><th>Price</th><th>Birr Rate</th></tr></thead>
@@ -368,15 +368,15 @@
             if (snap && data.usdCurrentBlackPrice) {
                 const pct = data.dailyPercentage ?? 0;
                 const pctCls = pct > 0 ? 'etb-delta-up' : pct < 0 ? 'etb-delta-down' : '';
-                const arrow = pct > 0 ? 'â–²' : pct < 0 ? 'â–¼' : 'â—†';
+                const arrow = pct > 0 ? '▲' : pct < 0 ? '▼' : '◆';
                 snap.innerHTML =
                     `<div class="snap-item"><span>USD Now</span><strong>${parseFloat(data.usdCurrentBlackPrice).toFixed(2)}</strong></div>` +
                     `<div class="snap-item"><span>Open / Close</span><strong>${parseFloat(data.openingPrice || 0).toFixed(2)} / ${parseFloat(data.closingPrice || 0).toFixed(2)}</strong></div>` +
-                    `<div class="snap-item"><span>Today Range</span><strong>${data.range?.min ?? "-"} â€“ ${data.range?.max ?? "-"}</strong></div>` +
-                    `<div class="snap-item"><span>Daily Î”</span><strong class="${pctCls}">${pct.toFixed(2)}% ${arrow}</strong></div>`;
+                    `<div class="snap-item"><span>Today Range</span><strong>${data.range?.min ?? "-"} – ${data.range?.max ?? "-"}</strong></div>` +
+                    `<div class="snap-item"><span>Daily Δ</span><strong class="${pctCls}">${pct.toFixed(2)}% ${arrow}</strong></div>`;
             }
             const t = data.last_updated ? new Date(data.last_updated).toLocaleString() : new Date().toLocaleTimeString();
-            document.getElementById("etb-update-time").innerHTML = `ðŸ”„ Data as of ${t} â€¢ auto-syncs daily/weekly source updates`;
+            document.getElementById("etb-update-time").innerHTML = `🔄 Data as of ${t} • auto-syncs daily/weekly source updates`;
         }
         fetchETBRates();
         setInterval(fetchETBRates, 60000);
@@ -439,7 +439,7 @@
                 <a class="verse-footer-link" href="/live-translator/" target="_blank" rel="noopener">Open Full App &#8599;</a>
             </div>
             <iframe class="verse-embed" src="/live-translator/" title="Live Mereja Translator PWA" loading="lazy" allow="display-capture; microphone; autoplay; fullscreen" style="background: #0a192f;"></iframe>
-            <p class="verse-footer-note">Auto-detect â€¢ Transcribe â€¢ Translate to English & Amharic â€¢ Speak</p>
+            <p class="verse-footer-note">Auto-detect • Transcribe • Translate to English & Amharic • Speak</p>
         </footer>
         <footer class="verse-footer">
             <div class="verse-footer-head">
